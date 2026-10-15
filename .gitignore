@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Env files
+.env
+
+# OS / editor
+.DS_Store
+.vscode/
