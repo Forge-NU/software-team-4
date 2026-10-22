@@ -48,15 +48,15 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="resources"
+        name="events"
         options={{
-          title: "Resources",
+          title: "Events",
           tabBarIcon: ({ color, size }) => (
             <SymbolView
               name={{
-                ios: "square.grid.2x2.fill",
-                android: "grid_view",
-                web: "grid_view",
+                ios: "calendar",
+                android: "event",
+                web: "event",
               }}
               size={size}
               tintColor={color}
