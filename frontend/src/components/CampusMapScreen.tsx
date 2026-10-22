@@ -51,7 +51,7 @@ function Checkbox({
   );
 }
 
-function MapPlaceholder() {
+function CampusMapPreview() {
   return (
     <View
       accessibilityLabel="Static campus map placeholder"
@@ -74,7 +74,7 @@ function MapPlaceholder() {
   );
 }
 
-export default function Index() {
+export default function CampusMapScreen() {
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, boolean>
   >({
@@ -123,7 +123,7 @@ export default function Index() {
           </View>
         </View>
 
-        <MapPlaceholder />
+        <CampusMapPreview />
 
         <View style={styles.legend}>
           <Text style={styles.legendTitle}>Map legend</Text>
