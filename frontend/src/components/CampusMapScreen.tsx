@@ -1,12 +1,15 @@
 import { useState } from "react";
 import {
+  Image,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+
+import { colors } from "@/constants/colors";
+import { MAP_SIZE } from "@/data/tunnel-preview";
 
 type FilterKey = "dining" | "dorms" | "study" | "libraries" | "recreation";
 
@@ -51,29 +54,6 @@ function Checkbox({
   );
 }
 
-function CampusMapPreview() {
-  return (
-    <View
-      accessibilityLabel="Static campus map placeholder"
-      accessibilityRole="image"
-      style={styles.map}
-    >
-      <View style={styles.mapGrid} />
-      <View style={[styles.road, styles.roadOne]} />
-      <View style={[styles.road, styles.roadTwo]} />
-      <View style={[styles.road, styles.roadThree]} />
-      <View style={[styles.building, styles.buildingOne]} />
-      <View style={[styles.building, styles.buildingTwo]} />
-      <View style={[styles.building, styles.buildingThree]} />
-      <View style={styles.mapPin}>
-        <View style={styles.mapPinDot} />
-      </View>
-      <Text style={styles.mapPlaceholderText}>Campus map</Text>
-      <Text style={styles.mapPlaceholderSubtext}>Map preview</Text>
-    </View>
-  );
-}
-
 export default function CampusMapScreen() {
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, boolean>
@@ -108,37 +88,38 @@ export default function CampusMapScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top"]}>
+    <View style={styles.screen}>
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.header}>
-          <View>
-            <Text style={styles.eyebrow}>CAMPUS NAV</Text>
-            <Text style={styles.title}>Explore campus</Text>
+        <View style={styles.mapCard}>
+          <View
+            accessibilityLabel="Campus map"
+            accessibilityRole="image"
+            style={styles.map}
+          >
+            <Image
+              source={require("../data/tunnel-map.png")}
+              style={styles.mapImage}
+              resizeMode="contain"
+            />
           </View>
-          <View style={styles.headerBadge}>
-            <Text style={styles.headerBadgeText}>NU</Text>
-          </View>
-        </View>
-
-        <CampusMapPreview />
-
-        <View style={styles.legend}>
-          <Text style={styles.legendTitle}>Map legend</Text>
-          <View style={styles.legendItems}>
-            <View style={styles.legendItem}>
-              <View style={[styles.legendDot, styles.diningDot]} />
-              <Text style={styles.legendLabel}>Dining</Text>
-            </View>
-            <View style={styles.legendItem}>
-              <View style={[styles.legendDot, styles.dormDot]} />
-              <Text style={styles.legendLabel}>Dorms</Text>
-            </View>
-            <View style={styles.legendItem}>
-              <View style={[styles.legendDot, styles.studyDot]} />
-              <Text style={styles.legendLabel}>Study</Text>
+          <View style={styles.legend}>
+            <Text style={styles.legendTitle}>Map legend</Text>
+            <View style={styles.legendItems}>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, styles.diningDot]} />
+                <Text style={styles.legendLabel}>Dining</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, styles.dormDot]} />
+                <Text style={styles.legendLabel}>Dorms</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, styles.studyDot]} />
+                <Text style={styles.legendLabel}>Study</Text>
+              </View>
             </View>
           </View>
         </View>
@@ -201,162 +182,38 @@ export default function CampusMapScreen() {
           </View>
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  screen: {
     flex: 1,
-    backgroundColor: "#F8F9FC",
+    backgroundColor: colors.background,
   },
   content: {
     paddingHorizontal: 20,
     paddingTop: 18,
     paddingBottom: 36,
   },
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 22,
-  },
-  eyebrow: {
-    color: "#6D7484",
-    fontSize: 11,
-    fontWeight: "700",
-    letterSpacing: 1.8,
-    marginBottom: 5,
-  },
-  title: {
-    color: "#171A24",
-    fontSize: 30,
-    fontWeight: "700",
-    letterSpacing: -0.7,
-  },
-  headerBadge: {
-    alignItems: "center",
-    backgroundColor: "#B51F36",
-    borderRadius: 22,
-    height: 44,
-    justifyContent: "center",
-    width: 44,
-  },
-  headerBadgeText: {
-    color: "#FFFFFF",
-    fontSize: 15,
-    fontWeight: "800",
+  mapCard: {
+    alignSelf: "center",
+    backgroundColor: colors.white,
+    borderRadius: 18,
+    maxWidth: 480,
+    overflow: "hidden",
+    width: "100%",
   },
   map: {
-    backgroundColor: "#DCE9D7",
-    borderRadius: 18,
-    height: 232,
-    overflow: "hidden",
-    position: "relative",
+    width: "100%",
+    aspectRatio: MAP_SIZE.width / MAP_SIZE.height,
+    backgroundColor: "#EEF1F4",
   },
-  mapGrid: {
-    bottom: 0,
-    backgroundColor: "#DCE9D7",
-    left: 0,
-    opacity: 0.75,
-    position: "absolute",
-    right: 0,
-    top: 0,
-  },
-  road: {
-    backgroundColor: "#FFFFFF",
-    borderColor: "#C9D6C5",
-    borderWidth: 1,
-    position: "absolute",
-  },
-  roadOne: {
-    height: 34,
-    left: -20,
-    top: 70,
-    transform: [{ rotate: "-18deg" }],
-    width: "115%",
-  },
-  roadTwo: {
-    height: 28,
-    right: -25,
-    top: 156,
-    transform: [{ rotate: "28deg" }],
-    width: "120%",
-  },
-  roadThree: {
-    height: 20,
-    left: 70,
-    top: -20,
-    transform: [{ rotate: "70deg" }],
-    width: "120%",
-  },
-  building: {
-    backgroundColor: "#A9C2A2",
-    borderRadius: 3,
-    position: "absolute",
-  },
-  buildingOne: {
-    height: 40,
-    left: 32,
-    top: 32,
-    width: 58,
-  },
-  buildingTwo: {
-    height: 48,
-    right: 34,
-    top: 36,
-    width: 74,
-  },
-  buildingThree: {
-    bottom: 30,
-    height: 36,
-    left: 110,
-    width: 66,
-  },
-  mapPin: {
-    alignItems: "center",
-    backgroundColor: "#B51F36",
-    borderColor: "#FFFFFF",
-    borderRadius: 18,
-    borderWidth: 4,
-    height: 36,
-    justifyContent: "center",
-    left: "50%",
-    marginLeft: -18,
-    marginTop: -18,
-    position: "absolute",
-    top: "50%",
-    width: 36,
-  },
-  mapPinDot: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 5,
-    height: 10,
-    width: 10,
-  },
-  mapPlaceholderText: {
-    bottom: 42,
-    color: "#3D5940",
-    fontSize: 16,
-    fontWeight: "700",
-    left: 0,
-    position: "absolute",
-    right: 0,
-    textAlign: "center",
-  },
-  mapPlaceholderSubtext: {
-    bottom: 20,
-    color: "#668067",
-    fontSize: 12,
-    left: 0,
-    position: "absolute",
-    right: 0,
-    textAlign: "center",
+  mapImage: {
+    width: "100%",
+    height: "100%",
   },
   legend: {
-    backgroundColor: "#FFFFFF",
-    borderBottomLeftRadius: 14,
-    borderBottomRightRadius: 14,
     paddingHorizontal: 16,
     paddingVertical: 14,
   },
@@ -381,7 +238,7 @@ const styles = StyleSheet.create({
     width: 10,
   },
   diningDot: {
-    backgroundColor: "#B51F36",
+    backgroundColor: colors.red,
   },
   dormDot: {
     backgroundColor: "#7A62B3",
@@ -407,7 +264,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
   filterCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.white,
     borderRadius: 16,
     marginTop: 16,
     overflow: "hidden",
@@ -472,11 +329,11 @@ const styles = StyleSheet.create({
     width: 21,
   },
   checkboxChecked: {
-    backgroundColor: "#B51F36",
-    borderColor: "#B51F36",
+    backgroundColor: colors.red,
+    borderColor: colors.red,
   },
   checkmark: {
-    color: "#FFFFFF",
+    color: colors.white,
     fontSize: 15,
     fontWeight: "700",
     lineHeight: 18,

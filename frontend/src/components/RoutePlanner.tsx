@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { colors } from "@/constants/colors";
 import BuildingInput from "./BuildingInput";
 import MapPlaceholder, { COLORS } from "./MapPlaceholder";
 
@@ -32,9 +33,6 @@ export default function RoutePlannerScreen() {
         contentContainerStyle={styles.container}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.heading}>Plan a route</Text>
-
-        {/* The route preview updates live as the From and To fields change */}
         <MapPlaceholder start={from} end={to} />
 
         <BuildingInput
@@ -84,9 +82,8 @@ export default function RoutePlannerScreen() {
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: "#fff" },
-  container: { padding: 16, gap: 16 },
-  heading: { fontSize: 24, fontWeight: "700", color: COLORS.text },
+  flex: { flex: 1, backgroundColor: colors.background },
+  container: { padding: 20, paddingBottom: 36, gap: 16 },
   checkboxRow: {
     flexDirection: "row",
     alignItems: "center",

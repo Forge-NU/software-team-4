@@ -7,7 +7,7 @@ import {
   View,
 } from "react-native";
 
-const RED = "#C8102E";
+import { colors } from "@/constants/colors";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Props = {
@@ -85,10 +85,10 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     padding: 24,
-    backgroundColor: "#F7F7F7",
+    backgroundColor: colors.background,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 24,
     gap: 8,
@@ -101,16 +101,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.white,
   },
-  inputError: { borderColor: RED },
-  error: { color: RED, fontSize: 13 },
+  inputError: { borderColor: colors.red },
+  error: { color: colors.red, fontSize: 13 },
   button: {
-    backgroundColor: RED,
+    backgroundColor: colors.red,
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: "center",
     marginTop: 8,
   },
-  buttonText: { color: "#FFFFFF", fontSize: 16, fontWeight: "600" },
+  buttonText: { color: colors.white, fontSize: 16, fontWeight: "600" },
 });
