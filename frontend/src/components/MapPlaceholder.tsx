@@ -1,7 +1,7 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Polyline, Rect } from "react-native-svg";
-import { BUILDINGS } from "./data/buildings";
-import { MAP_SIZE, hasAnchor, previewPath } from "./data/tunnel-preview";
+import { BUILDINGS } from "@/data/buildings";
+import { MAP_SIZE, hasAnchor, previewPath } from "@/data/tunnel-preview";
 
 export const COLORS = {
   walking: "#C8102E", // Northeastern red
@@ -118,7 +118,7 @@ export default function MapPlaceholder({ start, end }: MapProps) {
         }
       >
         <Image
-          source={require("./data/tunnel-map.png")}
+          source={require("../data/tunnel-map.png")}
           style={styles.mapImage}
           resizeMode="contain"
         />

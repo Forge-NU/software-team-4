@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { searchBuildings } from "./data/buildings";
-import { COLORS } from "./map-placeholder";
+import { searchBuildings } from "@/data/buildings";
+import { COLORS } from "./MapPlaceholder";
 
 type Props = {
   label: string;

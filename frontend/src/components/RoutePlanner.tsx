@@ -9,8 +9,8 @@ import {
   Text,
   View,
 } from "react-native";
-import BuildingInput from "./building-input";
-import MapPlaceholder, { COLORS } from "./map-placeholder";
+import BuildingInput from "./BuildingInput";
+import MapPlaceholder, { COLORS } from "./MapPlaceholder";
 
 export default function RoutePlannerScreen() {
   const [from, setFrom] = useState("");
