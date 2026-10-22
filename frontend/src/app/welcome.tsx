@@ -1,7 +1,7 @@
 import { router, Stack } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-const RED = "#C8102E";
+import { colors } from "@/constants/colors";
 
 export default function Welcome() {
   return (
@@ -46,28 +46,28 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     padding: 24,
-    backgroundColor: "#F7F7F7",
+    backgroundColor: colors.background,
   },
   card: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.white,
     borderRadius: 16,
     padding: 24,
     gap: 12,
   },
   title: { fontSize: 28, fontWeight: "700", marginBottom: 8 },
   primary: {
-    backgroundColor: RED,
+    backgroundColor: colors.red,
     borderRadius: 10,
     paddingVertical: 14,
     alignItems: "center",
   },
-  primaryText: { color: "#FFFFFF", fontSize: 16, fontWeight: "600" },
+  primaryText: { color: colors.white, fontSize: 16, fontWeight: "600" },
   secondary: {
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: RED,
+    borderColor: colors.red,
     paddingVertical: 14,
     alignItems: "center",
   },
-  secondaryText: { color: RED, fontSize: 16, fontWeight: "600" },
+  secondaryText: { color: colors.red, fontSize: 16, fontWeight: "600" },
 });
