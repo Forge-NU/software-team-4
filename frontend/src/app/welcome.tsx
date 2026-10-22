@@ -2,8 +2,10 @@ import { router, Stack } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/constants/colors";
+import { useEntry } from "@/state/entry";
 
 export default function Welcome() {
+  const { enter } = useEntry();
   return (
     <View style={styles.screen}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -32,7 +34,7 @@ export default function Welcome() {
           testID="guest-button"
           accessibilityRole="button"
           style={styles.secondary}
-          onPress={() => router.replace("/")}
+          onPress={enter}
         >
           <Text style={styles.secondaryText}>Continue as Guest</Text>
         </Pressable>
