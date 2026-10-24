@@ -1,13 +1,13 @@
 import { View } from "react-native";
 
+import EventsScreen from "@/components/EventsScreen";
 import Header from "@/components/Header";
-import Placeholder from "@/components/Placeholder";
 
-export default function EventsScreen() {
+export default function EventsTab() {
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Events" subtitle="Campus events and what's happening" />
-      <Placeholder message="Upcoming campus events will show up here." />
+      <Header title="Campus events" subtitle="What's happening around campus" />
+      <EventsScreen />
     </View>
   );
 }
