@@ -11,3 +11,8 @@ __pycache__/
 # OS / editor
 .DS_Store
 .vscode/
+
+# GraphHopper map data and generated files
+backend/graphhopper/*.osm.pbf
+backend/graphhopper/graph-cache/
+backend/graphhopper/logs/
