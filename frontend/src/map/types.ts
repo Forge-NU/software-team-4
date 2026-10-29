@@ -1,4 +1,5 @@
 import type { Feature, FeatureCollection, Geometry, Point } from "geojson";
+import campusBaseStyle from "./campus-base-style.json";
 
 export type Bounds = [west: number, south: number, east: number, north: number];
 export type EntranceProperties = {
@@ -44,8 +45,9 @@ export type CampusMapProps = {
   onError: (message: string | null) => void;
 };
 
-// Match the QGIS authoring basemap deliberately. #12 previously used Fiord.
-export const CAMPUS_STYLE = "https://tiles.openfreemap.org/styles/liberty";
+// Pinned Liberty geometry with external symbols and building shading removed.
+// App-owned layers are added separately from the reviewed inventory snapshot.
+export const CAMPUS_STYLE = campusBaseStyle;
 export const CAMPUS_CENTER: [number, number] = [-71.0903, 42.3389];
 export const EMPTY_POINTS: FeatureCollection<Point, EntranceProperties> = {
   type: "FeatureCollection", features: [],

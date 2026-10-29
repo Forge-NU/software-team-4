@@ -115,8 +115,13 @@ establish accessibility. Unknown attributes remain null. A ramp icon does not
 certify a complete step-free route.
 
 QGIS supplies exported geographic geometry; MapLibre renders the application.
-The map deliberately uses OpenFreeMap Liberty to match the QGIS authoring
-basemap; the older native PR used Fiord. Camera padding is 28 logical pixels in
+The app uses a reviewed local style derived from OpenFreeMap Liberty. All base
+style labels and icons are removed at every zoom, including business POIs,
+building/street names and road shields. The app adds its inventory-controlled
+entrance icons separately. Both 2D building fills and 3D building extrusions are
+removed; thin, flat building outlines retain spatial context. The QGIS authoring
+project keeps its existing styling. Removing these visual layers does not move
+the stored doorway coordinates. Camera padding is 28 logical pixels in
 the actual compact container. Native rendering uses MapLibre React Native 11.5;
 the same Expo screen uses MapLibre GL JS 6.16.0 on web for browser support.
 The npm `postinstall` step prepares its matching ESM worker in Expo's `public/`
@@ -125,6 +130,14 @@ not publish GL JS 6's worker from `import.meta.url`. Run
 `node frontend/scripts/prepare-map-worker.mjs` from the repository root if an
 installation skipped lifecycle scripts. Attribution links stay below the compact
 map so they cannot cover the selected doorways.
+The base style and its source provenance are saved in
+`frontend/src/map/campus-base-style.json` and `campus-base-style.source.json`.
+Its vector geometry still comes from OpenFreeMap. To deliberately review a new
+upstream style, run `node frontend/scripts/prepare-campus-style.mjs` from the
+repository root and inspect the generated diff; this is separate from routine
+installation. The style generator removes external symbols and building
+shading before either renderer sees the style, avoiding an initial flash of
+unwanted labels or 3D geometry.
 The five user-drawn approaches and one display-only ramp illustration preserve
 their unassigned doorway fields. The illustration is `routable=false`; neither
 proximity nor its drawing implies a graph connection. The 44 unchanged OSM
@@ -209,8 +222,8 @@ The Starlette TestClient may emit an upstream deprecation warning for its
 existing `httpx` integration; the repository's pinned versions still run these
 tests successfully.
 
-Verified on October 29, 2026: 27 backend tests, 62 Node tests (inventory, CLI and
-worker preparation), Expo lint, TypeScript checking, all six Playwright tests
+Verified on October 29, 2026: 27 backend tests, 66 Node tests (inventory, CLI,
+worker preparation and the base-style policy), Expo lint, TypeScript checking, all six Playwright tests
 (including the live external CLI driving the actual web MapLibre canvas), and
 Android JavaScript/Hermes export. The live map test covers Richards/Hayden,
 five unique markers each, eight in their union, aliases, repeated selections,
@@ -220,6 +233,10 @@ was stopped to free resources before completion. Native device/emulator runtime
 and iOS builds remain unverified. A separate Android development-server start
 was rejected by automatic approval review with the supplied reason "blocked by
 policy"; it was not retried through another method.
+
+The browser map test uses an isolated backend session, so other open app windows
+cannot satisfy its render receipts or prevent its offline assertions. It also
+checks that the running app never requests an unfiltered provider style.
 
 `expo install --check` also reports pre-existing available patch updates for
 Expo, Expo Router and `@expo/ui`; this feature preserves those team dependency

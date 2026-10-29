@@ -1,4 +1,4 @@
-import { Map as LibreMap, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
+import { Map as LibreMap, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
 import { Asset } from "expo-asset";
 import { useEffect, useRef } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -13,6 +13,8 @@ const iconUrls = {
   "entrance-steps": Asset.fromModule(require("../../assets/images/entrances/stair_enterance.png")).uri,
   "entrance-ramp": Asset.fromModule(require("../../assets/images/entrances/ramp_enterance.png")).uri,
 };
+
+const baseStyle = CAMPUS_STYLE as StyleSpecification;
 
 // Expo's web target uses the same session/UI with GL JS; iOS/Android use Native.
 export function MapView(props: CampusMapProps) {
@@ -32,7 +34,7 @@ export function MapView(props: CampusMapProps) {
       // postinstall copies the matching installed worker into Expo public/.
       setWorkerUrl(new URL("/vendor/maplibre-gl-worker.mjs", window.location.href).href);
       const instance = new LibreMap({
-        container: container.current, style: CAMPUS_STYLE, center: CAMPUS_CENTER, zoom: 16,
+        container: container.current, style: baseStyle, center: CAMPUS_CENTER, zoom: 16,
         attributionControl: false, maxZoom: 21,
       });
       map.current = instance;

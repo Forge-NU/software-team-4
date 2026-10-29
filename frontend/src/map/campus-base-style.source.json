@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": 1,
+  "source": {
+    "url": "https://tiles.openfreemap.org/styles/liberty",
+    "fetchedAt": "2026-10-29T20:42:39.723Z",
+    "sha256": "408245464e76791801a64393c403433d09e8110eb9516040f8dc2b62584eee2a"
+  },
+  "output": {
+    "path": "campus-base-style.json",
+    "sha256": "e8a6ddd18c6bd70eef6b0dcedcfae76eac8c8278e647507a626a40273aa2f9c3"
+  },
+  "policy": {
+    "annotations": "All imported symbol layers removed; inventory annotations are added separately by the app.",
+    "buildings": "Imported building layers and all extrusions removed; one thin neutral ground-level outline added.",
+    "geometry": "Upstream roads, parks, water, terrain and patterns retained. Provider attribution retained by the app.",
+    "refresh": "Explicit reviewed maintenance only. The app never loads the unfiltered upstream style."
+  },
+  "counts": {
+    "upstreamLayers": 111,
+    "removedSymbols": 25,
+    "removedBuildingLayers": 2,
+    "removedOtherExtrusions": 0,
+    "addedBuildingOutlines": 1,
+    "outputLayers": 85
+  }
+}

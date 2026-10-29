@@ -1,5 +1,5 @@
 // Reconciles the native Map/Camera component introduced in Shashank's PR #12.
-import { Camera, GeoJSONSource, Images, Layer, Map, type CameraRef, type MapRef } from "@maplibre/maplibre-react-native";
+import { Camera, GeoJSONSource, Images, Layer, Map, type CameraRef, type MapProps, type MapRef } from "@maplibre/maplibre-react-native";
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -13,6 +13,8 @@ const images = {
   "entrance-steps": require("../../assets/images/entrances/stair_enterance.png"),
   "entrance-ramp": require("../../assets/images/entrances/ramp_enterance.png"),
 };
+
+const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
 export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
   const map = useRef<MapRef>(null);
@@ -61,7 +63,7 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
       setViewport((old) => old.width === width && old.height === height ? old : { width, height });
     }}>
       <Map
-        ref={map} mapStyle={CAMPUS_STYLE} style={styles.map} testID="campus-map"
+        ref={map} mapStyle={baseStyle} style={styles.map} testID="campus-map"
         attribution={false} logo={false}
         compass compassPosition={{ top: 6, right: 6 }} androidView="texture"
         onWillStartLoadingMap={() => { setLoaded(false); onInvalidated(); }}

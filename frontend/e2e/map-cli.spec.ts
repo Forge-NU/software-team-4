@@ -1,16 +1,18 @@
 /// <reference types="node" />
 import { execFile } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { resolve } from "node:path";
 import { promisify } from "node:util";
 import { expect, test } from "@playwright/test";
 
 const execute = promisify(execFile);
 const api = "http://127.0.0.1:8000";
+const session = `map-e2e-${randomUUID()}`;
 const cli = resolve(process.cwd(), "../scripts/map-cli.mjs");
 
 async function command(value: string, wait = 20) {
   try {
-    const { stdout } = await execute(process.execPath, [cli, "--api", api, "--wait", String(wait), ...value.split(" ")]);
+    const { stdout } = await execute(process.execPath, [cli, "--api", api, "--session", session, "--wait", String(wait), ...value.split(" ")]);
     return { code: 0, stdout };
   } catch (error) {
     const failure = error as Error & { code: number; stdout: string };
@@ -18,11 +20,22 @@ async function command(value: string, wait = 20) {
   }
 }
 
-test("terminal controls the real compact MapLibre map and acknowledges rendered bounds", async ({ page, request }) => {
+test("terminal controls the real compact MapLibre map and acknowledges rendered bounds", async ({ page, request, context }) => {
   test.setTimeout(180_000);
+  // Give this real browser/API/CLI pair its own backend namespace. Other open
+  // app windows must not satisfy its render receipts or offline assertions.
+  await context.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/map\/sessions\/campus(?:[/?]|$)/, async (route) => {
+    const url = new URL(route.request().url());
+    url.pathname = url.pathname.replace("/map/sessions/campus", `/map/sessions/${session}`);
+    await route.continue({ url: url.href });
+  });
   page.on("pageerror", (error) => console.error(`Browser error: ${error.message}`));
   page.on("console", (message) => { if (message.type() === "error") console.error(message.text()); });
   page.on("requestfailed", (request) => console.error(`Request failed: ${request.url()} ${request.failure()?.errorText}`));
+  const upstreamStyleRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().startsWith("https://tiles.openfreemap.org/styles/")) upstreamStyleRequests.push(request.url());
+  });
   await page.setViewportSize({ width: 342, height: 900 });
   // Fail clearly if the separately started bridge is unavailable.
   expect((await request.get(`${api}/health`)).ok()).toBeTruthy();
@@ -50,9 +63,12 @@ test("terminal controls the real compact MapLibre map and acknowledges rendered 
     if (result.code) await page.screenshot({ path: "test-results/map-command-failed.png", fullPage: true });
     expect(result.stdout, `CLI exit ${result.code}`).toContain("camera frame acknowledged");
     expect(result.code).toBe(0);
+    // The map starts with the reviewed, annotation-free local style.
+    // Loading an upstream style first could briefly show unowned POIs/labels.
+    expect(upstreamStyleRequests).toEqual([]);
     await expect(page.getByTestId("map-selection-title")).toContainText("5 entrances");
     await expect(page.getByTestId("entrance-list").getByRole("button")).toHaveCount(5);
-    const status = await (await request.get(`${api}/map/sessions/campus`)).json();
+    const status = await (await request.get(`${api}/map/sessions/${session}`)).json();
     const proof = status.applied_clients.find((client: { renderer: string; viewport: { width: number } }) =>
       client.renderer === "web" && client.viewport.width < 325);
     expect(proof).toBeTruthy();
@@ -80,13 +96,12 @@ test("terminal controls the real compact MapLibre map and acknowledges rendered 
   expect(resized.code, resized.stdout).toBe(0);
 
   // Closing the renderer must not manufacture a displayed acknowledgement.
-  const context = page.context();
   await page.close();
   await new Promise((done) => setTimeout(done, 5500));
   const disconnected = await command("/entrances Richards_Hall", 1);
   expect(disconnected.code).toBe(2);
   expect(disconnected.stdout).toContain("map offline");
-  const queued = await (await request.get(`${api}/map/sessions/campus`)).json();
+  const queued = await (await request.get(`${api}/map/sessions/${session}`)).json();
   const reopened = await context.newPage();
   await reopened.setViewportSize({ width: 342, height: 900 });
   await reopened.goto("/welcome");
@@ -96,7 +111,7 @@ test("terminal controls the real compact MapLibre map and acknowledges rendered 
   }).toPass();
   await expect(reopened.getByTestId("map-selection-title")).toContainText("Richards Hall");
   await expect.poll(async () => {
-    const state = await (await request.get(`${api}/map/sessions/campus/status?revision=${queued.revision}&epoch=${queued.epoch}`)).json();
+    const state = await (await request.get(`${api}/map/sessions/${session}/status?revision=${queued.revision}&epoch=${queued.epoch}`)).json();
     return state.status;
   }, { timeout: 60_000 }).toBe("applied");
   await reopened.close();
