@@ -1,0 +1,44 @@
+# GraphHopper config for local walking routes around campus.
+# Based on config-example.yml from GraphHopper 11.1.
+graphhopper:
+  datareader.file: boston.osm.pbf
+  graph.location: graph-cache
+
+  profiles:
+    - name: foot
+      custom_model_files: [foot.json]
+
+  # Speeds up /route requests. Rebuilt automatically when the graph is rebuilt.
+  profiles_ch:
+    - profile: foot
+  profiles_lm: []
+
+  # The values GraphHopper's built-in foot.json needs (it lists them on startup if any are missing).
+  graph.encoded_values: foot_access, foot_priority, foot_average_speed, hike_rating, country, road_class, foot_road_access, mtb_rating
+
+  prepare.min_network_size: 200
+  prepare.subnetworks.threads: 1
+  routing.snap_preventions_default: tunnel, bridge, ferry
+  routing.non_ch.max_waypoint_distance: 1000000
+  # Required setting. Empty so walking routes can use every road type.
+  import.osm.ignored_highways: ""
+  graph.dataaccess.default_type: RAM_STORE
+
+server:
+  application_connectors:
+    - type: http
+      port: 8989
+      bind_host: localhost
+      max_request_header_size: 50k
+  request_log:
+    appenders: []
+  admin_connectors:
+    - type: http
+      port: 8990
+      bind_host: localhost
+
+logging:
+  appenders:
+    - type: console
+      time_zone: UTC
+      log_format: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
