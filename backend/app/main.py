@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
-from app.db import DbSession
+from app.core.db import DbSession
 from app.routers import buildings, dining
 
 app = FastAPI(title="Campus Nav API")
