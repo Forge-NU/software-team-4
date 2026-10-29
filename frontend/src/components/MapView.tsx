@@ -2,10 +2,11 @@
 import { Camera, GeoJSONSource, Images, Layer, Map, type CameraRef, type MapProps, type MapRef } from "@maplibre/maplibre-react-native";
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
+import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 
 import {
   CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
-  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, isCompactFrame, sameEntranceIds,
+  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
   type CampusMapProps,
 } from "@/map/types";
 
@@ -25,30 +26,37 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
   const selection = frame?.selection;
 
   useEffect(() => {
-    if (!loaded || !active || !selection || !frame || !viewport.width || !viewport.height) return;
+    if (!loaded || !active || !selection?.building.center || !frame || !viewport.width || !viewport.height) return;
+    const targetCamera = fitBuildingCamera(selection.building.center,
+      selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
+      viewport, CAMERA_PADDING);
+    if (!targetCamera) return;
     let disposed = false;
     let checking = false;
     let applied = false;
     let cameraApplied = false;
     const initialFrame = renderedFrames.current;
     void camera.current?.setStop({
-      bounds: selection.bounds, duration: 0, bearing: 0, pitch: 0,
-      padding: { top: CAMERA_PADDING, right: CAMERA_PADDING, bottom: CAMERA_PADDING, left: CAMERA_PADDING },
+      ...targetCamera, duration: 0, bearing: 0, pitch: 0,
+      padding: { top: 0, right: 0, bottom: 0, left: 0 },
     }).then(() => { cameraApplied = true; }).catch(() => { onInvalidated(); onError("Could not adjust the map camera."); });
     const verify = async () => {
       if (disposed || checking || applied || !cameraApplied || renderedFrames.current <= initialFrame || !map.current) return;
       checking = true;
       try {
-        const bounds = await map.current.getBounds();
-        const rendered = await map.current.queryRenderedFeatures({ layers: [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER] });
+        const [bounds, center, centerPixel, rendered] = await Promise.all([
+          map.current.getBounds(), map.current.getCenter(), map.current.project(selection.building.center),
+          map.current.queryRenderedFeatures({ layers: [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER] }),
+        ]);
         const ids = [...new Set(rendered.map((feature) => String(feature.properties?.entrance_id ?? feature.id)))];
         const positions = await Promise.all(selection.entrances.features.map((feature) =>
           map.current!.project(feature.geometry.coordinates as [number, number])));
         if (!disposed && containsBounds(bounds, selection.bounds) && sameEntranceIds(ids, frame) &&
-          isCompactFrame(positions, viewport)) {
+          areMarkersInFrame(positions, viewport) && isBuildingCentered(centerPixel, viewport)) {
           applied = true;
           onError(null);
-          onApplied({ epoch: frame.epoch, revision: frame.revision, entrance_ids: ids, bounds, viewport, renderer: "native" });
+          onApplied({ epoch: frame.epoch, revision: frame.revision, entrance_ids: ids, bounds,
+            center, center_pixel: centerPixel, viewport, renderer: "native" });
         }
       } catch { /* A frame or style image may still be loading; retry after rendering. */ }
       finally { checking = false; }

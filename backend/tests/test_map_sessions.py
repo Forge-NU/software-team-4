@@ -4,6 +4,7 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
+from app import campus_inventory
 from app.campus_inventory import campus_data, resolve_building
 from app.main import app
 from app.routers import map_sessions
@@ -28,12 +29,17 @@ def frame(client, client_id="map-one"):
     result = client.get(f"/map/sessions/campus?client_id={client_id}")
     assert result.status_code == 200
     state = result.json()
+    selection = state["selection"]
+    center = selection["building"]["center"]
+    west, south, east, north = selection["bounds"]
     return {
         "client_id": client_id,
         "epoch": state["epoch"],
         "revision": state["revision"],
         "entrance_ids": [f["id"] for f in state["selection"]["entrances"]["features"]],
-        "bounds": state["selection"]["bounds"],
+        "bounds": [min(west, center[0]), min(south, center[1]), max(east, center[0]), max(north, center[1])],
+        "center": center,
+        "center_pixel": [160, 148],
         "viewport": {"width": 320, "height": 296},
         "renderer": "web",
     }
@@ -49,6 +55,11 @@ def test_corrected_inventory_counts_shared_identity_and_snapshot(bridge):
         assert receipt["source"]["mode"] == "committed_snapshot"
         assert receipt["source"]["fetchCompletedAt"] == "2026-10-28T21:46:03.554Z"
         selections.append(client.get("/map/sessions/campus").json()["selection"])
+    assert selections[0]["building"]["center"] == [-71.088547, 42.339264]
+    assert selections[1]["building"]["center"] == [-71.088767, 42.339922]
+    for selection in selections:
+        west, south, east, north = selection["bounds"]
+        assert selection["building"]["center"] != [(west + east) / 2, (south + north) / 2]
     entrances = {f["id"]: f for selection in selections for f in selection["entrances"]["features"]}
     assert len(entrances) == 8
     assert sum(f["properties"]["approach_type"] == "steps" for f in entrances.values()) == 7
@@ -85,6 +96,36 @@ def test_ambiguous_name_reports_candidates_without_guessing():
     assert len(error.value.detail["candidates"]) == 2
 
 
+@pytest.mark.parametrize("longitude,latitude", [
+    (None, 42), ("-71.08", 42), (True, 42), (float("nan"), 42),
+    (float("inf"), 42), (181, 42), (-71, None), (-71, 91), (-71, 86),
+])
+def test_invalid_building_center_is_actionable_and_never_replaced_by_doorway_midpoint(bridge, monkeypatch, longitude, latitude):
+    client, _, _ = bridge
+    data = deepcopy(campus_data())
+    building = next(b for b in data["inventory"]["buildings"] if b["building_id"] == "BLDG_RICHARDS")
+    building.update(longitude=longitude, latitude=latitude)
+    monkeypatch.setattr(campus_inventory, "campus_data", lambda: data)
+    response = client.post("/map/sessions/campus/commands", json={"command": "/enterances Richards_Hall"})
+    assert response.status_code == 422
+    assert response.json()["detail"]["code"] == "invalid_building_coordinates"
+    assert "Correct the Buildings coordinates" in response.json()["detail"]["message"]
+    assert client.get("/map/sessions/campus").json()["revision"] == 0
+
+
+def test_building_center_accepts_numeric_zero_and_requires_both_fields(bridge, monkeypatch):
+    client, _, _ = bridge
+    data = deepcopy(campus_data())
+    building = next(b for b in data["inventory"]["buildings"] if b["building_id"] == "BLDG_RICHARDS")
+    building.update(longitude=0, latitude=0)
+    monkeypatch.setattr(campus_inventory, "campus_data", lambda: data)
+    assert command(client)["building"]["center"] == [0, 0]
+    del building["longitude"]
+    result = client.post("/map/sessions/campus/commands", json={"command": "/entrances Richards_Hall"})
+    assert result.status_code == 422
+    assert client.get("/map/sessions/campus").json()["revision"] == 1
+
+
 def test_only_matching_live_render_ack_applies_and_repeat_requires_new_ack(bridge):
     client, _, now = bridge
     first = command(client)
@@ -114,6 +155,13 @@ def test_only_matching_live_render_ack_applies_and_repeat_requires_new_ack(bridg
     (lambda ack: ack.update(bounds=[-71, 42, -72, 43]), 422),
     (lambda ack: ack.update(bounds=[ack["bounds"][1], ack["bounds"][0], ack["bounds"][3], ack["bounds"][2]]), 422),
     (lambda ack: ack.update(bounds=[-71.0885, 42.3398, -71.0884, 42.3399]), 422),
+    (lambda ack: ack.pop("center"), 422),
+    (lambda ack: ack.update(center=[-71.088767, 42.339922]), 422),
+    (lambda ack: ack.update(center=[181, 42]), 422),
+    (lambda ack: ack.update(center=[-71]), 422),
+    (lambda ack: ack.pop("center_pixel"), 422),
+    (lambda ack: ack.update(center_pixel=[120, 148]), 422),
+    (lambda ack: ack.update(center_pixel=[160, 175]), 422),
     (lambda ack: ack["viewport"].update(width=0), 422),
     (lambda ack: ack.update(renderer="printed-geojson"), 422),
 ])
@@ -135,6 +183,18 @@ def test_full_camera_bounds_and_id_order_independence(bridge):
     result = client.post("/map/sessions/campus/ack", json=ack)
     assert result.status_code == 200
     assert result.json()["applied_clients"][0]["viewport"] == {"width": 320, "height": 296}
+    assert result.json()["applied_clients"][0]["center"] == [-71.088547, 42.339264]
+    assert result.json()["applied_clients"][0]["center_pixel"] == [160, 148]
+
+
+def test_rejects_bounds_that_omit_building_center_even_when_all_doors_fit(bridge):
+    client, _, _ = bridge
+    command(client)
+    ack = frame(client)
+    ack["bounds"] = client.get("/map/sessions/campus").json()["selection"]["bounds"]
+    response = client.post("/map/sessions/campus/ack", json=ack)
+    assert response.status_code == 422
+    assert "building center" in response.json()["detail"]
 
 
 def test_live_renderer_can_invalidate_previous_proof_and_ack_fresh_frame(bridge):

@@ -2,10 +2,11 @@ import { Map as LibreMap, setWorkerUrl, type GeoJSONSource, type StyleSpecificat
 import { Asset } from "expo-asset";
 import { useEffect, useRef } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 
 import {
   CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
-  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, isCompactFrame, sameEntranceIds,
+  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
   type CampusMapProps,
 } from "@/map/types";
 
@@ -68,14 +69,18 @@ export function MapView(props: CampusMapProps) {
         (instance.getSource("campus-illustrations") as GeoJSONSource).setData(frame?.overlays.illustrations ?? EMPTY_LINES);
         (instance.getSource("campus-surface") as GeoJSONSource).setData(frame?.overlays.surface_ways ?? EMPTY_LINES);
         if (!active) { fittedKey = ""; appliedKey = ""; return; }
-        if (!frame || !selection) return;
+        if (!frame || !selection?.building.center) return;
         const { width, height } = instance.getContainer().getBoundingClientRect();
         const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
         if (width > 0 && height > 0 && fittedKey !== key) {
           instance.resize();
+          const targetCamera = fitBuildingCamera(selection.building.center,
+            selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
+            { width, height }, CAMERA_PADDING);
+          if (!targetCamera) return;
           fitFrame = frameCount;
-          instance.fitBounds([[selection.bounds[0], selection.bounds[1]], [selection.bounds[2], selection.bounds[3]]],
-            { padding: CAMERA_PADDING, duration: 0, maxZoom: 20, bearing: 0, pitch: 0 });
+          instance.jumpTo({ ...targetCamera, bearing: 0, pitch: 0,
+            padding: { top: 0, right: 0, bottom: 0, left: 0 } });
           fittedKey = key;
           appliedKey = "";
         }
@@ -121,18 +126,23 @@ export function MapView(props: CampusMapProps) {
       observer.observe(container.current);
       timer = setInterval(() => {
         const { frame, active, onApplied } = latest.current;
-        if (!ready || !active || !frame?.selection || disposed || frameCount <= fitFrame) return;
+        if (!ready || !active || !frame?.selection?.building.center || disposed || frameCount <= fitFrame) return;
         const { width, height } = instance.getContainer().getBoundingClientRect();
         const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
         if (key === appliedKey || key !== fittedKey || instance.isMoving()) return;
         const bounds = instance.getBounds().toArray().flat() as [number, number, number, number];
+        const center = instance.getCenter();
+        const centerPixel = instance.project(frame.selection.building.center);
         const ids = [...new Set(instance.queryRenderedFeatures({ layers: [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER] }).map((feature) => String(feature.properties.entrance_id ?? feature.id)))];
         const points = frame.selection.entrances.features.map((feature) => instance.project(feature.geometry.coordinates as [number, number]));
         if (sameEntranceIds(ids, frame) && containsBounds(bounds, frame.selection.bounds) &&
-          isCompactFrame(points.map(({ x, y }) => [x, y]), { width, height })) {
+          areMarkersInFrame(points.map(({ x, y }) => [x, y]), { width, height }) &&
+          isBuildingCentered([centerPixel.x, centerPixel.y], { width, height })) {
           appliedKey = key;
           latest.current.onError(null);
-          onApplied({ epoch: frame.epoch, revision: frame.revision, entrance_ids: ids, bounds, viewport: { width, height }, renderer: "web" });
+          onApplied({ epoch: frame.epoch, revision: frame.revision, entrance_ids: ids, bounds,
+            center: [center.lng, center.lat], center_pixel: [centerPixel.x, centerPixel.y],
+            viewport: { width, height }, renderer: "web" });
         }
       }, 250);
     })().catch(() => latest.current.onError("MapLibre could not start in this browser."));

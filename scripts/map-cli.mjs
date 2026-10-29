@@ -12,6 +12,9 @@ Without a command, opens a terminal REPL. Use /help or /quit.
 Exit codes: 0 applied; 2 queued/offline/timed out/superseded; 1 invalid/unavailable.
 The map tab must be open, visible, connected and renderable to acknowledge display.`;
 
+const validCenter = (value) => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
+  && value[0] >= -180 && value[0] <= 180 && Math.abs(value[1]) <= 85.05112878;
+
 export function parseOptions(args) {
   const options = {
     api: process.env.FORGE_MAP_API_URL || 'http://127.0.0.1:8000',
@@ -71,10 +74,11 @@ export async function runCommand(command, options, write = console.log) {
     const accepted = await request(`${endpoint}/commands`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ command }),
     });
-    if (!accepted.epoch || !Number.isInteger(accepted.revision) || !accepted.building || !accepted.source) {
+    if (!accepted.epoch || !Number.isInteger(accepted.revision) || !validCenter(accepted.building?.center) || !accepted.source) {
       throw new Error('Map API returned an invalid command receipt.');
     }
     write(`Queued ${accepted.building.name}: ${accepted.entrance_count} entrances (revision ${accepted.revision}, session ${options.session}).`);
+    write(`Target building center [longitude, latitude]: ${accepted.building.center.join(', ')}.`);
     write(`Snapshot ${accepted.source.fetchCompletedAt}; ${accepted.source.inventoryVersion}.`);
     let status = accepted;
     const deadline = performance.now() + options.wait * 1000;
@@ -86,7 +90,18 @@ export async function runCommand(command, options, write = console.log) {
       if (status.status === 'applied') {
         if (!status.applied_clients?.length) throw new Error('Map API reported display without a renderer acknowledgement.');
         const client = status.applied_clients[0];
+        if (!validCenter(client.center) || client.center.some((coordinate, index) => Math.abs(coordinate - accepted.building.center[index]) > 1e-7)) {
+          throw new Error('Map API reported display without the requested building-centered camera.');
+        }
+        const viewport = client.viewport;
+        const pixel = client.center_pixel;
+        if (!Number.isFinite(viewport?.width) || !Number.isFinite(viewport?.height) || viewport.width <= 0 || viewport.height <= 0
+          || !Array.isArray(pixel) || pixel.length !== 2 || !pixel.every(Number.isFinite)
+          || Math.abs(pixel[0] - viewport.width / 2) > 1 || Math.abs(pixel[1] - viewport.height / 2) > 1) {
+          throw new Error('Map API reported display without centering the building in the map viewport.');
+        }
         write(`Displayed ${accepted.entrance_count} entrances in the ${client.renderer} map (${client.viewport.width}×${client.viewport.height}); camera frame acknowledged.`);
+        write(`Confirmed camera center [longitude, latitude]: ${client.center.join(', ')}.`);
         return 0;
       }
       if (status.status === 'superseded') {

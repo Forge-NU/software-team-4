@@ -41,6 +41,10 @@ class Acknowledgement(BaseModel):
     entrance_ids: list[str] = Field(min_length=1, max_length=1000)
     # Actual visible map bounds after fitting, ordered west/south/east/north.
     bounds: list[float] = Field(min_length=4, max_length=4)
+    # Actual camera center, read back after rendering the building-centered frame.
+    center: list[float] = Field(min_length=2, max_length=2)
+    # Screen projection of the building point in logical viewport units.
+    center_pixel: list[float] = Field(min_length=2, max_length=2)
     viewport: Viewport
     renderer: Literal["web", "native"]
 
@@ -193,6 +197,19 @@ def acknowledge(session_id: str, ack: Acknowledgement):
         expected = {f["id"] for f in session.selection["entrances"]["features"]}
         if len(ack.entrance_ids) != len(set(ack.entrance_ids)) or set(ack.entrance_ids) != expected:
             raise HTTPException(422, "Rendered entrance IDs do not match the selected physical doorways.")
+        longitude, latitude = ack.center
+        if not all(math.isfinite(value) for value in ack.center) or not (
+            -180 <= longitude <= 180 and -85.05112878 <= latitude <= 85.05112878
+        ):
+            raise HTTPException(422, "Camera center must be finite [longitude, latitude] within Web Mercator coverage.")
+        target_center = session.selection["building"]["center"]
+        if any(abs(actual - target) > 1e-7 for actual, target in zip(ack.center, target_center)):
+            raise HTTPException(422, "The camera center does not match the selected building's inventory coordinates.")
+        if not all(math.isfinite(value) for value in ack.center_pixel) or (
+            abs(ack.center_pixel[0] - ack.viewport.width / 2) > 1
+            or abs(ack.center_pixel[1] - ack.viewport.height / 2) > 1
+        ):
+            raise HTTPException(422, "The building coordinate is not at the physical center of the map viewport.")
         west, south, east, north = ack.bounds
         if not all(math.isfinite(value) for value in ack.bounds) or not (
             -180 <= west <= east <= 180 and -90 <= south <= north <= 90
@@ -205,11 +222,15 @@ def acknowledge(session_id: str, ack: Acknowledgement):
             and east >= target[2] - tolerance and north >= target[3] - tolerance
         ):
             raise HTTPException(422, "The camera frame does not contain every selected entrance.")
+        if not (west - tolerance <= longitude <= east + tolerance and south - tolerance <= latitude <= north + tolerance):
+            raise HTTPException(422, "The camera frame does not contain its building center.")
         client.ack = {
             "revision": ack.revision,
             "renderer": ack.renderer,
             "entrance_ids": ack.entrance_ids,
             "bounds": ack.bounds,
+            "center": ack.center,
+            "center_pixel": ack.center_pixel,
             "viewport": ack.viewport.model_dump(),
         }
         client.last_seen = store.clock()

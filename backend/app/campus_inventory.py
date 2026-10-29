@@ -86,6 +86,23 @@ def select_command(command: str) -> dict:
     data = campus_data()
     inventory = data["inventory"]
     building = resolve_building(inventory, query)
+    longitude, latitude = building.get("longitude"), building.get("latitude")
+    if not all(
+        isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+        for value in (longitude, latitude)
+    ) or not (-180 <= longitude <= 180 and -85.05112878 <= latitude <= 85.05112878):
+        raise HTTPException(
+            422,
+            {
+                "code": "invalid_building_coordinates",
+                "message": (
+                    f"{building['name']} needs valid building longitude/latitude within the map's "
+                    "Web Mercator coverage. Correct the Buildings coordinates and publish a "
+                    "validated inventory snapshot before centering this building."
+                ),
+            },
+        )
+    building_center = [longitude, latitude]
     names = {b["building_id"]: b["name"] for b in inventory["buildings"]}
     served = {e["entrance_id"]: set() for e in inventory["entrances"]}
     for link in inventory["entrance_building_access"]:
@@ -119,7 +136,7 @@ def select_command(command: str) -> dict:
     latitudes = [f["geometry"]["coordinates"][1] for f in features]
     bounds = [min(longitudes), min(latitudes), max(longitudes), max(latitudes)]
     return {
-        "building": {"id": building["building_id"], "name": building["name"]},
+        "building": {"id": building["building_id"], "name": building["name"], "center": building_center},
         "entrances": {"type": "FeatureCollection", "features": features, "bbox": bounds},
         "bounds": bounds,
         "source": {

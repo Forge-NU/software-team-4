@@ -27,18 +27,20 @@ function reply(response, body, code = 200) {
 
 const receipt = {
   epoch: 'epoch-one', revision: 7, status: 'queued', entrance_count: 5,
-  building: { id: 'BLDG_RICHARDS', name: 'Richards Hall' },
+  building: { id: 'BLDG_RICHARDS', name: 'Richards Hall', center: [-71.088547, 42.339264] },
   source: { fetchCompletedAt: '2026-10-28T21:46:03.554Z', inventoryVersion: 'sha256:test' },
 };
 
 test('only reports displayed after matching live renderer acknowledgement', async () => {
   const output = [];
   await withAPI((request, response) => reply(response, request.method === 'POST' ? receipt : {
-    ...receipt, status: 'applied', applied_clients: [{ renderer: 'web', viewport: { width: 320, height: 296 } }],
+    ...receipt, status: 'applied', applied_clients: [{ renderer: 'web', center: receipt.building.center, center_pixel: [160, 148], viewport: { width: 320, height: 296 } }],
   }), async (api) => {
     assert.equal(await runCommand('/entrances Richards_Hall', { api, session: 'campus', wait: 1 }, (line) => output.push(line)), 0);
   });
   assert.match(output.join('\n'), /Displayed 5 entrances.*320×296/);
+  assert.match(output.join('\n'), /Target building center.*-71.088547, 42.339264/);
+  assert.match(output.join('\n'), /Confirmed camera center.*-71.088547, 42.339264/);
 });
 
 test('offline receipt never claims display and returns queued exit code', async () => {
@@ -69,5 +71,23 @@ test('rejects mismatched epoch and unacknowledged claimed display', async () => 
     await withAPI((request, response) => reply(response, request.method === 'POST' ? receipt : result), async (api) => {
       assert.equal(await runCommand('/entrances Richards_Hall', { api, session: 'campus', wait: 1 }, () => {}), 1);
     });
+  }
+});
+
+test('does not claim display when the camera or projected building center differs', async () => {
+  const valid = { renderer: 'web', center: receipt.building.center, center_pixel: [160, 148], viewport: { width: 320, height: 296 } };
+  for (const client of [
+    { ...valid, center: undefined },
+    { ...valid, center: [-71.088767, 42.339922] },
+    { ...valid, center_pixel: undefined },
+    { ...valid, center_pixel: [150, 148] },
+  ]) {
+    const output = [];
+    await withAPI((request, response) => reply(response, request.method === 'POST' ? receipt : {
+      ...receipt, status: 'applied', applied_clients: [client],
+    }), async (api) => {
+      assert.equal(await runCommand('/enterances Richards_Hall', { api, session: 'campus', wait: 1 }, (line) => output.push(line)), 1);
+    });
+    assert.doesNotMatch(output.join('\n'), /Displayed/);
   }
 });

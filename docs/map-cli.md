@@ -2,8 +2,10 @@
 
 The separate Node terminal sends entrance selections to the existing FastAPI
 application. The open Campus Map tab polls that session, replaces its entrance
-markers, fits the compact MapLibre frame, and acknowledges the rendered frame.
-The terminal reports **Displayed** only after that acknowledgement. It does not
+markers, centers the building's stored coordinates in the compact MapLibre
+frame, and adjusts zoom to keep every selected entrance visible. The map
+acknowledges the rendered markers and center before the terminal reports
+**Displayed**. The terminal does not
 add a command box to the mobile UI or connect the prototype category controls.
 
 ## Run locally
@@ -71,6 +73,16 @@ and apostrophes normalized. Stable IDs such as `BLDG_RICHARDS` also work. Unknow
 and ambiguous names return an error with candidates; the service does not guess
 partial or fuzzy names. Both command spellings are supported.
 
+Both command spellings use the building's saved `[longitude, latitude]` as the
+exact center of the visible map frame. Zoom adapts to the selected entrance
+positions and the measured container size, including square and rectangular
+layouts. All entrance markers remain visible with a 28-point margin. A building
+point away from its door cluster therefore needs a wider view. The coordinates
+remain the saved inventory facts; the camera does not relocate the building or
+doors. A missing, nonnumeric, nonfinite or unsupported building coordinate pair
+returns HTTP 422 with an actionable error instead of silently choosing another
+anchor. Update and review the building record before sending that command again.
+
 CLI defaults are `--api http://127.0.0.1:8000`, `--session campus`, and `--wait 12`
 seconds. `FORGE_MAP_API_URL` and `FORGE_MAP_SESSION` set terminal defaults; flags
 override them. `--help` lists usage. Exit codes are 0 for a confirmed rendered
@@ -121,8 +133,10 @@ building/street names and road shields. The app adds its inventory-controlled
 entrance icons separately. Both 2D building fills and 3D building extrusions are
 removed; thin, flat building outlines retain spatial context. The QGIS authoring
 project keeps its existing styling. Removing these visual layers does not move
-the stored doorway coordinates. Camera padding is 28 logical pixels in
-the actual compact container. Native rendering uses MapLibre React Native 11.5;
+the stored doorway coordinates. The zoom calculation reserves 28 logical pixels
+around the selected markers. The camera uses zero inset so the saved building
+point projects to the physical center of the actual compact container. Native
+rendering uses MapLibre React Native 11.5;
 the same Expo screen uses MapLibre GL JS 6.16.0 on web for browser support.
 The npm `postinstall` step prepares its matching ESM worker in Expo's `public/`
 directory; the web renderer sets that worker URL explicitly because Metro does
@@ -159,14 +173,14 @@ or digit. Responses expose an epoch UUID and increasing revision.
 | --- | --- |
 | `GET ?client_id=<id>&rendered_revision=<n>` | Poll selection/overlays, heartbeat the client and invalidate its previous receipt when its current proof revision differs. Use 0 when no frame proof is valid. |
 | `POST /commands` with `{command}` | Validate/resolve selection; return HTTP 202 and receipt. |
-| `POST /ack` | Record verified renderer, unique IDs, visible bounds and viewport for the current epoch/revision. |
+| `POST /ack` | Record verified renderer, unique IDs, actual camera center, projected building center, visible bounds and viewport for the current epoch/revision. |
 | `GET /status?revision=<n>&epoch=<uuid>` | Check a specific command without creating a client heartbeat. |
 
 Selection shape:
 
 ```text
 {
-  building: {id, name},
+  building: {id, name, center: [longitude, latitude]},
   entrances: GeoJSON FeatureCollection (feature.id = stable entrance_id),
   bounds: [west, south, east, north],
   source: {fetchCompletedAt, inventoryVersion, mode: "committed_snapshot", ...}
@@ -178,11 +192,16 @@ Poll responses also include `overlays.approaches`, `overlays.illustrations` and
 `[longitude, latitude]`. Null selection means no command has been sent.
 
 The renderer sends an acknowledgement only after it confirms the current
-entrance markers and camera frame. Its payload contains `client_id`, `epoch`,
-`revision`, `entrance_ids`, visible `bounds: [west,south,east,north]`,
-`viewport: {width,height}`, and `renderer: "web" | "native"`. The API rejects
-stale epochs/revisions, missing/extra/duplicate IDs, invalid viewport dimensions,
-and frames that do not contain every selected entrance. This is an application
+entrance markers and centered camera frame. Its payload contains `client_id`,
+`epoch`, `revision`, `entrance_ids`, actual `center: [longitude,latitude]`,
+the building's projected `center_pixel: [x,y]`, visible
+`bounds: [west,south,east,north]`, `viewport: {width,height}`, and
+`renderer: "web" | "native"`. The API rejects stale epochs/revisions,
+missing/extra/duplicate IDs, invalid viewport dimensions, frames that omit an
+entrance, camera centers that differ from the saved building point, and projected
+building points more than one logical pixel from `[width/2,height/2]`. The center
+comparison allows `1e-7` degrees for floating-point precision. Applied-client
+status receipts retain both center fields for inspection. This is an application
 render receipt, not an independent guarantee of graphics-driver output.
 
 A heartbeat is live for five seconds. `applied` requires a matching receipt from
@@ -202,10 +221,11 @@ after one hour without requests. The service accepts at most 32 sessions and
 .venv/Scripts/python.exe -m pytest tests -q
 # From the repository root:
 node --test scripts/map-cli.test.mjs
+node --experimental-strip-types --test frontend/scripts/building-camera.test.mjs
 ```
 
 Backend tests cover the corrected 5/5/8 inventory, aliases and ambiguity,
-replacement/repeat revisions, exact shared identity, stale epochs,
+replacement/repeat revisions, saved building centers, exact shared identity, stale epochs,
 acknowledgement validation, disconnection/reconnection, expiry/capacity, and the
 existing building routes. CLI tests cover success, offline state, invalid input,
 API errors, supersession and false display receipts. Frontend lint, typecheck
@@ -222,11 +242,13 @@ The Starlette TestClient may emit an upstream deprecation warning for its
 existing `httpx` integration; the repository's pinned versions still run these
 tests successfully.
 
-Verified on October 29, 2026: 27 backend tests, 66 Node tests (inventory, CLI,
-worker preparation and the base-style policy), Expo lint, TypeScript checking, all six Playwright tests
+Verified on October 29, 2026: 45 backend tests, 73 Node tests (inventory, CLI,
+worker preparation, the base-style policy and building-centered camera math),
+Expo lint, TypeScript checking, all six Playwright tests
 (including the live external CLI driving the actual web MapLibre canvas), and
 Android JavaScript/Hermes export. The live map test covers Richards/Hayden,
 five unique markers each, eight in their union, aliases, repeated selections,
+building coordinates at frame center in square and rectangular layouts,
 unknown input, compact viewport resizing, offline commands and reopening a
 queued selection. Android prebuild passed in an isolated copy; APK compilation
 was stopped to free resources before completion. Native device/emulator runtime
