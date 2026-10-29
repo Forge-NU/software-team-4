@@ -31,7 +31,7 @@ campus-nav/
 - Git
 - Node.js (current LTS)
 - Python 3.12
-- Expo Go on your phone, or an iOS Simulator / Android Emulator
+- A native development build on your phone/simulator, or a browser for the Expo web target
 
 ## Getting Started
 
@@ -63,11 +63,22 @@ In a separate terminal:
 ```bash
 cd frontend
 npm install
-cp .env.example .env
-npx expo start
+npx expo start --web
 ```
 
-Scan the QR code with Expo Go, or press `i` (iOS Simulator) or `a` (Android Emulator).
+For native maps, create a development build with `npx expo run:android` or
+`npx expo run:ios` (macOS). MapLibre includes native code and requires that build.
+
+### Terminal-controlled map
+
+The separate terminal can select Richards/Hayden entrances in the running Map
+tab. Follow [the setup and command guide](docs/map-cli.md) for the API, native
+device addresses, source snapshot, acknowledgement behavior and verification.
+
+```bash
+node scripts/map-cli.mjs /entrances Richards_Hall
+node scripts/map-cli.mjs /enterances Hayden_Hall
+```
 
 ### 4. Connect the frontend to the backend
 

@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "baseId": "applLK74FDRZecuGt",
+  "tables": [
+    {
+      "id": "tblC6WvI3w6JB8LhA",
+      "name": "Buildings",
+      "primaryFieldId": "fld1lIrZhBRMg7Lj0",
+      "fields": [
+        {
+          "id": "fld1lIrZhBRMg7Lj0",
+          "name": "building_id",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldZafiLeTZSKCjcz",
+          "name": "name",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldYwQs4tB8bhipi6",
+          "name": "verification_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldQcH7YFIsYjj1Bu",
+          "name": "record_state",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fld8KatqZf63ZgKQX",
+          "name": "longitude",
+          "type": "number"
+        },
+        {
+          "id": "fldZtZ3DPPjMl5Ste",
+          "name": "latitude",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "tblAuWo4GYckaNhLL",
+      "name": "Entrances",
+      "primaryFieldId": "fld8TMA5G2gFf26kr",
+      "fields": [
+        {
+          "id": "fld8TMA5G2gFf26kr",
+          "name": "entrance_id",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldFAFapODvc5acY6",
+          "name": "name",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldAy7b3aLJlQhAf9",
+          "name": "approach_type",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldeibiB7PHs7VnPx",
+          "name": "step_free_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldR7A7P8ruWN63ib",
+          "name": "entry_use",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldyqGmmSDJSEUVtW",
+          "name": "access_rule",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldZxhsitwaw2iqev",
+          "name": "operational_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldUDlLAQcMiQXHzZ",
+          "name": "availability_note",
+          "type": "multilineText"
+        },
+        {
+          "id": "fld97PLGpNYS8Q1iU",
+          "name": "longitude",
+          "type": "number"
+        },
+        {
+          "id": "fldHC1tmdefmAVvO6",
+          "name": "latitude",
+          "type": "number"
+        },
+        {
+          "id": "fldgM5fYgP08GwGyF",
+          "name": "verification_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldYDeoa6NFxJPQ9V",
+          "name": "record_state",
+          "type": "singleSelect"
+        }
+      ]
+    },
+    {
+      "id": "tbl3PVeoXyibXZW76",
+      "name": "EntranceBuildingAccess",
+      "primaryFieldId": "fldhEmPVoQhaFmHI1",
+      "fields": [
+        {
+          "id": "fldhEmPVoQhaFmHI1",
+          "name": "entrance_building_access_id",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldsKCaOk8P8gr3iA",
+          "name": "access_rule",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldYk9QoBR7DtvQdI",
+          "name": "availability_note",
+          "type": "multilineText"
+        },
+        {
+          "id": "fldwBlsXfrTEVHyrf",
+          "name": "verification_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldD6wMGAo7Gbvdve",
+          "name": "record_state",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldGN8vbifsywmalb",
+          "name": "entrance_id",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "id": "fld74G8B4stkh8QZZ",
+          "name": "building_id",
+          "type": "multipleRecordLinks"
+        }
+      ]
+    }
+  ]
+}

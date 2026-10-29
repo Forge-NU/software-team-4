@@ -1,0 +1,140 @@
+import { Map as LibreMap, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
+import { Asset } from "expo-asset";
+import { useEffect, useRef } from "react";
+import "maplibre-gl/dist/maplibre-gl.css";
+
+import {
+  CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
+  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, isCompactFrame, sameEntranceIds,
+  type CampusMapProps,
+} from "@/map/types";
+
+const iconUrls = {
+  "entrance-steps": Asset.fromModule(require("../../assets/images/entrances/stair_enterance.png")).uri,
+  "entrance-ramp": Asset.fromModule(require("../../assets/images/entrances/ramp_enterance.png")).uri,
+};
+
+// Expo's web target uses the same session/UI with GL JS; iOS/Android use Native.
+export function MapView(props: CampusMapProps) {
+  const container = useRef<HTMLDivElement>(null);
+  const map = useRef<LibreMap | null>(null);
+  const latest = useRef(props);
+  const apply = useRef<(() => void) | null>(null);
+  useEffect(() => { latest.current = props; apply.current?.(); }, [props]);
+
+  useEffect(() => {
+    let disposed = false;
+    let observer: ResizeObserver | undefined;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    void (async () => {
+      if (disposed || !container.current) return;
+      // Metro does not emit GL JS 6's worker from import.meta.url. npm's
+      // postinstall copies the matching installed worker into Expo public/.
+      setWorkerUrl(new URL("/vendor/maplibre-gl-worker.mjs", window.location.href).href);
+      const instance = new LibreMap({
+        container: container.current, style: CAMPUS_STYLE, center: CAMPUS_CENTER, zoom: 16,
+        attributionControl: false, maxZoom: 21,
+      });
+      map.current = instance;
+      let ready = false;
+      let appliedKey = "";
+      let fittedKey = "";
+      let frameCount = 0;
+      let fitFrame = 0;
+      instance.on("render", () => { frameCount += 1; });
+      instance.on("error", () => {
+        appliedKey = "";
+        latest.current.onInvalidated();
+        latest.current.onError("Some map resources could not load. Check the network connection.");
+      });
+      instance.on("webglcontextlost", () => {
+        ready = false;
+        fittedKey = "";
+        latest.current.onInvalidated();
+        latest.current.onError("Map rendering paused. Waiting for graphics to recover.");
+      });
+      instance.on("webglcontextrestored", () => {
+        ready = Boolean(instance.getLayer(ENTRANCE_LAYER));
+        update();
+      });
+      const update = () => {
+        if (!ready || disposed) return;
+        const { frame, active } = latest.current;
+        const selection = frame?.selection;
+        (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
+        (instance.getSource("campus-approaches") as GeoJSONSource).setData(frame?.overlays.approaches ?? EMPTY_LINES);
+        (instance.getSource("campus-illustrations") as GeoJSONSource).setData(frame?.overlays.illustrations ?? EMPTY_LINES);
+        (instance.getSource("campus-surface") as GeoJSONSource).setData(frame?.overlays.surface_ways ?? EMPTY_LINES);
+        if (!active) { fittedKey = ""; appliedKey = ""; return; }
+        if (!frame || !selection) return;
+        const { width, height } = instance.getContainer().getBoundingClientRect();
+        const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
+        if (width > 0 && height > 0 && fittedKey !== key) {
+          instance.resize();
+          fitFrame = frameCount;
+          instance.fitBounds([[selection.bounds[0], selection.bounds[1]], [selection.bounds[2], selection.bounds[3]]],
+            { padding: CAMERA_PADDING, duration: 0, maxZoom: 20, bearing: 0, pitch: 0 });
+          fittedKey = key;
+          appliedKey = "";
+        }
+      };
+      apply.current = update;
+      instance.on("load", () => {
+        void (async () => {
+          for (const [id, url] of Object.entries(iconUrls)) {
+            const loaded = await instance.loadImage(url);
+            if (disposed) return;
+            instance.addImage(id, loaded.data);
+          }
+          if (disposed) return;
+          for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", "campus-entrances"]) {
+            instance.addSource(id, { type: "geojson", data: EMPTY_LINES });
+          }
+          instance.addLayer({ id: "campus-surface-lines", source: "campus-surface", type: "line",
+            paint: { "line-color": "#ad398f", "line-width": 2, "line-opacity": 0.55 } });
+          instance.addLayer({ id: "campus-approach-lines", source: "campus-approaches", type: "line",
+            paint: { "line-color": "#ad398f", "line-width": 3 } });
+          instance.addLayer({ id: "campus-illustration-lines", source: "campus-illustrations", type: "line",
+            paint: { "line-color": "#0877bb", "line-width": 3, "line-dasharray": [2, 2] } });
+          instance.addLayer({ id: UNKNOWN_ENTRANCE_LAYER, source: "campus-entrances", type: "circle",
+            filter: ["!", ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]]],
+            paint: { "circle-radius": 8, "circle-color": "#6D7484", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
+          instance.addLayer({ id: ENTRANCE_LAYER, source: "campus-entrances", type: "symbol",
+            filter: ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]], layout: {
+            "icon-image": ["match", ["get", "approach_type"], "ramp", "entrance-ramp", "entrance-steps"],
+            "icon-size": ICON_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true,
+          } });
+          instance.on("click", [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER], (event) => {
+            const feature = event.features?.[0];
+            const id = feature?.properties.entrance_id ?? feature?.id;
+            const entrance = latest.current.frame?.selection?.entrances.features.find((feature) => feature.id === id);
+            if (entrance) latest.current.onSelect(entrance);
+          });
+          ready = true;
+          latest.current.onError(null);
+          update();
+        })().catch(() => latest.current.onError("Entrance icons could not load."));
+      });
+      observer = new ResizeObserver(() => { fittedKey = ""; update(); });
+      observer.observe(container.current);
+      timer = setInterval(() => {
+        const { frame, active, onApplied } = latest.current;
+        if (!ready || !active || !frame?.selection || disposed || frameCount <= fitFrame) return;
+        const { width, height } = instance.getContainer().getBoundingClientRect();
+        const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
+        if (key === appliedKey || key !== fittedKey || instance.isMoving()) return;
+        const bounds = instance.getBounds().toArray().flat() as [number, number, number, number];
+        const ids = [...new Set(instance.queryRenderedFeatures({ layers: [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER] }).map((feature) => String(feature.properties.entrance_id ?? feature.id)))];
+        const points = frame.selection.entrances.features.map((feature) => instance.project(feature.geometry.coordinates as [number, number]));
+        if (sameEntranceIds(ids, frame) && containsBounds(bounds, frame.selection.bounds) &&
+          isCompactFrame(points.map(({ x, y }) => [x, y]), { width, height })) {
+          appliedKey = key;
+          latest.current.onError(null);
+          onApplied({ epoch: frame.epoch, revision: frame.revision, entrance_ids: ids, bounds, viewport: { width, height }, renderer: "web" });
+        }
+      }, 250);
+    })().catch(() => latest.current.onError("MapLibre could not start in this browser."));
+    return () => { disposed = true; clearInterval(timer); observer?.disconnect(); apply.current = null; map.current?.remove(); map.current = null; };
+  }, []);
+  return <div ref={container} data-testid="campus-map" aria-label="Interactive campus entrance map" style={{ width: "100%", height: "100%" }} />;
+}

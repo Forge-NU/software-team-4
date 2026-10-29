@@ -1,0 +1,5 @@
+# Preserve the reviewed export bytes used by campus manifest SHA-256 hashes.
+backend/app/data/campus/*.json text eol=lf
+backend/app/data/campus/*.geojson text eol=lf
+tools/campus-inventory/data/snapshots/*.json text eol=lf
+frontend/assets/images/entrances/*.png binary

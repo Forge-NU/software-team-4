@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "coordinateOrder": [
+    "longitude",
+    "latitude"
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "id": "RAMP_VIS_a9f287e730e74a39b16af05bf9a38bd8",
+      "properties": {
+        "fid": 1,
+        "illustration_id": "RAMP_VIS_a9f287e730e74a39b16af05bf9a38bd8",
+        "name": null,
+        "entrance_id": null,
+        "routable": false,
+        "purpose": "ramp_illustration",
+        "notes": null,
+        "qgis_fid": 1
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0884345932,
+            42.3398034077
+          ],
+          [
+            -71.0884958599,
+            42.3397787247
+          ],
+          [
+            -71.0884428725,
+            42.3397056141
+          ],
+          [
+            -71.0884852624,
+            42.3396873364
+          ],
+          [
+            -71.0884588136,
+            42.3396488828
+          ],
+          [
+            -71.0884725,
+            42.3396433
+          ]
+        ],
+        "type": "LineString"
+      }
+    }
+  ]
+}
