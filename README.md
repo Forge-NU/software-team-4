@@ -10,9 +10,11 @@ A Northeastern-specific campus navigation app for new and returning students. Be
 
 - **Frontend:** React Native (Expo, TypeScript, Expo Router)
 - **Backend:** Python, FastAPI
-  **Planned**
+- **Database:** PostgreSQL with PostGIS (local, via Docker), SQLAlchemy + Alembic
+
+**Planned**
+
 - **Hosting:** AWS
-- **Database:** PostgreSQL with PostGIS
 - **Routing:** GraphHopper (outdoor), with tunnel routing to be finalized
 - **Map display:** MapLibre
 
@@ -31,6 +33,7 @@ campus-nav/
 - Git
 - Node.js (current LTS)
 - Python 3.12
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (runs the local database)
 - Expo Go on your phone, or an iOS Simulator / Android Emulator
 
 ## Getting Started
@@ -49,14 +52,34 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env               # Windows: copy .env.example .env
+```
+
+Reactivate the virtual environment every time you open a new terminal.
+
+### 3. Database setup
+
+Make sure Docker Desktop is running, then from `backend/`:
+
+```bash
+docker compose up -d --wait        # start PostgreSQL + PostGIS on localhost:5432
+alembic upgrade head               # create the tables
+python -m app.initial_data         # load the seed data from data/seed/
+```
+
+The database keeps its data between restarts. Stop it with `docker compose stop` and start it again with `docker compose up -d`.
+
+### 4. Run the backend
+
+```bash
 fastapi dev app/main.py --host 0.0.0.0
 ```
 
 - API runs at `http://localhost:8000`
 - Interactive API docs: `http://localhost:8000/docs`
-- Reactivate the virtual environment every time you open a new terminal
+- Database check: `http://localhost:8000/health/db` should return the PostGIS version
 
-### 3. Frontend setup
+### 5. Frontend setup
 
 In a separate terminal:
 
@@ -69,7 +92,7 @@ npx expo start
 
 Scan the QR code with Expo Go, or press `i` (iOS Simulator) or `a` (Android Emulator).
 
-### 4. Connect the frontend to the backend
+### 6. Connect the frontend to the backend
 
 Set `EXPO_PUBLIC_API_URL` in `frontend/.env` based on how you're testing:
 
@@ -82,6 +105,34 @@ Set `EXPO_PUBLIC_API_URL` in `frontend/.env` based on how you're testing:
 Restart `npx expo start` after changing `.env`.
 
 **Campus Wi-Fi note:** university networks often block devices from reaching each other. If your phone can't reach the backend, use a simulator or connect both devices to a phone hotspot.
+
+## Working with the Database
+
+All commands run from `backend/` with the virtual environment active.
+
+| Task | Command |
+| --- | --- |
+| Open a SQL shell | `docker compose exec db psql -U campus -d campus_nav` |
+| Reload seed data after editing the CSVs | `python -m app.initial_data` |
+| Reset everything (deletes all data) | `docker compose down -v`, then rerun the three commands in [Database setup](#3-database-setup) |
+| See the current migration | `alembic current` |
+
+**Seed data** lives in `backend/data/seed/`, one CSV per table. Keep the header row as is: columns match the database, except locations are written as separate `latitude` and `longitude` columns. Every row needs its ID, since other files refer to rows by ID. Seeding replaces everything in those tables, so anything added to the database by hand is removed. It only runs against a database on your own machine.
+
+**Changing the schema:**
+
+1. Edit or add a model in `app/models/` (new models must also be imported in `app/models/__init__.py`)
+2. Generate a migration: `alembic revision --autogenerate -m "short description"`
+3. Read the new file in `app/alembic/versions/` and check it does what you expect
+4. Apply it: `alembic upgrade head`
+5. Update the seed CSVs if columns changed
+
+### Troubleshooting
+
+- **`docker: command not found`:** Docker Desktop's command-line tools aren't on your PATH. In Docker Desktop, open Settings → Advanced and choose to install them, or on macOS run `sudo ln -sf /Applications/Docker.app/Contents/Resources/bin/docker /usr/local/bin/docker`.
+- **`role "campus" does not exist` or `password authentication failed`:** another PostgreSQL install on your computer is using port 5432, so you're connecting to it instead of Docker. Check with `lsof -iTCP:5432 -sTCP:LISTEN` (macOS/Linux). Either stop it (for Homebrew: `brew services stop postgresql@14`, using your version), or set `DB_PORT=5433` in `backend/.env`, change the port in `DATABASE_URL` to `5433`, and run `docker compose up -d` again.
+- **`/health/db` returns 503:** the database isn't running. Start Docker Desktop, then `docker compose up -d --wait`.
+- **Apple Silicon Macs:** the PostGIS image is Intel-only and runs through emulation. It works, just a little slower to start.
 
 ## Tests and Linting
 
