@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   Image,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -9,7 +10,9 @@ import {
 } from "react-native";
 
 import { colors } from "@/constants/colors";
-import { MAP_SIZE } from "@/data/tunnel-preview";
+import { MapView } from "@/components/MapView";
+import { useMapSession } from "@/map/useMapSession";
+import type { Entrance } from "@/map/types";
 
 type FilterKey = "dining" | "dorms" | "study" | "libraries" | "recreation";
 
@@ -55,6 +58,11 @@ function Checkbox({
 }
 
 export default function CampusMapScreen() {
+  const mapSession = useMapSession();
+  const [mapError, setMapError] = useState<string | null>(null);
+  const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
+  const selection = mapSession.frame?.selection;
+  const currentEntrance = selection?.entrances.features.find((entrance) => entrance.id === selectedEntrance?.id);
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, boolean>
   >({
@@ -94,33 +102,56 @@ export default function CampusMapScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.mapCard}>
-          <View
-            accessibilityLabel="Campus map"
-            accessibilityRole="image"
-            style={styles.map}
-          >
-            <Image
-              source={require("../data/tunnel-map.png")}
-              style={styles.mapImage}
-              resizeMode="contain"
-            />
+          <View style={styles.map}>
+            <MapView frame={mapSession.frame} active={mapSession.active}
+              onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
+              onSelect={setSelectedEntrance} onError={setMapError} />
           </View>
           <View style={styles.legend}>
-            <Text style={styles.legendTitle}>Map legend</Text>
+            <Text style={styles.legendTitle} testID="map-selection-title">
+              {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}
+            </Text>
             <View style={styles.legendItems}>
               <View style={styles.legendItem}>
-                <View style={[styles.legendDot, styles.diningDot]} />
-                <Text style={styles.legendLabel}>Dining</Text>
+                <Image source={require("../../assets/images/entrances/stair_enterance.png")} style={styles.legendIcon} />
+                <Text style={styles.legendLabel}>Steps</Text>
               </View>
               <View style={styles.legendItem}>
-                <View style={[styles.legendDot, styles.dormDot]} />
-                <Text style={styles.legendLabel}>Dorms</Text>
-              </View>
-              <View style={styles.legendItem}>
-                <View style={[styles.legendDot, styles.studyDot]} />
-                <Text style={styles.legendLabel}>Study</Text>
+                <Image source={require("../../assets/images/entrances/ramp_enterance.png")} style={styles.legendIcon} />
+                <Text style={styles.legendLabel}>Ramp</Text>
               </View>
             </View>
+            <Text style={styles.mapStatus} testID="map-session-status">
+              {!mapSession.configured ? "Map control needs a backend address." : mapSession.connected
+                ? selection ? "Live map" : "Waiting for an entrance selection."
+                : "Map control offline · showing last selection"}
+            </Text>
+            {mapError ? <Text accessibilityRole="alert" style={styles.mapStatus}>{mapError}</Text> : null}
+            <Text style={styles.mapSource}>
+              <Text accessibilityRole="link" onPress={() => void Linking.openURL("https://openfreemap.org/")}>© OpenFreeMap</Text>
+              {" · "}<Text accessibilityRole="link" onPress={() => void Linking.openURL("https://openmaptiles.org/")}>OpenMapTiles</Text>
+              {" · "}<Text accessibilityRole="link" onPress={() => void Linking.openURL("https://www.openstreetmap.org/copyright")}>OpenStreetMap contributors</Text>
+            </Text>
+            {selection ? <>
+              <Text style={styles.mapSource}>Inventory captured {String(selection.source.fetchCompletedAt).slice(0, 10)} · user reported</Text>
+              <Text style={styles.mapSource}>Magenta: reviewed walking geometry. Dashed blue: ramp illustration.</Text>
+              <Text style={styles.mapSource}>Illustrations are for display. A ramp does not verify a step-free route.</Text>
+              <View testID="entrance-list">
+                {selection.entrances.features.map((entrance) => <Pressable
+                  key={String(entrance.id)} testID={`entrance-${entrance.id}`}
+                  accessibilityRole="button" onPress={() => setSelectedEntrance(entrance)}
+                  style={styles.entranceRow}>
+                  <Text style={styles.entranceName}>{entrance.properties.name.replaceAll("_", " ").replace(/enterance/gi, "Entrance")}</Text>
+                  <Text style={styles.mapSource}>{entrance.properties.approach_type ?? "Approach unknown"}{entrance.properties.building_ids.length > 1 ? " · Shared doorway" : ""}</Text>
+                </Pressable>)}
+              </View>
+              {currentEntrance ? <View style={styles.entranceDetail} testID="entrance-detail">
+                <Text style={styles.entranceName}>{currentEntrance.properties.name.replaceAll("_", " ").replace(/enterance/gi, "Entrance")}</Text>
+                <Text style={styles.mapSource}>Serves {currentEntrance.properties.building_names.join(" and ")}</Text>
+                <Text style={styles.mapSource}>Step-free status: {currentEntrance.properties.step_free_status ?? "Unknown"}</Text>
+                <Text style={styles.mapSource}>Verification: {currentEntrance.properties.verification_status ?? "Unknown"}</Text>
+              </View> : null}
+            </> : null}
           </View>
         </View>
 
@@ -192,7 +223,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 12,
     paddingTop: 18,
     paddingBottom: 36,
   },
@@ -206,13 +237,15 @@ const styles = StyleSheet.create({
   },
   map: {
     width: "100%",
-    aspectRatio: MAP_SIZE.width / MAP_SIZE.height,
+    aspectRatio: 320 / 296,
     backgroundColor: "#EEF1F4",
   },
-  mapImage: {
-    width: "100%",
-    height: "100%",
-  },
+  legendIcon: { width: 28, height: 25, resizeMode: "contain" },
+  mapStatus: { color: "#454B5A", fontSize: 12, marginTop: 10 },
+  mapSource: { color: "#6D7484", fontSize: 11, lineHeight: 16, marginTop: 4 },
+  entranceRow: { borderTopWidth: 1, borderTopColor: "#EDF0F4", paddingVertical: 9, marginTop: 6 },
+  entranceName: { color: "#292D38", fontSize: 12, fontWeight: "600" },
+  entranceDetail: { backgroundColor: "#F3F4F7", padding: 10, borderRadius: 8, marginTop: 6 },
   legend: {
     paddingHorizontal: 16,
     paddingVertical: 14,
@@ -231,20 +264,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
     gap: 7,
-  },
-  legendDot: {
-    borderRadius: 5,
-    height: 10,
-    width: 10,
-  },
-  diningDot: {
-    backgroundColor: colors.red,
-  },
-  dormDot: {
-    backgroundColor: "#7A62B3",
-  },
-  studyDot: {
-    backgroundColor: "#2D8B8A",
   },
   legendLabel: {
     color: "#6D7484",

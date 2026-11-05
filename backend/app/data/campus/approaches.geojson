@@ -1,0 +1,159 @@
+{
+  "type": "FeatureCollection",
+  "coordinateOrder": [
+    "longitude",
+    "latitude"
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "id": "PATH_829ba66fe6ac4e97a4e02337f3484273",
+      "properties": {
+        "fid": 1,
+        "path_id": "PATH_829ba66fe6ac4e97a4e02337f3484273",
+        "name": null,
+        "purpose": null,
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "qgis_fid": 1
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0884287,
+            42.3398051
+          ],
+          [
+            -71.0884345932,
+            42.3398034077
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PATH_a7f6e4f7d9334728b77f083857df4cab",
+      "properties": {
+        "fid": 2,
+        "path_id": "PATH_a7f6e4f7d9334728b77f083857df4cab",
+        "name": null,
+        "purpose": null,
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "qgis_fid": 2
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0891668983,
+            42.3399576497
+          ],
+          [
+            -71.0892304038,
+            42.3399323662
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PATH_63e67f5888904811afdd3035b1d0e081",
+      "properties": {
+        "fid": 3,
+        "path_id": "PATH_63e67f5888904811afdd3035b1d0e081",
+        "name": null,
+        "purpose": null,
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "qgis_fid": 3
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0889150559,
+            42.3396284927
+          ],
+          [
+            -71.0890285989,
+            42.3395815599
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PATH_37e54f9ebfd6492d8ce1199f09f9a912",
+      "properties": {
+        "fid": 4,
+        "path_id": "PATH_37e54f9ebfd6492d8ce1199f09f9a912",
+        "name": null,
+        "purpose": null,
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "qgis_fid": 4
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881445975,
+            42.339205098
+          ],
+          [
+            -71.0880802292,
+            42.3392326281
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PATH_b10df629c824465b8390e9c8abbd57e5",
+      "properties": {
+        "fid": 5,
+        "path_id": "PATH_b10df629c824465b8390e9c8abbd57e5",
+        "name": null,
+        "purpose": null,
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "qgis_fid": 5
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0883431114,
+            42.3396136493
+          ],
+          [
+            -71.0884307295,
+            42.3395833821
+          ]
+        ],
+        "type": "LineString"
+      }
+    }
+  ]
+}
