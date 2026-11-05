@@ -1,9 +1,12 @@
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.exc import OperationalError
 
-from app.routers import buildings, map_sessions
+from app.core.db import DbSession
+from app.routers import buildings, dining, map_sessions
 
 app = FastAPI(title="Campus Nav API")
 
@@ -22,9 +25,19 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 app.include_router(buildings.router)
+app.include_router(dining.router)
 app.include_router(map_sessions.router)
 
 
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/health/db")
+def health_db(db: DbSession):
+    try:
+        postgis_version = db.execute(text("SELECT postgis_lib_version()")).scalar_one()
+    except OperationalError as exc:
+        raise HTTPException(status_code=503, detail="Database unavailable") from exc
+    return {"status": "ok", "postgis": postgis_version}

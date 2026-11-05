@@ -10,20 +10,24 @@ add a command box to the mobile UI or connect the prototype category controls.
 
 ## Run locally
 
-Use Node 22+ and Python 3.11+. These commands start from the repository root.
+Use Node 22+ and Python 3.12. These commands start from the repository root.
 The API is a local development bridge with in-memory state: run one worker,
 bind to loopback for desktop use, and do not deploy it as a public service.
 
 ```powershell
 python -m venv backend/.venv
-backend/.venv/Scripts/python.exe -m pip install fastapi==0.143.2 uvicorn==0.54.0 httpx==0.28.1 pytest==9.1.1 pydantic==2.14.1 starlette==1.8.0
+backend/.venv/Scripts/python.exe -m pip install fastapi==0.143.2 uvicorn==0.54.0 httpx==0.28.1 pytest==9.1.1 pydantic==2.14.1 starlette==1.8.0 pydantic-settings==2.16.0 SQLAlchemy==2.1.6 "psycopg[binary]==3.3.6"
+if (!(Test-Path backend/.env)) { Copy-Item backend/.env.example backend/.env }
 cd backend
 .venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 This Windows-compatible dependency subset comes from `backend/requirements.txt`.
 The full existing requirements file contains `uvloop`, which does not support
-Windows. No existing dependency pins were changed for this bridge.
+Windows. The API requires a `DATABASE_URL` at startup. The value in
+`backend/.env.example` is sufficient for entrance commands, which read the
+committed inventory. To use database endpoints such as `/health/db`, follow the
+[database setup](../README.md#3-database-setup).
 
 Start the frontend in a second terminal, then enter through the existing welcome
 flow and open its Map tab. See the frontend setup for native development builds;

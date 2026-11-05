@@ -1,0 +1,6 @@
+entrance_id,building_id,location_description,latitude,longitude,is_accessible,hours,source,last_verified_at
+1,1,Main entrance facing Centennial Common,42.3386,-71.0882,true,Open 24 hours,placeholder,
+2,1,Side entrance near the Snell Engineering Center,42.3382,-71.0877,false,7:00 AM - 10:00 PM,placeholder,
+3,2,Huntington Ave entrance,42.3394,-71.0873,true,7:00 AM - 12:00 AM,placeholder,
+4,3,Entrance from the Quad,42.3398,-71.0884,true,7:00 AM - 10:00 PM,placeholder,
+5,4,Columbus Ave entrance near the pedestrian bridge,42.3375,-71.0868,true,7:00 AM - 11:00 PM,placeholder,
