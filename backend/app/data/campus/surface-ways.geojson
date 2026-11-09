@@ -1,0 +1,2585 @@
+{
+  "type": "FeatureCollection",
+  "coordinateOrder": [
+    "longitude",
+    "latitude"
+  ],
+  "features": [
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_102665156",
+      "properties": {
+        "fid": 1,
+        "path_id": "OSM_WAY_102665156",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "102665156",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"1185732738\", \"1185732852\", \"1185732743\", \"1185732784\"]",
+        "osm_tags_json": "{\"attribution\": \"Office of Geographic and Environmental Information (MassGIS)\", \"highway\": \"footway\", \"massgis:way_id\": \"35\", \"source\": \"Bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 1
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0882016,
+            42.3388206
+          ],
+          [
+            -71.0882123,
+            42.3387387
+          ],
+          [
+            -71.0883706,
+            42.3386812
+          ],
+          [
+            -71.0884977,
+            42.3387378
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_102665157",
+      "properties": {
+        "fid": 2,
+        "path_id": "OSM_WAY_102665157",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "102665157",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"1185732759\", \"2295985424\", \"1185732821\", \"6236559821\", \"1185732803\", \"1185732818\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"source\": \"bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 2
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881443,
+            42.3390096
+          ],
+          [
+            -71.0880435,
+            42.3391184
+          ],
+          [
+            -71.0880459,
+            42.3391821
+          ],
+          [
+            -71.0881241,
+            42.3392972
+          ],
+          [
+            -71.088152,
+            42.3393473
+          ],
+          [
+            -71.0883236,
+            42.3395823
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_102665164",
+      "properties": {
+        "fid": 3,
+        "path_id": "OSM_WAY_102665164",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "102665164",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"1185732845\", \"1185732849\", \"6370447344\", \"6370447345\", \"6370447346\", \"1185732834\", \"1185732868\", \"1185732735\", \"6370447338\", \"6370447339\", \"6370447340\", \"1185732738\", \"1185732883\", \"1185732758\", \"6370447341\", \"6370447342\", \"2295964305\", \"1185732870\", \"1185732744\", \"6370447343\", \"1185732759\", \"1185732845\"]",
+        "osm_tags_json": "{\"bicycle\": \"yes\", \"highway\": \"footway\", \"source\": \"bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 3
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881835,
+            42.3390185
+          ],
+          [
+            -71.0882243,
+            42.3390182
+          ],
+          [
+            -71.0882633,
+            42.3390089
+          ],
+          [
+            -71.0882966,
+            42.3389914
+          ],
+          [
+            -71.0883212,
+            42.3389673
+          ],
+          [
+            -71.088335,
+            42.3389388
+          ],
+          [
+            -71.0883366,
+            42.3389096
+          ],
+          [
+            -71.0883267,
+            42.3388813
+          ],
+          [
+            -71.0883061,
+            42.3388564
+          ],
+          [
+            -71.0882766,
+            42.3388369
+          ],
+          [
+            -71.0882407,
+            42.3388247
+          ],
+          [
+            -71.0882016,
+            42.3388206
+          ],
+          [
+            -71.0881645,
+            42.3388248
+          ],
+          [
+            -71.0881304,
+            42.3388363
+          ],
+          [
+            -71.088102,
+            42.3388543
+          ],
+          [
+            -71.0880813,
+            42.3388774
+          ],
+          [
+            -71.0880701,
+            42.3389039
+          ],
+          [
+            -71.08807,
+            42.3389357
+          ],
+          [
+            -71.0880834,
+            42.3389659
+          ],
+          [
+            -71.0881091,
+            42.3389914
+          ],
+          [
+            -71.0881443,
+            42.3390096
+          ],
+          [
+            -71.0881835,
+            42.3390185
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_102665165",
+      "properties": {
+        "fid": 4,
+        "path_id": "OSM_WAY_102665165",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "102665165",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"61383866\", \"1185732784\", \"1185732880\", \"1037956741\"]",
+        "osm_tags_json": "{\"bicycle\": \"yes\", \"highway\": \"footway\", \"source\": \"Bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 4
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0886141,
+            42.3386427
+          ],
+          [
+            -71.0884977,
+            42.3387378
+          ],
+          [
+            -71.0885007,
+            42.338809
+          ],
+          [
+            -71.0885611,
+            42.3389571
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_102665166",
+      "properties": {
+        "fid": 5,
+        "path_id": "OSM_WAY_102665166",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "102665166",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"1185732815\", \"1185732838\", \"2295988572\", \"12540802967\", \"61409224\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"source\": \"bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 5
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881492,
+            42.3401716
+          ],
+          [
+            -71.0880667,
+            42.3401987
+          ],
+          [
+            -71.087902,
+            42.3400119
+          ],
+          [
+            -71.0878303,
+            42.3399229
+          ],
+          [
+            -71.0874381,
+            42.340076
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_102665168",
+      "properties": {
+        "fid": 6,
+        "path_id": "OSM_WAY_102665168",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "102665168",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": "yes",
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"6370435098\", \"1185732800\", \"1185732724\", \"6370435089\", \"6370435090\", \"6370435091\", \"1185732727\", \"1185732789\", \"6370435099\", \"1185732815\", \"1185732842\", \"1185732835\", \"6370435092\", \"6370435093\", \"1185732761\", \"1185732742\", \"6370435094\", \"6370435095\", \"6370435096\", \"6370435097\", \"1185732783\", \"6370435098\"]",
+        "osm_tags_json": "{\"foot\": \"yes\", \"highway\": \"footway\", \"source\": \"bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 6
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0884714,
+            42.3400847
+          ],
+          [
+            -71.0884657,
+            42.3401093
+          ],
+          [
+            -71.088444,
+            42.3401435
+          ],
+          [
+            -71.0884059,
+            42.3401721
+          ],
+          [
+            -71.0883606,
+            42.3401955
+          ],
+          [
+            -71.088313,
+            42.3402086
+          ],
+          [
+            -71.0882597,
+            42.3402122
+          ],
+          [
+            -71.0882262,
+            42.3402067
+          ],
+          [
+            -71.0881885,
+            42.3401965
+          ],
+          [
+            -71.0881492,
+            42.3401716
+          ],
+          [
+            -71.0881338,
+            42.3401305
+          ],
+          [
+            -71.0881332,
+            42.3400951
+          ],
+          [
+            -71.0881515,
+            42.3400588
+          ],
+          [
+            -71.0881793,
+            42.3400302
+          ],
+          [
+            -71.0882199,
+            42.3400097
+          ],
+          [
+            -71.0882614,
+            42.339996
+          ],
+          [
+            -71.0883084,
+            42.3399917
+          ],
+          [
+            -71.0883563,
+            42.3399927
+          ],
+          [
+            -71.0883992,
+            42.3400038
+          ],
+          [
+            -71.0884361,
+            42.3400253
+          ],
+          [
+            -71.0884614,
+            42.3400572
+          ],
+          [
+            -71.0884714,
+            42.3400847
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_205282947",
+      "properties": {
+        "fid": 7,
+        "path_id": "OSM_WAY_205282947",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "205282947",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"6370435099\", \"9851590724\", \"7746155444\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 7
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881885,
+            42.3401965
+          ],
+          [
+            -71.088206,
+            42.3404496
+          ],
+          [
+            -71.0882105,
+            42.3404911
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220481317",
+      "properties": {
+        "fid": 8,
+        "path_id": "OSM_WAY_220481317",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220481317",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": null,
+        "osm_node_ids": "[\"1185732852\", \"6532693684\", \"2295934099\", \"2295934098\", \"9286748197\", \"2295934094\"]",
+        "osm_tags_json": "{\"highway\": \"footway\"}",
+        "qgis_fid": 8
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0882123,
+            42.3387387
+          ],
+          [
+            -71.0881198,
+            42.338731
+          ],
+          [
+            -71.0880061,
+            42.3388194
+          ],
+          [
+            -71.0879823,
+            42.3388054
+          ],
+          [
+            -71.0881424,
+            42.3386755
+          ],
+          [
+            -71.0882294,
+            42.3386068
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220483755",
+      "properties": {
+        "fid": 9,
+        "path_id": "OSM_WAY_220483755",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220483755",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": "yes",
+        "surface": null,
+        "incline": null,
+        "osm_node_ids": "[\"2295954752\", \"2295954760\", \"2295934094\", \"2295954754\", \"2295934081\", \"2295954756\", \"2295954758\", \"6509257651\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"indoor\": \"no\", \"motor_vehicle\": \"no\", \"source\": \"floorplans\", \"wheelchair\": \"yes\"}",
+        "qgis_fid": 9
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0878392,
+            42.338773
+          ],
+          [
+            -71.0880997,
+            42.338662
+          ],
+          [
+            -71.0882294,
+            42.3386068
+          ],
+          [
+            -71.0883741,
+            42.3385513
+          ],
+          [
+            -71.0883958,
+            42.3385596
+          ],
+          [
+            -71.088398,
+            42.3385364
+          ],
+          [
+            -71.0881292,
+            42.3381396
+          ],
+          [
+            -71.0882165,
+            42.3381097
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220484730",
+      "properties": {
+        "fid": 10,
+        "path_id": "OSM_WAY_220484730",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220484730",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"2295964305\", \"2295964316\", \"2295964317\", \"6532774785\", \"2295964318\", \"2295964319\", \"2295964320\", \"2295964321\", \"2295964322\", \"2295964323\"]",
+        "osm_tags_json": "{\"bicycle\": \"yes\", \"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 10
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0880701,
+            42.3389039
+          ],
+          [
+            -71.0879109,
+            42.3388255
+          ],
+          [
+            -71.0878016,
+            42.3388191
+          ],
+          [
+            -71.0877741,
+            42.3388048
+          ],
+          [
+            -71.0876989,
+            42.3387658
+          ],
+          [
+            -71.0875941,
+            42.3387125
+          ],
+          [
+            -71.0874543,
+            42.3386802
+          ],
+          [
+            -71.087227,
+            42.3387528
+          ],
+          [
+            -71.0870195,
+            42.3388481
+          ],
+          [
+            -71.0869114,
+            42.3389926
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220488215",
+      "properties": {
+        "fid": 11,
+        "path_id": "OSM_WAY_220488215",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220488215",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "concrete",
+        "incline": null,
+        "osm_node_ids": "[\"2295988568\", \"2295988569\", \"2295988570\", \"2295988571\", \"2295988572\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"concrete\"}",
+        "qgis_fid": 11
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0884287,
+            42.3398051
+          ],
+          [
+            -71.0882543,
+            42.3398746
+          ],
+          [
+            -71.0881573,
+            42.3399124
+          ],
+          [
+            -71.0880415,
+            42.3399576
+          ],
+          [
+            -71.087902,
+            42.3400119
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220488216",
+      "properties": {
+        "fid": 12,
+        "path_id": "OSM_WAY_220488216",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220488216",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"2295988570\", \"1185732761\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 12
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881573,
+            42.3399124
+          ],
+          [
+            -71.0882199,
+            42.3400097
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220488898",
+      "properties": {
+        "fid": 13,
+        "path_id": "OSM_WAY_220488898",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220488898",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"61545231\", \"2295993521\", \"7746155490\"]",
+        "osm_tags_json": "{\"bicycle\": \"yes\", \"highway\": \"footway\", \"lit\": \"yes\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 13
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.089168,
+            42.3397712
+          ],
+          [
+            -71.0891304,
+            42.3397902
+          ],
+          [
+            -71.0893109,
+            42.3400468
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220527197",
+      "properties": {
+        "fid": 14,
+        "path_id": "OSM_WAY_220527197",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220527197",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"61545416\", \"2296395484\", \"6532774797\", \"11742740736\", \"2296395485\", \"2296395487\", \"11742740731\", \"6532774794\", \"1037956737\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 14
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0888169,
+            42.339161
+          ],
+          [
+            -71.0888216,
+            42.3391137
+          ],
+          [
+            -71.088831,
+            42.3390533
+          ],
+          [
+            -71.0888439,
+            42.33902
+          ],
+          [
+            -71.0888651,
+            42.3389648
+          ],
+          [
+            -71.089069,
+            42.3388881
+          ],
+          [
+            -71.0891671,
+            42.3388922
+          ],
+          [
+            -71.0892364,
+            42.3388951
+          ],
+          [
+            -71.0893856,
+            42.3389655
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_220527198",
+      "properties": {
+        "fid": 15,
+        "path_id": "OSM_WAY_220527198",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "220527198",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"2296395485\", \"2296395489\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 15
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0888651,
+            42.3389648
+          ],
+          [
+            -71.0886411,
+            42.3390539
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_285091908",
+      "properties": {
+        "fid": 16,
+        "path_id": "OSM_WAY_285091908",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "285091908",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": "down",
+        "osm_node_ids": "[\"1185732821\", \"2297137065\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"down\", \"ramp\": \"no\", \"surface\": \"paving_stones\", \"tactile_paving\": \"no\"}",
+        "qgis_fid": 16
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0880459,
+            42.3391821
+          ],
+          [
+            -71.0879642,
+            42.3392551
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_666138915",
+      "properties": {
+        "fid": 17,
+        "path_id": "OSM_WAY_666138915",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "666138915",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": "down",
+        "osm_node_ids": "[\"6236559820\", \"1185732818\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"down\", \"ramp\": \"no\", \"surface\": \"paving_stones\", \"tactile_paving\": \"no\"}",
+        "qgis_fid": 17
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0883653,
+            42.3396493
+          ],
+          [
+            -71.0883236,
+            42.3395823
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_666138916",
+      "properties": {
+        "fid": 18,
+        "path_id": "OSM_WAY_666138916",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "666138916",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"6236559820\", \"1185732819\", \"9851590725\", \"2295988568\", \"1185732766\", \"6370402895\", \"6370402894\", \"1185732783\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"source\": \"bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 18
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0883653,
+            42.3396493
+          ],
+          [
+            -71.088384,
+            42.3396794
+          ],
+          [
+            -71.0884225,
+            42.3397875
+          ],
+          [
+            -71.0884287,
+            42.3398051
+          ],
+          [
+            -71.0885048,
+            42.3399638
+          ],
+          [
+            -71.0885294,
+            42.3400083
+          ],
+          [
+            -71.0885163,
+            42.3400299
+          ],
+          [
+            -71.0884614,
+            42.3400572
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_666138917",
+      "properties": {
+        "fid": 19,
+        "path_id": "OSM_WAY_666138917",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "666138917",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": "down",
+        "osm_node_ids": "[\"6236559821\", \"6236559822\", \"2297137065\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"incline\": \"down\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 19
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881241,
+            42.3392972
+          ],
+          [
+            -71.0880487,
+            42.3393033
+          ],
+          [
+            -71.0879642,
+            42.3392551
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_667760379",
+      "properties": {
+        "fid": 20,
+        "path_id": "OSM_WAY_667760379",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "667760379",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": "down",
+        "osm_node_ids": "[\"2295964318\", \"2297137063\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"down\"}",
+        "qgis_fid": 20
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0876989,
+            42.3387658
+          ],
+          [
+            -71.0876862,
+            42.338828
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_680356307",
+      "properties": {
+        "fid": 21,
+        "path_id": "OSM_WAY_680356307",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "680356307",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": "up",
+        "osm_node_ids": "[\"1037956747\", \"2296954614\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"up\"}",
+        "qgis_fid": 21
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0887382,
+            42.3391836
+          ],
+          [
+            -71.0886473,
+            42.3392227
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_680356308",
+      "properties": {
+        "fid": 22,
+        "path_id": "OSM_WAY_680356308",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "680356308",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": "up",
+        "osm_node_ids": "[\"2295988570\", \"9851590723\", \"6370402891\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"up\", \"ramp\": \"no\", \"step_count\": \"11\", \"surface\": \"paving_stones\", \"tactile_paving\": \"no\"}",
+        "qgis_fid": 22
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0881573,
+            42.3399124
+          ],
+          [
+            -71.0881476,
+            42.3398981
+          ],
+          [
+            -71.0881337,
+            42.3398778
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_680356309",
+      "properties": {
+        "fid": 23,
+        "path_id": "OSM_WAY_680356309",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "680356309",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": "up",
+        "osm_node_ids": "[\"1185732838\", \"9851590722\", \"6370402892\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"up\", \"ramp\": \"no\", \"step_count\": \"11\", \"surface\": \"paving_stones\", \"tactile_paving\": \"no\"}",
+        "qgis_fid": 23
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0880667,
+            42.3401987
+          ],
+          [
+            -71.0879855,
+            42.340223
+          ],
+          [
+            -71.0879603,
+            42.3402332
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_680356310",
+      "properties": {
+        "fid": 24,
+        "path_id": "OSM_WAY_680356310",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "680356310",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": "down",
+        "osm_node_ids": "[\"6370402895\", \"9851590726\", \"6370402893\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"down\", \"step_count\": \"8\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 24
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0885294,
+            42.3400083
+          ],
+          [
+            -71.0886168,
+            42.3399718
+          ],
+          [
+            -71.0886507,
+            42.3399576
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_680359556",
+      "properties": {
+        "fid": 25,
+        "path_id": "OSM_WAY_680359556",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "680359556",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"1185732800\", \"9851590727\", \"3872428918\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"source\": \"bing\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 25
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0884657,
+            42.3401093
+          ],
+          [
+            -71.0887389,
+            42.3402385
+          ],
+          [
+            -71.0887762,
+            42.3402561
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_695712038",
+      "properties": {
+        "fid": 26,
+        "path_id": "OSM_WAY_695712038",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "695712038",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": "up",
+        "osm_node_ids": "[\"2295954752\", \"6532774785\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"up\"}",
+        "qgis_fid": 26
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0878392,
+            42.338773
+          ],
+          [
+            -71.0877741,
+            42.3388048
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_829947846",
+      "properties": {
+        "fid": 27,
+        "path_id": "OSM_WAY_829947846",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "829947846",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"7746155489\", \"7746155490\", \"11921265998\", \"3872428918\", \"11742740761\", \"11742772069\", \"7746155444\", \"7746155445\", \"7746155446\", \"11921266001\", \"7746155429\", \"7746155437\", \"13603921950\"]",
+        "osm_tags_json": "{\"footway\": \"sidewalk\", \"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 27
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0895878,
+            42.339938
+          ],
+          [
+            -71.0893109,
+            42.3400468
+          ],
+          [
+            -71.0887944,
+            42.340249
+          ],
+          [
+            -71.0887762,
+            42.3402561
+          ],
+          [
+            -71.0886011,
+            42.3403288
+          ],
+          [
+            -71.088394,
+            42.3404149
+          ],
+          [
+            -71.0882105,
+            42.3404911
+          ],
+          [
+            -71.0871885,
+            42.3408898
+          ],
+          [
+            -71.086885,
+            42.3410321
+          ],
+          [
+            -71.0864698,
+            42.3413144
+          ],
+          [
+            -71.0864615,
+            42.3413201
+          ],
+          [
+            -71.086421,
+            42.3413224
+          ],
+          [
+            -71.086379,
+            42.3413509
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_829947854",
+      "properties": {
+        "fid": 28,
+        "path_id": "OSM_WAY_829947854",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "829947854",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"7746155457\", \"7746155459\"]",
+        "osm_tags_json": "{\"footway\": \"sidewalk\", \"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 28
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0890731,
+            42.3405025
+          ],
+          [
+            -71.0890999,
+            42.3404637
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_829947855",
+      "properties": {
+        "fid": 29,
+        "path_id": "OSM_WAY_829947855",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "829947855",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "concrete",
+        "incline": null,
+        "osm_node_ids": "[\"7746155460\", \"11921265996\", \"7746155461\", \"9501887279\", \"7746155459\"]",
+        "osm_tags_json": "{\"footway\": \"sidewalk\", \"highway\": \"footway\", \"lit\": \"yes\", \"surface\": \"concrete\"}",
+        "qgis_fid": 29
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0906085,
+            42.3398868
+          ],
+          [
+            -71.0905311,
+            42.3398912
+          ],
+          [
+            -71.0905168,
+            42.339892
+          ],
+          [
+            -71.0896824,
+            42.3402287
+          ],
+          [
+            -71.0890999,
+            42.3404637
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_829947865",
+      "properties": {
+        "fid": 30,
+        "path_id": "OSM_WAY_829947865",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "829947865",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "concrete",
+        "incline": null,
+        "osm_node_ids": "[\"7746155465\", \"7746155489\"]",
+        "osm_tags_json": "{\"footway\": \"sidewalk\", \"highway\": \"footway\", \"lit\": \"yes\", \"surface\": \"concrete\"}",
+        "qgis_fid": 30
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0904151,
+            42.3395953
+          ],
+          [
+            -71.0895878,
+            42.339938
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_829947866",
+      "properties": {
+        "fid": 31,
+        "path_id": "OSM_WAY_829947866",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "829947866",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"7746155489\", \"11188200754\", \"61545223\", \"61545231\", \"61545421\", \"1037956747\", \"2296395489\", \"1037956741\", \"1185732834\"]",
+        "osm_tags_json": "{\"attribution\": \"Office of Geographic and Environmental Information (MassGIS)\", \"bicycle\": \"yes\", \"highway\": \"footway\", \"massgis:way_id\": \"35\", \"source\": \"massgis_import_v0.1_20071008193615\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 31
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0895878,
+            42.339938
+          ],
+          [
+            -71.0894926,
+            42.3398065
+          ],
+          [
+            -71.0894054,
+            42.339686
+          ],
+          [
+            -71.089168,
+            42.3397712
+          ],
+          [
+            -71.0889438,
+            42.3394662
+          ],
+          [
+            -71.0887382,
+            42.3391836
+          ],
+          [
+            -71.0886411,
+            42.3390539
+          ],
+          [
+            -71.0885611,
+            42.3389571
+          ],
+          [
+            -71.088335,
+            42.3389388
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_911553335",
+      "properties": {
+        "fid": 32,
+        "path_id": "OSM_WAY_911553335",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "911553335",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"8463975466\", \"6252463632\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 32
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0875287,
+            42.3394322
+          ],
+          [
+            -71.0873628,
+            42.339498
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_945442398",
+      "properties": {
+        "fid": 33,
+        "path_id": "OSM_WAY_945442398",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "945442398",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": null,
+        "osm_node_ids": "[\"8752759551\", \"8752759552\", \"8752759553\", \"8752759554\", \"8752759555\", \"8752759556\", \"8752759557\", \"8752759558\", \"8752759559\", \"8752759560\", \"8752759561\", \"8752759562\", \"8752759563\", \"8752759564\", \"8752759565\", \"8752759566\", \"8752759567\", \"8752759568\", \"8752759555\"]",
+        "osm_tags_json": "{\"highway\": \"footway\"}",
+        "qgis_fid": 33
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0892873,
+            42.3405403
+          ],
+          [
+            -71.0893743,
+            42.3405063
+          ],
+          [
+            -71.0894112,
+            42.3404872
+          ],
+          [
+            -71.0894208,
+            42.3404766
+          ],
+          [
+            -71.0894258,
+            42.3404696
+          ],
+          [
+            -71.0894339,
+            42.3404535
+          ],
+          [
+            -71.0894482,
+            42.340441
+          ],
+          [
+            -71.0894679,
+            42.3404266
+          ],
+          [
+            -71.0894923,
+            42.3404163
+          ],
+          [
+            -71.089523,
+            42.3404057
+          ],
+          [
+            -71.089557,
+            42.340398
+          ],
+          [
+            -71.0895889,
+            42.3403969
+          ],
+          [
+            -71.089607,
+            42.340398
+          ],
+          [
+            -71.0896175,
+            42.3404064
+          ],
+          [
+            -71.089655,
+            42.3404632
+          ],
+          [
+            -71.0897319,
+            42.3405716
+          ],
+          [
+            -71.0895489,
+            42.3406467
+          ],
+          [
+            -71.089503,
+            42.3405824
+          ],
+          [
+            -71.0894258,
+            42.3404696
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_945442399",
+      "properties": {
+        "fid": 34,
+        "path_id": "OSM_WAY_945442399",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "945442399",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": null,
+        "osm_node_ids": "[\"8752759564\", \"8752759569\", \"9501887276\", \"9501887277\", \"9501887278\", \"9501887279\"]",
+        "osm_tags_json": "{\"highway\": \"footway\"}",
+        "qgis_fid": 34
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0896175,
+            42.3404064
+          ],
+          [
+            -71.089784,
+            42.3403378
+          ],
+          [
+            -71.0898671,
+            42.3403019
+          ],
+          [
+            -71.0898337,
+            42.340244
+          ],
+          [
+            -71.0897163,
+            42.3402912
+          ],
+          [
+            -71.0896824,
+            42.3402287
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1207473450",
+      "properties": {
+        "fid": 35,
+        "path_id": "OSM_WAY_1207473450",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1207473450",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"11188200754\", \"11188200755\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 35
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0894926,
+            42.3398065
+          ],
+          [
+            -71.0895772,
+            42.3397674
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1207473451",
+      "properties": {
+        "fid": 36,
+        "path_id": "OSM_WAY_1207473451",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1207473451",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"61545223\", \"11188200756\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 36
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0894054,
+            42.339686
+          ],
+          [
+            -71.0893425,
+            42.3396022
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1207473452",
+      "properties": {
+        "fid": 37,
+        "path_id": "OSM_WAY_1207473452",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": "steps",
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1207473452",
+        "highway": "steps",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": "up",
+        "osm_node_ids": "[\"1185732819\", \"11188200757\"]",
+        "osm_tags_json": "{\"handrail\": \"yes\", \"highway\": \"steps\", \"incline\": \"up\"}",
+        "qgis_fid": 37
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.088384,
+            42.3396794
+          ],
+          [
+            -71.0884725,
+            42.3396433
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1209185418",
+      "properties": {
+        "fid": 38,
+        "path_id": "OSM_WAY_1209185418",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1209185418",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "concrete",
+        "incline": null,
+        "osm_node_ids": "[\"11203404536\", \"11203445441\", \"11203445442\", \"11203445443\", \"11203445444\", \"1325749750\"]",
+        "osm_tags_json": "{\"bench\": \"yes\", \"bin\": \"yes\", \"highway\": \"footway\", \"lit\": \"yes\", \"public_transport\": \"platform\", \"railway\": \"platform\", \"shelter\": \"yes\", \"surface\": \"concrete\", \"tactile_paving\": \"yes\"}",
+        "qgis_fid": 38
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0889003,
+            42.3403236
+          ],
+          [
+            -71.0889291,
+            42.3403118
+          ],
+          [
+            -71.0894352,
+            42.3401095
+          ],
+          [
+            -71.0898014,
+            42.3399632
+          ],
+          [
+            -71.0903668,
+            42.3397262
+          ],
+          [
+            -71.0904301,
+            42.3397019
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1209185419",
+      "properties": {
+        "fid": 39,
+        "path_id": "OSM_WAY_1209185419",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1209185419",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "concrete",
+        "incline": null,
+        "osm_node_ids": "[\"1325750462\", \"11203445454\", \"11203445455\", \"11203445456\", \"11203445457\", \"11203445458\", \"11203445452\"]",
+        "osm_tags_json": "{\"bench\": \"yes\", \"bin\": \"yes\", \"highway\": \"footway\", \"public_transport\": \"platform\", \"railway\": \"platform\", \"shelter\": \"yes\", \"surface\": \"concrete\"}",
+        "qgis_fid": 39
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0904837,
+            42.3397932
+          ],
+          [
+            -71.090459,
+            42.339804
+          ],
+          [
+            -71.090208,
+            42.3399054
+          ],
+          [
+            -71.0897272,
+            42.3400987
+          ],
+          [
+            -71.0894089,
+            42.3402241
+          ],
+          [
+            -71.0890259,
+            42.3403743
+          ],
+          [
+            -71.0890078,
+            42.3403819
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1263927291",
+      "properties": {
+        "fid": 40,
+        "path_id": "OSM_WAY_1263927291",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1263927291",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": null,
+        "osm_node_ids": "[\"11742740730\", \"2296395487\"]",
+        "osm_tags_json": "{\"highway\": \"footway\"}",
+        "qgis_fid": 40
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0892883,
+            42.3388029
+          ],
+          [
+            -71.089069,
+            42.3388881
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1263927292",
+      "properties": {
+        "fid": 41,
+        "path_id": "OSM_WAY_1263927292",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1263927292",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": null,
+        "incline": null,
+        "osm_node_ids": "[\"11742740731\", \"11742740732\", \"11742740733\", \"11742740734\", \"11742740735\", \"11742740736\"]",
+        "osm_tags_json": "{\"highway\": \"footway\"}",
+        "qgis_fid": 41
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0891671,
+            42.3388922
+          ],
+          [
+            -71.0891427,
+            42.3389482
+          ],
+          [
+            -71.0890858,
+            42.3389944
+          ],
+          [
+            -71.0890106,
+            42.3390203
+          ],
+          [
+            -71.0889323,
+            42.3390275
+          ],
+          [
+            -71.0888439,
+            42.33902
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1263927297",
+      "properties": {
+        "fid": 42,
+        "path_id": "OSM_WAY_1263927297",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1263927297",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"11742740761\", \"11742740762\", \"11742740763\", \"11742740764\", \"11742740765\", \"11742740766\", \"11742740767\", \"11742740768\", \"11742772069\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 42
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0886011,
+            42.3403288
+          ],
+          [
+            -71.0885515,
+            42.3403053
+          ],
+          [
+            -71.0885141,
+            42.3402982
+          ],
+          [
+            -71.0884783,
+            42.3402991
+          ],
+          [
+            -71.0884475,
+            42.340311
+          ],
+          [
+            -71.0884152,
+            42.3403278
+          ],
+          [
+            -71.0883951,
+            42.34035
+          ],
+          [
+            -71.0883874,
+            42.3403745
+          ],
+          [
+            -71.088394,
+            42.3404149
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1285054060",
+      "properties": {
+        "fid": 43,
+        "path_id": "OSM_WAY_1285054060",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1285054060",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "asphalt",
+        "incline": null,
+        "osm_node_ids": "[\"11921265998\", \"1185732859\", \"11203404536\", \"69495136\", \"5185057910\", \"11203445452\", \"1325750409\", \"7746155459\"]",
+        "osm_tags_json": "{\"crossing\": \"traffic_signals\", \"footway\": \"crossing\", \"highway\": \"footway\", \"surface\": \"asphalt\"}",
+        "qgis_fid": 43
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0887944,
+            42.340249
+          ],
+          [
+            -71.0888562,
+            42.3402925
+          ],
+          [
+            -71.0889003,
+            42.3403236
+          ],
+          [
+            -71.0889355,
+            42.3403427
+          ],
+          [
+            -71.0889692,
+            42.3403609
+          ],
+          [
+            -71.0890078,
+            42.3403819
+          ],
+          [
+            -71.0890442,
+            42.3404142
+          ],
+          [
+            -71.0890999,
+            42.3404637
+          ]
+        ],
+        "type": "LineString"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM_WAY_1355086415",
+      "properties": {
+        "fid": 44,
+        "path_id": "OSM_WAY_1355086415",
+        "name": null,
+        "purpose": "existing_walkway",
+        "to_entrance_id": null,
+        "approach_type": null,
+        "step_free_status": null,
+        "access_rule": null,
+        "record_state": "draft",
+        "notes": null,
+        "source": "OSM / Overpass; see preserved osm-source manifest",
+        "osm_id": "1355086415",
+        "highway": "footway",
+        "bridge": null,
+        "tunnel": null,
+        "level": null,
+        "layer": null,
+        "osm_access": null,
+        "osm_foot": null,
+        "osm_wheelchair": null,
+        "surface": "paving_stones",
+        "incline": null,
+        "osm_node_ids": "[\"12540802967\", \"1185732846\"]",
+        "osm_tags_json": "{\"highway\": \"footway\", \"surface\": \"paving_stones\"}",
+        "qgis_fid": 44
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            -71.0878303,
+            42.3399229
+          ],
+          [
+            -71.0877945,
+            42.3398719
+          ]
+        ],
+        "type": "LineString"
+      }
+    }
+  ]
+}

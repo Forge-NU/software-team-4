@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "inventoryVersion": "sha256:c75a5458e1fd9df7af565c40922546c9f41d05cad5dc3131fa24b0b0deefc96f",
+  "source": {
+    "service": "airtable",
+    "baseId": "applLK74FDRZecuGt",
+    "transport": "codex-connector",
+    "fetchStartedAt": "2026-10-28T21:46:02.607Z",
+    "fetchCompletedAt": "2026-10-28T21:46:03.554Z",
+    "atomic": false
+  },
+  "release": "20261028T214604293Z-b0b0deefc96f-cf1bf7ea",
+  "coordinateCrs": "EPSG:4326",
+  "coordinateOrder": [
+    "longitude",
+    "latitude"
+  ],
+  "files": {
+    "inventory": {
+      "path": "inventory.json",
+      "sha256": "5c5f266a41c4e24216a1b8e4cd8b121bca25dc5af6c6dcd975f15165c86644da",
+      "bytes": 11354
+    },
+    "approaches": {
+      "path": "approaches.geojson",
+      "sha256": "5e4e87d3dd41d0419127d73b219fff98c03c9c17aa7c06cad865cf8944520fde",
+      "bytes": 3771
+    },
+    "illustrations": {
+      "path": "illustrations.geojson",
+      "sha256": "11c5d670114733f1c6911592e77e4ef52c17f590e3fd93adeef68b70cc4688e1",
+      "bytes": 1105
+    },
+    "surfaceWays": {
+      "path": "surface-ways.geojson",
+      "sha256": "8b721303989ceb796e4328f474ebb6311f6061bfebabcfc7a340bc2e321def8a",
+      "bytes": 70443
+    }
+  },
+  "icons": {
+    "stair_enterance.png": {
+      "path": "frontend/assets/images/entrances/stair_enterance.png",
+      "sha256": "e9dead15aaf86338b203481b0a10bca61f4db5e4a413d3b61cd5189148594737",
+      "bytes": 751090,
+      "width": 1346,
+      "height": 1168
+    },
+    "ramp_enterance.png": {
+      "path": "frontend/assets/images/entrances/ramp_enterance.png",
+      "sha256": "c299d052ebb423126d41b1c9e84a0d060928e663081a1d6582abdd52c3b5bf04",
+      "bytes": 64398,
+      "width": 1346,
+      "height": 1168
+    }
+  },
+  "counts": {
+    "buildings": 4,
+    "entrances": 13,
+    "entrance_building_access": 15,
+    "located_entrances": 13,
+    "omitted_entrances": 0,
+    "richardsEntrances": 5,
+    "haydenEntrances": 5,
+    "richardsHaydenUniqueEntrances": 8,
+    "steps": 7,
+    "ramps": 1,
+    "walkingApproaches": 5,
+    "rampIllustrations": 1,
+    "surfaceWays": 44
+  },
+  "provenance": {
+    "originWorkspace": "forge-work/qgis-campus-map",
+    "inventory": "data/exports/20261028T214604293Z-b0b0deefc96f-cf1bf7ea/inventory.json",
+    "geometry": "data/sync/20261028T214237911079Z",
+    "qgisProject": "project/Forge_Campus_Editing.qgz",
+    "geometryCapturedAt": "2026-10-28T21:42:39.174706Z",
+    "syncStatus": "Coordinate and line writes verified by immediate Airtable readback on 2026-10-28; this is a saved release, not a live runtime sync.",
+    "icons": "User-supplied transparent PNGs copied unchanged from assets/icons."
+  },
+  "readCheck": {
+    "startedAt": "2026-10-29T19:25:08.233Z",
+    "completedAt": "2026-10-29T19:25:09.188Z",
+    "transport": "codex-connector",
+    "fullCaptureValid": false,
+    "status": "last_validated_release_retained",
+    "issues": [
+      {
+        "table": "Buildings",
+        "recordId": "recyrrWfFN44KOKB0",
+        "createdAt": "2026-10-29T18:15:48.000Z",
+        "code": "missing_required_value",
+        "fields": [
+          "building_id",
+          "name"
+        ],
+        "message": "A new completely blank row prevents full inventory validation. It was not deleted or silently omitted from a new release."
+      }
+    ],
+    "diagnostic": "Ignoring only that blank row for comparison produces the exact saved inventoryVersion. All 13 entrance facts and 15 access relationships are unchanged. This comparison is not publication of a validated fresh capture.",
+    "geometryCheck": "All five Paths WKT and the single MapIllustrations WKT matched the saved exports exactly. Doorway links remain blank; ramp routable checkbox remains false."
+  },
+  "policies": {
+    "rendering": "MapLibre renders exported geometry; QGIS project files are authoring sources only.",
+    "entrances": "All selected intake points display for preview; draft/ready and ramp labels do not establish access or complete-route eligibility.",
+    "walkingApproaches": "Five user-drawn draft geometries. to_entrance_id is null. No graph attachments are inferred.",
+    "illustrations": "Entire MapIllustrations table is excluded from routing; routable=false regardless of proximity.",
+    "surfaceWays": "44 unchanged QGIS-exported surface OSM ways; source geometry only, without a routing graph."
+  },
+  "attribution": {
+    "text": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "url": "https://www.openstreetmap.org/copyright",
+    "sourceEndpoint": "https://overpass-api.de/api/interpreter",
+    "osmBaseTimestamp": "2026-10-28T19:26:35Z"
+  }
+}

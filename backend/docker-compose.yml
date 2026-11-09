@@ -1,0 +1,25 @@
+# Local PostgreSQL + PostGIS for development. Start with `docker compose up -d` from backend/.
+# Uses host port 5432. If a native Postgres already uses it, stop that one or set DB_PORT in backend/.env
+# (and match the port in DATABASE_URL).
+
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    # The image is only published for amd64; Apple Silicon runs it through emulation.
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: campus
+      POSTGRES_DB: campus_nav
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus -d campus_nav"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

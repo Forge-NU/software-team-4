@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "service": "airtable",
+    "baseId": "applLK74FDRZecuGt",
+    "transport": "codex-connector",
+    "fetchStartedAt": "2026-10-28T21:46:02.607Z",
+    "fetchCompletedAt": "2026-10-28T21:46:03.554Z",
+    "atomic": false
+  },
+  "tables": [
+    {
+      "id": "tblC6WvI3w6JB8LhA",
+      "name": "Buildings",
+      "primaryFieldId": "fld1lIrZhBRMg7Lj0",
+      "fields": [
+        {
+          "id": "fld1lIrZhBRMg7Lj0",
+          "name": "building_id",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldZafiLeTZSKCjcz",
+          "name": "name",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldYwQs4tB8bhipi6",
+          "name": "verification_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldQcH7YFIsYjj1Bu",
+          "name": "record_state",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fld8KatqZf63ZgKQX",
+          "name": "longitude",
+          "type": "number"
+        },
+        {
+          "id": "fldZtZ3DPPjMl5Ste",
+          "name": "latitude",
+          "type": "number"
+        }
+      ],
+      "records": [
+        {
+          "id": "recBD1DddhsDYpNZV",
+          "createdTime": "2026-10-27T02:09:41.000Z",
+          "cellValuesByFieldId": {
+            "fld1lIrZhBRMg7Lj0": "BLDG_HAYDEN",
+            "fld8KatqZf63ZgKQX": -71.088767,
+            "fldQcH7YFIsYjj1Bu": {
+              "id": "selDW8Ma8hQ5IKnBE",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldYwQs4tB8bhipi6": {
+              "id": "selGRMhEXyoGIow33",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldZafiLeTZSKCjcz": "Hayden Hall",
+            "fldZtZ3DPPjMl5Ste": 42.339922
+          }
+        },
+        {
+          "id": "recIkO0hzVjV09NxK",
+          "createdTime": "2026-10-27T02:09:41.000Z",
+          "cellValuesByFieldId": {
+            "fld1lIrZhBRMg7Lj0": "BLDG_SNELL",
+            "fld8KatqZf63ZgKQX": -71.08798018,
+            "fldQcH7YFIsYjj1Bu": {
+              "id": "selDW8Ma8hQ5IKnBE",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldYwQs4tB8bhipi6": {
+              "id": "selGRMhEXyoGIow33",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldZafiLeTZSKCjcz": "Snell Library",
+            "fldZtZ3DPPjMl5Ste": 42.33837667
+          }
+        },
+        {
+          "id": "recmSPq3THFqxu6xv",
+          "createdTime": "2026-10-27T02:09:41.000Z",
+          "cellValuesByFieldId": {
+            "fld1lIrZhBRMg7Lj0": "BLDG_IV",
+            "fld8KatqZf63ZgKQX": -71.08924016,
+            "fldQcH7YFIsYjj1Bu": {
+              "id": "selDW8Ma8hQ5IKnBE",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldYwQs4tB8bhipi6": {
+              "id": "selGRMhEXyoGIow33",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldZafiLeTZSKCjcz": "International Village",
+            "fldZtZ3DPPjMl5Ste": 42.33510233
+          }
+        },
+        {
+          "id": "recs7ktleRLpNwWJu",
+          "createdTime": "2026-10-27T02:09:41.000Z",
+          "cellValuesByFieldId": {
+            "fld1lIrZhBRMg7Lj0": "BLDG_RICHARDS",
+            "fld8KatqZf63ZgKQX": -71.088547,
+            "fldQcH7YFIsYjj1Bu": {
+              "id": "selDW8Ma8hQ5IKnBE",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldYwQs4tB8bhipi6": {
+              "id": "selGRMhEXyoGIow33",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldZafiLeTZSKCjcz": "Richards Hall",
+            "fldZtZ3DPPjMl5Ste": 42.339264
+          }
+        }
+      ]
+    },
+    {
+      "id": "tblAuWo4GYckaNhLL",
+      "name": "Entrances",
+      "primaryFieldId": "fld8TMA5G2gFf26kr",
+      "fields": [
+        {
+          "id": "fld8TMA5G2gFf26kr",
+          "name": "entrance_id",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldFAFapODvc5acY6",
+          "name": "name",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldAy7b3aLJlQhAf9",
+          "name": "approach_type",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldeibiB7PHs7VnPx",
+          "name": "step_free_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldR7A7P8ruWN63ib",
+          "name": "entry_use",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldyqGmmSDJSEUVtW",
+          "name": "access_rule",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldZxhsitwaw2iqev",
+          "name": "operational_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldUDlLAQcMiQXHzZ",
+          "name": "availability_note",
+          "type": "multilineText"
+        },
+        {
+          "id": "fld97PLGpNYS8Q1iU",
+          "name": "longitude",
+          "type": "number"
+        },
+        {
+          "id": "fldHC1tmdefmAVvO6",
+          "name": "latitude",
+          "type": "number"
+        },
+        {
+          "id": "fldgM5fYgP08GwGyF",
+          "name": "verification_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldYDeoa6NFxJPQ9V",
+          "name": "record_state",
+          "type": "singleSelect"
+        }
+      ],
+      "records": [
+        {
+          "id": "rec0NEK764OrZpnmP",
+          "createdTime": "2026-10-28T05:52:45.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_HAYDEN_03",
+            "fld97PLGpNYS8Q1iU": -71.0886473,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selyxzExCzEAug23b",
+              "name": "steps",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Hayden_Hall_Enterance_3",
+            "fldHC1tmdefmAVvO6": 42.3392227,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "seldVijMN7UvapKGo",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recF0c18x0Xh1VoPD",
+          "createdTime": "2026-10-28T05:52:45.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_HAYDEN_02",
+            "fld97PLGpNYS8Q1iU": -71.0881445975,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selyxzExCzEAug23b",
+              "name": "steps",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Hayden_Hall_Enterance_2",
+            "fldHC1tmdefmAVvO6": 42.339205098,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "selSgZDS44aUgx8M8",
+              "name": "ready",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recLxS7u2vEhntMjx",
+          "createdTime": "2026-10-28T05:52:45.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_HAYDEN_01",
+            "fld97PLGpNYS8Q1iU": -71.0884307295,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selyxzExCzEAug23b",
+              "name": "steps",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Hayden_Hall_Enterance_1",
+            "fldHC1tmdefmAVvO6": 42.3395833821,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "selSgZDS44aUgx8M8",
+              "name": "ready",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recVN4AVjvFPzXief",
+          "createdTime": "2026-10-27T02:09:42.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_RICHARDS_HAYDEN_ACCESS_01",
+            "fld97PLGpNYS8Q1iU": -71.0884725,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selyxzExCzEAug23b",
+              "name": "steps",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Hayden_Richards_Hall_Enterance_1",
+            "fldHC1tmdefmAVvO6": 42.3396433,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "seldVijMN7UvapKGo",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recbV0R15q3z47OZY",
+          "createdTime": "2026-10-27T02:09:42.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_SNELL_REG_02",
+            "fld97PLGpNYS8Q1iU": -71.08833889,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selRtC6m3THVYVZkB",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Regular entrance 2",
+            "fldHC1tmdefmAVvO6": 42.33823889,
+            "fldR7A7P8ruWN63ib": {
+              "id": "selucfGilc9dvth3j",
+              "name": "general",
+              "color": "grayLight2"
+            },
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "seldVijMN7UvapKGo",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldZxhsitwaw2iqev": {
+              "id": "selDB7sVICNeeTsmL",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldeibiB7PHs7VnPx": {
+              "id": "sel4yv1OP9PnpXNif",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldyqGmmSDJSEUVtW": {
+              "id": "selDgbIqlvT34QXY7",
+              "name": "unknown",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "rech9RrrxGRBT2qo9",
+          "createdTime": "2026-10-27T02:09:42.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_SNELL_ACCESS_01",
+            "fld97PLGpNYS8Q1iU": -71.08804167,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selRtC6m3THVYVZkB",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Accessibility entrance",
+            "fldHC1tmdefmAVvO6": 42.33879722,
+            "fldR7A7P8ruWN63ib": {
+              "id": "selucfGilc9dvth3j",
+              "name": "general",
+              "color": "grayLight2"
+            },
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "seldVijMN7UvapKGo",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldZxhsitwaw2iqev": {
+              "id": "selDB7sVICNeeTsmL",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldeibiB7PHs7VnPx": {
+              "id": "sel4yv1OP9PnpXNif",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldyqGmmSDJSEUVtW": {
+              "id": "selDgbIqlvT34QXY7",
+              "name": "unknown",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recjCm4oPgZoXmuhC",
+          "createdTime": "2026-10-28T05:52:45.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_RICHARDS_02",
+            "fld97PLGpNYS8Q1iU": -71.0891668983,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selyxzExCzEAug23b",
+              "name": "steps",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Richards_Hall_Enterance_2",
+            "fldHC1tmdefmAVvO6": 42.3399576497,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "selSgZDS44aUgx8M8",
+              "name": "ready",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recjEpJWDnV6CXvG7",
+          "createdTime": "2026-10-27T02:09:42.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_SNELL_REG_01",
+            "fld97PLGpNYS8Q1iU": -71.08829167,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selRtC6m3THVYVZkB",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Regular entrance 1",
+            "fldHC1tmdefmAVvO6": 42.33865833,
+            "fldR7A7P8ruWN63ib": {
+              "id": "selucfGilc9dvth3j",
+              "name": "general",
+              "color": "grayLight2"
+            },
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "seldVijMN7UvapKGo",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldZxhsitwaw2iqev": {
+              "id": "selDB7sVICNeeTsmL",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldeibiB7PHs7VnPx": {
+              "id": "sel4yv1OP9PnpXNif",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldyqGmmSDJSEUVtW": {
+              "id": "selDgbIqlvT34QXY7",
+              "name": "unknown",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "reckp5i2BTceeOv01",
+          "createdTime": "2026-10-28T05:52:45.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_HAYDEN_RICHARDS_02",
+            "fld97PLGpNYS8Q1iU": -71.0884345932,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selnNxcKD55aziJtO",
+              "name": "ramp",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Hayden_Richards_Hall_Enterance_2",
+            "fldHC1tmdefmAVvO6": 42.3398034077,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "selSgZDS44aUgx8M8",
+              "name": "ready",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "reclhMLulnRLXtyZM",
+          "createdTime": "2026-10-28T05:52:45.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_RICHARDS_03",
+            "fld97PLGpNYS8Q1iU": -71.0889150559,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selyxzExCzEAug23b",
+              "name": "steps",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Richards_Hall_Enterance_3",
+            "fldHC1tmdefmAVvO6": 42.3396284927,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "selSgZDS44aUgx8M8",
+              "name": "ready",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recqezGo0WaOqTUUJ",
+          "createdTime": "2026-10-27T02:09:42.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_IV_REG_02",
+            "fld97PLGpNYS8Q1iU": -71.08978333,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selRtC6m3THVYVZkB",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Regular entrance 2",
+            "fldHC1tmdefmAVvO6": 42.33511667,
+            "fldR7A7P8ruWN63ib": {
+              "id": "selucfGilc9dvth3j",
+              "name": "general",
+              "color": "grayLight2"
+            },
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "seldVijMN7UvapKGo",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldZxhsitwaw2iqev": {
+              "id": "selDB7sVICNeeTsmL",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldeibiB7PHs7VnPx": {
+              "id": "sel4yv1OP9PnpXNif",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldyqGmmSDJSEUVtW": {
+              "id": "selDgbIqlvT34QXY7",
+              "name": "unknown",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recrDAMEypwoY609V",
+          "createdTime": "2026-10-28T05:52:45.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_RICHARDS_01",
+            "fld97PLGpNYS8Q1iU": -71.0886507,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selyxzExCzEAug23b",
+              "name": "steps",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Richards_Hall_Enterance_1",
+            "fldHC1tmdefmAVvO6": 42.3399576,
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "selSgZDS44aUgx8M8",
+              "name": "ready",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recw78PZp5P6jl1Uu",
+          "createdTime": "2026-10-27T02:09:42.000Z",
+          "cellValuesByFieldId": {
+            "fld8TMA5G2gFf26kr": "ENT_IV_REG_01",
+            "fld97PLGpNYS8Q1iU": -71.08895556,
+            "fldAy7b3aLJlQhAf9": {
+              "id": "selRtC6m3THVYVZkB",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldFAFapODvc5acY6": "Regular entrance 1",
+            "fldHC1tmdefmAVvO6": 42.3355,
+            "fldR7A7P8ruWN63ib": {
+              "id": "selucfGilc9dvth3j",
+              "name": "general",
+              "color": "grayLight2"
+            },
+            "fldYDeoa6NFxJPQ9V": {
+              "id": "seldVijMN7UvapKGo",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldZxhsitwaw2iqev": {
+              "id": "selDB7sVICNeeTsmL",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldeibiB7PHs7VnPx": {
+              "id": "sel4yv1OP9PnpXNif",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldgM5fYgP08GwGyF": {
+              "id": "selRF0g5RtsUPygKr",
+              "name": "user_reported",
+              "color": "grayLight2"
+            },
+            "fldyqGmmSDJSEUVtW": {
+              "id": "selDgbIqlvT34QXY7",
+              "name": "unknown",
+              "color": "grayLight2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tbl3PVeoXyibXZW76",
+      "name": "EntranceBuildingAccess",
+      "primaryFieldId": "fldhEmPVoQhaFmHI1",
+      "fields": [
+        {
+          "id": "fldhEmPVoQhaFmHI1",
+          "name": "entrance_building_access_id",
+          "type": "singleLineText"
+        },
+        {
+          "id": "fldsKCaOk8P8gr3iA",
+          "name": "access_rule",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldYk9QoBR7DtvQdI",
+          "name": "availability_note",
+          "type": "multilineText"
+        },
+        {
+          "id": "fldwBlsXfrTEVHyrf",
+          "name": "verification_status",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldD6wMGAo7Gbvdve",
+          "name": "record_state",
+          "type": "singleSelect"
+        },
+        {
+          "id": "fldGN8vbifsywmalb",
+          "name": "entrance_id",
+          "type": "multipleRecordLinks"
+        },
+        {
+          "id": "fld74G8B4stkh8QZZ",
+          "name": "building_id",
+          "type": "multipleRecordLinks"
+        }
+      ],
+      "records": [
+        {
+          "id": "rec1V9x2gegO0d6Mk",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recBD1DddhsDYpNZV",
+                "name": "BLDG_HAYDEN"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recLxS7u2vEhntMjx",
+                "name": "ENT_HAYDEN_01"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_HAYDEN_01_HAYDEN",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recBe4Mj6xRGKIhAb",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recs7ktleRLpNwWJu",
+                "name": "BLDG_RICHARDS"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recrDAMEypwoY609V",
+                "name": "ENT_RICHARDS_01"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_RICHARDS_01_RICHARDS",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recGcYOiCJR97cTaw",
+          "createdTime": "2026-10-27T02:09:43.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recIkO0hzVjV09NxK",
+                "name": "BLDG_SNELL"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recbV0R15q3z47OZY",
+                "name": "ENT_SNELL_REG_02"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_SNELL_REG_02_SNELL",
+            "fldsKCaOk8P8gr3iA": {
+              "id": "selb2OmYTK1pAsfYY",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recIZaG71h4DXI0j1",
+          "createdTime": "2026-10-27T02:09:43.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recIkO0hzVjV09NxK",
+                "name": "BLDG_SNELL"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "rech9RrrxGRBT2qo9",
+                "name": "ENT_SNELL_ACCESS_01"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_SNELL_ACCESS_01_SNELL",
+            "fldsKCaOk8P8gr3iA": {
+              "id": "selb2OmYTK1pAsfYY",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recQD0BPDVOeMKlk2",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recs7ktleRLpNwWJu",
+                "name": "BLDG_RICHARDS"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "reckp5i2BTceeOv01",
+                "name": "ENT_HAYDEN_RICHARDS_02"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_HAYDEN_RICHARDS_02_RICHARDS",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recUaxtV3pgkoKiWf",
+          "createdTime": "2026-10-27T02:09:43.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recBD1DddhsDYpNZV",
+                "name": "BLDG_HAYDEN"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recVN4AVjvFPzXief",
+                "name": "ENT_RICHARDS_HAYDEN_ACCESS_01"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_RICHARDS_HAYDEN_ACCESS_01_HAYDEN",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recYCBGIKgnD39Mnl",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recBD1DddhsDYpNZV",
+                "name": "BLDG_HAYDEN"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "rec0NEK764OrZpnmP",
+                "name": "ENT_HAYDEN_03"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_HAYDEN_03_HAYDEN",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recYpvIh8xfRoltAp",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recBD1DddhsDYpNZV",
+                "name": "BLDG_HAYDEN"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recF0c18x0Xh1VoPD",
+                "name": "ENT_HAYDEN_02"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_HAYDEN_02_HAYDEN",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recZOn8Idd8gGZXSQ",
+          "createdTime": "2026-10-27T02:09:43.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recIkO0hzVjV09NxK",
+                "name": "BLDG_SNELL"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recjEpJWDnV6CXvG7",
+                "name": "ENT_SNELL_REG_01"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_SNELL_REG_01_SNELL",
+            "fldsKCaOk8P8gr3iA": {
+              "id": "selb2OmYTK1pAsfYY",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recbP5uQTiwWL5TlP",
+          "createdTime": "2026-10-27T02:09:43.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recs7ktleRLpNwWJu",
+                "name": "BLDG_RICHARDS"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recVN4AVjvFPzXief",
+                "name": "ENT_RICHARDS_HAYDEN_ACCESS_01"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_RICHARDS_HAYDEN_ACCESS_01_RICHARDS",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "reclIFQD6bf2jJrJG",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recBD1DddhsDYpNZV",
+                "name": "BLDG_HAYDEN"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "reckp5i2BTceeOv01",
+                "name": "ENT_HAYDEN_RICHARDS_02"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_HAYDEN_RICHARDS_02_HAYDEN",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recovj7JVoangYejw",
+          "createdTime": "2026-10-27T02:09:43.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recmSPq3THFqxu6xv",
+                "name": "BLDG_IV"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recqezGo0WaOqTUUJ",
+                "name": "ENT_IV_REG_02"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_IV_REG_02_IV",
+            "fldsKCaOk8P8gr3iA": {
+              "id": "selb2OmYTK1pAsfYY",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recsGbtObWEsTyNtD",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recs7ktleRLpNwWJu",
+                "name": "BLDG_RICHARDS"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "reclhMLulnRLXtyZM",
+                "name": "ENT_RICHARDS_03"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_RICHARDS_03_RICHARDS",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "recwKzRMH7x0exOyN",
+          "createdTime": "2026-10-28T05:52:53.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recs7ktleRLpNwWJu",
+                "name": "BLDG_RICHARDS"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recjCm4oPgZoXmuhC",
+                "name": "ENT_RICHARDS_02"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_RICHARDS_02_RICHARDS",
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        },
+        {
+          "id": "reczcETsGFIZvTgqA",
+          "createdTime": "2026-10-27T02:09:43.000Z",
+          "cellValuesByFieldId": {
+            "fld74G8B4stkh8QZZ": [
+              {
+                "id": "recmSPq3THFqxu6xv",
+                "name": "BLDG_IV"
+              }
+            ],
+            "fldD6wMGAo7Gbvdve": {
+              "id": "selhnUqJL3P0u3u97",
+              "name": "draft",
+              "color": "grayLight2"
+            },
+            "fldGN8vbifsywmalb": [
+              {
+                "id": "recw78PZp5P6jl1Uu",
+                "name": "ENT_IV_REG_01"
+              }
+            ],
+            "fldhEmPVoQhaFmHI1": "EBA_IV_REG_01_IV",
+            "fldsKCaOk8P8gr3iA": {
+              "id": "selb2OmYTK1pAsfYY",
+              "name": "unknown",
+              "color": "grayLight2"
+            },
+            "fldwBlsXfrTEVHyrf": {
+              "id": "selPtjThBpXwnyUId",
+              "name": "user_reported",
+              "color": "grayLight2"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
