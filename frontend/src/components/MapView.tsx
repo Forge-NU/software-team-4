@@ -18,13 +18,13 @@ const images = {
 
 const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
-export function MapView({ frame, route, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
+export function MapView({ frame, route, destinationFocus, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
   const renderedFrames = useRef(0);
   const [loaded, setLoaded] = useState(false);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
-  const selection = frame?.selection;
+  const selection = destinationFocus ?? frame?.selection;
 
   useEffect(() => {
     if (!loaded || !active || !viewport.width || !viewport.height) return;
@@ -37,7 +37,7 @@ export function MapView({ frame, route, active, onApplied, onInvalidated, onSele
       }
       return;
     }
-    if (!selection?.building.center || !frame) return;
+    if (!selection) return;
     const targetCamera = fitBuildingCamera(selection.building.center,
       selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
       viewport, CAMERA_PADDING);
@@ -51,6 +51,7 @@ export function MapView({ frame, route, active, onApplied, onInvalidated, onSele
       ...targetCamera, duration: 0, bearing: 0, pitch: 0,
       padding: { top: 0, right: 0, bottom: 0, left: 0 },
     }).then(() => { cameraApplied = true; }).catch(() => { onInvalidated(); onError("Could not adjust the map camera."); });
+    if (destinationFocus || !frame) return;
     const verify = async () => {
       if (disposed || checking || applied || !cameraApplied || renderedFrames.current <= initialFrame || !map.current) return;
       checking = true;
@@ -74,7 +75,7 @@ export function MapView({ frame, route, active, onApplied, onInvalidated, onSele
     };
     const timer = setInterval(() => void verify(), 250);
     return () => { disposed = true; clearInterval(timer); };
-  }, [active, frame, loaded, onApplied, onInvalidated, onError, route, selection, viewport]);
+  }, [active, destinationFocus, frame, loaded, onApplied, onInvalidated, onError, route, selection, viewport]);
 
   return (
     <View style={styles.container} onLayout={(event) => {

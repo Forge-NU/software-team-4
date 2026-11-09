@@ -45,6 +45,7 @@ After loading the graph, start FastAPI and Expo using the [map setup](map-cli.md
 Set the same `FORGE_ROUTING_DSN` in the FastAPI terminal before starting the
 backend. In the Map tab, choose **Start from** to see all eight pilot doors.
 Choose **Arrive at** to select Richards Hall, Hayden Hall, or Dunkin Donuts.
+The map centers on the destination's building and displays its attached doors.
 Then choose an **Arrival entrance** and select **Show walking route**.
 For the 168.95 m example, choose Richards Hall Entrance 2 and Hayden Hall
 Entrance 1. The map fits the blue route and marks the start in green and the
@@ -55,6 +56,8 @@ The destination list includes buildings with attached pilot doors and places
 inside those buildings. Place-to-building links come from the bundled Airtable
 Places snapshot. Dunkin Donuts inherits Hayden Hall's entrance choices,
 including the shared doors. The outdoor route ends at the chosen building door.
+The bundled map applies the verified Airtable correction for the Richards and
+Hayden building centers while retaining the saved doorway geometry.
 
 The Map tab uses `GET /map/pilot-route/options` for the entrance and destination
 lists and `GET /map/pilot-route` to calculate the walk. The flat entrance list is

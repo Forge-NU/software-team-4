@@ -8,7 +8,7 @@ import psycopg
 from fastapi import APIRouter, Depends, HTTPException
 from psycopg.rows import dict_row
 
-from app.campus_inventory import campus_data
+from app.campus_inventory import building_selection, campus_data
 from app.campus_routing import PilotError, route
 
 router = APIRouter(prefix="/map/pilot-route", tags=["map routing pilot"])
@@ -56,22 +56,27 @@ def list_entrances(db: PilotDb):
 def route_options(db: PilotDb):
     data = campus_data()
     entrances = routable_entrances(db)
-    building_names = {
-        row["building_id"]: row["name"] for row in data["inventory"]["buildings"]
-    }
-    building_ids = {
-        building_id
-        for entrance in entrances
-        for building_id in entrance["building_ids"]
+    inventory = data["inventory"]
+    doors_by_building: dict[str, set[str]] = {}
+    for door in entrances:
+        for building_id in door["building_ids"]:
+            doors_by_building.setdefault(building_id, set()).add(door["id"])
+
+    building_maps = {
+        building["building_id"]: building_selection(
+            inventory, building, doors_by_building[building["building_id"]]
+        )
+        for building in inventory["buildings"]
+        if building["building_id"] in doors_by_building
     }
     buildings = [
         {
             "id": building_id,
-            "name": building_names.get(building_id, building_id),
+            "name": selection["building"]["name"],
             "building_id": building_id,
             "kind": "building",
         }
-        for building_id in building_ids
+        for building_id, selection in building_maps.items()
     ]
     places = [
         {
@@ -81,10 +86,11 @@ def route_options(db: PilotDb):
             "kind": "place",
         }
         for place in data["places"]
-        if place["building_id"] in building_ids
+        if place["building_id"] in building_maps
     ]
     return {
         "entrances": entrances,
+        "building_maps": building_maps,
         "destinations": sorted(buildings, key=lambda item: (item["name"], item["id"]))
         + sorted(places, key=lambda item: (item["name"], item["id"])),
     }

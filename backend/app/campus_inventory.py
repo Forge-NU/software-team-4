@@ -84,9 +84,13 @@ def select_command(command: str) -> dict:
     query = parts[1].strip()
     if len(query) > 1 and query[0] == query[-1] and query[0] in ('"', "'"):
         query = query[1:-1]
-    data = campus_data()
-    inventory = data["inventory"]
-    building = resolve_building(inventory, query)
+    inventory = campus_data()["inventory"]
+    return building_selection(inventory, resolve_building(inventory, query))
+
+
+def building_selection(
+    inventory: dict, building: dict, entrance_ids: set[str] | None = None
+) -> dict:
     longitude, latitude = building.get("longitude"), building.get("latitude")
     if not all(
         isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
@@ -110,8 +114,11 @@ def select_command(command: str) -> dict:
         served[link["entrance_id"]].add(link["building_id"])
     features = []
     for entrance in sorted(inventory["entrances"], key=lambda e: e["entrance_id"]):
-        buildings = sorted(served[entrance["entrance_id"]])
-        if building["building_id"] not in buildings:
+        entrance_id = entrance["entrance_id"]
+        buildings = sorted(served[entrance_id])
+        if building["building_id"] not in buildings or (
+            entrance_ids is not None and entrance_id not in entrance_ids
+        ):
             continue
         longitude, latitude = entrance["longitude"], entrance["latitude"]
         if not all(

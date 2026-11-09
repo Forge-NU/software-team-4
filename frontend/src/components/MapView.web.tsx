@@ -8,7 +8,7 @@ import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_ST
 import {
   CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
   EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
-  type CampusMapProps,
+  type CampusMapProps, type MapSelection,
 } from "@/map/types";
 
 const iconUrls = {
@@ -43,6 +43,7 @@ export function MapView(props: CampusMapProps) {
       let ready = false;
       let appliedKey = "";
       let fittedKey = "";
+      let fittedSelection: MapSelection | null = null;
       let fittedRoute: WalkingRoute | null = null;
       let overlayRoute: WalkingRoute | null | undefined;
       let frameCount = 0;
@@ -67,8 +68,8 @@ export function MapView(props: CampusMapProps) {
       });
       const update = () => {
         if (!ready || disposed) return;
-        const { frame, route, active } = latest.current;
-        const selection = frame?.selection;
+        const { frame, route, destinationFocus, active } = latest.current;
+        const selection = destinationFocus ?? frame?.selection;
         (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
         (instance.getSource("campus-approaches") as GeoJSONSource).setData(frame?.overlays.approaches ?? EMPTY_LINES);
         (instance.getSource("campus-illustrations") as GeoJSONSource).setData(frame?.overlays.illustrations ?? EMPTY_LINES);
@@ -94,9 +95,10 @@ export function MapView(props: CampusMapProps) {
           return;
         }
         fittedRoute = null;
-        if (!frame || !selection?.building.center) return;
-        const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
-        if (width > 0 && height > 0 && fittedKey !== key) {
+        if (!selection || (!destinationFocus && !frame)) return;
+        const sourceKey = destinationFocus ? "destination" : `${frame?.epoch}:${frame?.revision}`;
+        const key = `${sourceKey}:${width}:${height}`;
+        if (width > 0 && height > 0 && (fittedKey !== key || fittedSelection !== selection)) {
           instance.resize();
           const targetCamera = fitBuildingCamera(selection.building.center,
             selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
@@ -106,6 +108,7 @@ export function MapView(props: CampusMapProps) {
           instance.jumpTo({ ...targetCamera, bearing: 0, pitch: 0,
             padding: { top: 0, right: 0, bottom: 0, left: 0 } });
           fittedKey = key;
+          fittedSelection = selection;
           appliedKey = "";
         }
       };
@@ -148,7 +151,8 @@ export function MapView(props: CampusMapProps) {
           instance.on("click", [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER], (event) => {
             const feature = event.features?.[0];
             const id = feature?.properties.entrance_id ?? feature?.id;
-            const entrance = latest.current.frame?.selection?.entrances.features.find((feature) => feature.id === id);
+            const selection = latest.current.destinationFocus ?? latest.current.frame?.selection;
+            const entrance = selection?.entrances.features.find((feature) => feature.id === id);
             if (entrance) latest.current.onSelect(entrance);
           });
           ready = true;
@@ -159,8 +163,8 @@ export function MapView(props: CampusMapProps) {
       observer = new ResizeObserver(() => { fittedKey = ""; fittedRoute = null; update(); });
       observer.observe(container.current);
       timer = setInterval(() => {
-        const { frame, route, active, onApplied } = latest.current;
-        if (route || !ready || !active || !frame?.selection?.building.center || disposed || frameCount <= fitFrame) return;
+        const { frame, route, destinationFocus, active, onApplied } = latest.current;
+        if (route || destinationFocus || !ready || !active || !frame?.selection?.building.center || disposed || frameCount <= fitFrame) return;
         const { width, height } = instance.getContainer().getBoundingClientRect();
         const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
         if (key === appliedKey || key !== fittedKey || instance.isMoving()) return;

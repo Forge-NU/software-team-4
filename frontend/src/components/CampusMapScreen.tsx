@@ -12,7 +12,7 @@ import {
 import { colors } from "@/constants/colors";
 import { MapView } from "@/components/MapView";
 import { useMapSession } from "@/map/useMapSession";
-import type { Entrance, MapFrame } from "@/map/types";
+import type { Entrance, MapFrame, MapSelection } from "@/map/types";
 import type { WalkingRoute } from "@/map/walking-route";
 import WalkingRouteControls from "@/components/WalkingRouteControls";
 
@@ -63,7 +63,11 @@ export default function CampusMapScreen() {
   const mapSession = useMapSession();
   const scroll = useRef<ScrollView>(null);
   const [preview, setPreview] = useState<{ route: WalkingRoute; frame: MapFrame | null } | null>(null);
-  const route = preview?.frame === mapSession.frame ? preview.route : null;
+  const [focus, setFocus] = useState<{ selection: MapSelection; frame: MapFrame | null } | null>(null);
+  const isCurrentFrame = (frame: MapFrame | null) =>
+    frame === mapSession.frame || (frame === null && !mapSession.frame?.selection);
+  const route = preview && isCurrentFrame(preview.frame) ? preview.route : null;
+  const destinationFocus = focus && isCurrentFrame(focus.frame) ? focus.selection : null;
 
   const showRoute = (result: WalkingRoute | null) => {
     setPreview(result ? { route: result, frame: mapSession.frame } : null);
@@ -71,7 +75,14 @@ export default function CampusMapScreen() {
   };
   const [mapError, setMapError] = useState<string | null>(null);
   const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
-  const selection = mapSession.frame?.selection;
+  const showDestination = (selection: MapSelection) => {
+    mapSession.onInvalidated();
+    setPreview(null);
+    setSelectedEntrance(null);
+    setFocus({ selection: { ...selection }, frame: mapSession.frame });
+    scroll.current?.scrollTo({ y: 0, animated: true });
+  };
+  const selection = destinationFocus ?? mapSession.frame?.selection;
   const currentEntrance = selection?.entrances.features.find((entrance) => entrance.id === selectedEntrance?.id);
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, boolean>
@@ -114,14 +125,18 @@ export default function CampusMapScreen() {
       >
         <View style={styles.mapCard}>
           <View style={styles.map}>
-            <MapView frame={mapSession.frame} route={route} active={mapSession.active}
+            <MapView frame={mapSession.frame} route={route} destinationFocus={destinationFocus} active={mapSession.active}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
               onSelect={setSelectedEntrance} onError={setMapError} />
             {route ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
               <Text style={styles.routeDistance} testID="walking-route-result">{route.distance_m.toFixed(2)} m · shortest walk</Text>
+            </View> : destinationFocus ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
+              <Text style={styles.routeDistance} testID="destination-map-focus">
+                {destinationFocus.building.name} · {destinationFocus.entrances.features.length} entrances
+              </Text>
             </View> : null}
           </View>
-          <WalkingRouteControls apiBase={mapSession.apiBase} route={route} onRoute={showRoute} />
+          <WalkingRouteControls apiBase={mapSession.apiBase} route={route} onRoute={showRoute} onDestination={showDestination} />
           <View style={styles.legend}>
             <Text style={styles.legendTitle} testID="map-selection-title">
               {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}

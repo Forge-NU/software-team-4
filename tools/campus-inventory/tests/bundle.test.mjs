@@ -11,7 +11,15 @@ const readJson = async url => JSON.parse(await readFile(url, 'utf8'));
 test('portable bundle matches the validated corrected snapshot and records its actual freshness', async () => {
   const manifest = await readJson(new URL('manifest.json', bundle));
   const inventory = await readJson(new URL('inventory.json', bundle));
-  const normalized = normalizeInventory(await readJson(snapshotPath));
+  const capture = await readJson(snapshotPath);
+  const buildings = capture.tables.find(({ name }) => name === 'Buildings');
+  const fields = Object.fromEntries(buildings.fields.map(({ name, id }) => [name, id]));
+  const { centers } = manifest.provenance.buildingCenterCorrection;
+  for (const { cellValuesByFieldId: cells } of buildings.records) {
+    const center = centers[cells[fields.building_id]];
+    if (center) [cells[fields.longitude], cells[fields.latitude]] = center;
+  }
+  const normalized = normalizeInventory(capture);
   assert.deepEqual(inventory, normalized);
   assert.equal(manifest.inventoryVersion, inventory.inventoryVersion);
   assert.equal(manifest.source.fetchCompletedAt, '2026-10-28T21:46:03.554Z');

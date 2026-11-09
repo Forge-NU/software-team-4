@@ -14,15 +14,16 @@ export type EntranceProperties = {
   [key: string]: unknown;
 };
 export type Entrance = Feature<Point, EntranceProperties>;
+export type MapSelection = {
+  building: { id: string; name: string; center: [longitude: number, latitude: number] };
+  entrances: FeatureCollection<Point, EntranceProperties>;
+  bounds: Bounds;
+  source: Record<string, unknown>;
+};
 export type MapFrame = {
   epoch: string;
   revision: number;
-  selection: null | {
-    building: { id: string; name: string; center: [longitude: number, latitude: number] };
-    entrances: FeatureCollection<Point, EntranceProperties>;
-    bounds: Bounds;
-    source: Record<string, unknown>;
-  };
+  selection: MapSelection | null;
   overlays: {
     approaches: FeatureCollection<Geometry>;
     illustrations: FeatureCollection<Geometry>;
@@ -42,6 +43,7 @@ export type RenderProof = {
 export type CampusMapProps = {
   frame: MapFrame | null;
   route: WalkingRoute | null;
+  destinationFocus: MapSelection | null;
   active: boolean;
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;

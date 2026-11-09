@@ -2,11 +2,16 @@ import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import type { MapSelection } from "@/map/types";
 import { ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type WalkingRoute } from "@/map/walking-route";
 
 type Door = { id: string; name: string; building_ids: string[] };
 type Destination = { id: string; name: string; building_id: string; kind: "building" | "place" };
-type RouteOptions = { entrances: Door[]; destinations: Destination[] };
+type RouteOptions = {
+  entrances: Door[];
+  destinations: Destination[];
+  building_maps: Record<string, MapSelection>;
+};
 type Choice = { id: string; label: string; detail?: string; disabled?: boolean };
 type Field = "start" | "destination" | "arrival";
 const unavailable = "Walking routes are unavailable right now.";
@@ -75,10 +80,11 @@ async function getRouteData<T>(url: string, controller: AbortController): Promis
   }
 }
 
-export default function WalkingRouteControls({ apiBase, route, onRoute }: {
+export default function WalkingRouteControls({ apiBase, route, onRoute, onDestination }: {
   apiBase: string | null;
   route: WalkingRoute | null;
   onRoute: (route: WalkingRoute | null) => void;
+  onDestination: (selection: MapSelection) => void;
 }) {
   const [options, setOptions] = useState<RouteOptions | null>(null);
   const [from, setFrom] = useState("");
@@ -111,8 +117,9 @@ export default function WalkingRouteControls({ apiBase, route, onRoute }: {
 
   const destination = options?.destinations.find(({ id }) => id === destinationId);
   const buildingName = (id: string) => options?.destinations.find((item) => item.id === id)?.name ?? id;
+  const arrivalIds = new Set(destination && options?.building_maps[destination.building_id]?.entrances.features.map(({ id }) => id));
   const arrivalChoices = options?.entrances
-    .filter((door) => destination && door.building_ids.includes(destination.building_id))
+    .filter((door) => arrivalIds.has(door.id))
     .map((door) => door.id === from ? { ...doorChoice(door), detail: "Starting entrance", disabled: true } : doorChoice(door))
     ?? [];
   const canRoute = Boolean(from && to && from !== to && arrivalChoices.some(({ id }) => id === to));
@@ -124,11 +131,14 @@ export default function WalkingRouteControls({ apiBase, route, onRoute }: {
       setFrom(id);
       if (to === id) setTo("");
       onRoute(null);
-    } else if (field === "destination" && id !== destinationId) {
+    } else if (field === "destination") {
+      const next = options?.destinations.find((item) => item.id === id);
+      const selection = next && options?.building_maps[next.building_id];
+      if (!selection) return;
       setDestinationId(id);
-      setTo("");
+      if (id !== destinationId) setTo("");
       setOpen("arrival");
-      onRoute(null);
+      onDestination(selection);
     } else if (field === "arrival" && id !== to) {
       setTo(id);
       onRoute(null);

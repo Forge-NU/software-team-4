@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inventoryVersion": "sha256:c75a5458e1fd9df7af565c40922546c9f41d05cad5dc3131fa24b0b0deefc96f",
+  "inventoryVersion": "sha256:c6df93c133d5df919709d265f512da767f17689a2fe5b4c5b791b7f4e6983349",
   "source": {
     "service": "airtable",
     "baseId": "applLK74FDRZecuGt",
@@ -18,7 +18,7 @@
   "files": {
     "inventory": {
       "path": "inventory.json",
-      "sha256": "5c5f266a41c4e24216a1b8e4cd8b121bca25dc5af6c6dcd975f15165c86644da",
+      "sha256": "e6741f9ceab8a87508e149aebc1b7506f55fac55f47094309cf0e15a6cc92694",
       "bytes": 11354
     },
     "approaches": {
@@ -75,7 +75,21 @@
     "qgisProject": "project/Forge_Campus_Editing.qgz",
     "geometryCapturedAt": "2026-10-28T21:42:39.174706Z",
     "syncStatus": "Coordinate and line writes verified by immediate Airtable readback on 2026-10-28; this is a saved release, not a live runtime sync.",
-    "icons": "User-supplied transparent PNGs copied unchanged from assets/icons."
+    "icons": "User-supplied transparent PNGs copied unchanged from assets/icons.",
+    "buildingCenterCorrection": {
+      "verifiedAt": "2026-10-29T22:25:25.963Z",
+      "source": "data/sync/20261029T222500269Z-building-position-swap/verified-correction.json",
+      "centers": {
+        "BLDG_HAYDEN": [
+          -71.088547,
+          42.339264
+        ],
+        "BLDG_RICHARDS": [
+          -71.088767,
+          42.339922
+        ]
+      }
+    }
   },
   "readCheck": {
     "startedAt": "2026-10-29T19:25:08.233Z",
@@ -96,7 +110,7 @@
         "message": "A new completely blank row prevents full inventory validation. It was not deleted or silently omitted from a new release."
       }
     ],
-    "diagnostic": "Ignoring only that blank row for comparison produces the exact saved inventoryVersion. All 13 entrance facts and 15 access relationships are unchanged. This comparison is not publication of a validated fresh capture.",
+    "diagnostic": "Ignoring only that blank row for comparison produces the original inventoryVersion before the building center correction. All 13 entrance facts and 15 access relationships are unchanged. This comparison is not publication of a validated fresh capture.",
     "geometryCheck": "All five Paths WKT and the single MapIllustrations WKT matched the saved exports exactly. Doorway links remain blank; ramp routable checkbox remains false."
   },
   "policies": {
