@@ -1,4 +1,4 @@
-# Placeholder data until the database exists. Copied from the frontend sample events; building_id 5 and 6 aren't in buildings.py yet.
+# Placeholder data until the database exists. Copied from the frontend sample events; building_id 5 and 6 aren't in data/seed/buildings.csv yet.
 
 from app.schemas.event import Event
 

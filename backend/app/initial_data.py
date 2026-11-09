@@ -17,7 +17,16 @@ from datetime import datetime
 from pathlib import Path
 
 from geoalchemy2 import WKTElement
-from sqlalchemy import Boolean, Connection, DateTime, Integer, Table, insert, text
+from sqlalchemy import (
+    Boolean,
+    Connection,
+    DateTime,
+    Engine,
+    Integer,
+    Table,
+    insert,
+    text,
+)
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
 
@@ -138,10 +147,10 @@ def reset_id_sequence(conn: Connection, table: Table) -> None:
     )
 
 
-def seed() -> dict[str, int]:
+def seed(bind: Engine = engine) -> dict[str, int]:
     counts = {}
     tables = [table for table, _ in SEED_FILES]
-    with engine.begin() as conn:
+    with bind.begin() as conn:
         table_list = ", ".join(t.name for t in tables)
         conn.execute(text(f"TRUNCATE {table_list} RESTART IDENTITY CASCADE"))
 

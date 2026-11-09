@@ -31,7 +31,7 @@ export type CampusEvent = {
 };
 
 // Placeholder data until the backend has an events endpoint. building_id 1-4
-// match backend/app/data/buildings.py; 5 and 6 aren't in the backend yet.
+// match backend/data/seed/buildings.csv; 5 and 6 aren't in the backend yet.
 const SAMPLE_EVENTS: CampusEvent[] = [
   {
     id: 1,
