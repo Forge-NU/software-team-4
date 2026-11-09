@@ -1,18 +1,64 @@
+import { SymbolView } from "expo-symbols";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type WalkingRoute } from "@/map/walking-route";
 
-type Door = { id: string; name: string };
+type Door = { id: string; name: string; building_ids: string[] };
+type Destination = { id: string; name: string; building_id: string; kind: "building" | "place" };
+type RouteOptions = { entrances: Door[]; destinations: Destination[] };
+type Choice = { id: string; label: string; detail?: string; disabled?: boolean };
+type Field = "start" | "destination" | "arrival";
 const unavailable = "Walking routes are unavailable right now.";
 
-function displayName(door: Door) {
-  return door.name.replaceAll("_", " ").replace(/enterance/gi, "Entrance");
+function doorChoice(door: Door): Choice {
+  return {
+    id: door.id,
+    label: door.name.replaceAll("_", " ").replace(/enterance/gi, "Entrance"),
+    detail: door.building_ids.length > 1 ? "Shared doorway" : undefined,
+  };
 }
 
-function defaultDoor(doors: Door[], preferred: string, exclude?: string) {
-  return doors.find(({ id }) => id === preferred && id !== exclude)?.id
-    ?? doors.find(({ id }) => id !== exclude)?.id ?? "";
+function RoutePicker({ label, placeholder, choices, value, expanded, disabled, pin, onToggle, onChoose }: {
+  label: string;
+  placeholder: string;
+  choices: Choice[];
+  value: string;
+  expanded: boolean;
+  disabled: boolean;
+  pin?: boolean;
+  onToggle: () => void;
+  onChoose: (id: string) => void;
+}) {
+  const selected = choices.find(({ id }) => id === value);
+  return (
+    <View>
+      <Pressable accessibilityRole="button" accessibilityLabel={label}
+        accessibilityState={{ expanded, disabled }} disabled={disabled} onPress={onToggle} style={styles.picker}>
+        {pin ? <View accessible={false} style={styles.pin}>
+          <SymbolView name={{ ios: "mappin.circle.fill", android: "location_on", web: "location_on" }}
+            tintColor={ROUTE_FINISH_COLOR} size={20} />
+        </View> : null}
+        <View style={styles.pickerText}>
+          <Text style={styles.fieldLabel}>{label}</Text>
+          <Text style={[styles.choiceLabel, !selected && styles.placeholder]}>{selected?.label ?? placeholder}</Text>
+          {selected?.detail ? <Text style={styles.detail}>{selected.detail}</Text> : null}
+        </View>
+        <Text style={styles.fieldLabel}>{expanded ? "▴" : "▾"}</Text>
+      </Pressable>
+      {expanded ? <View style={styles.options}>
+        {choices.map((choice) => (
+          <Pressable key={choice.id} accessibilityRole="button" disabled={choice.disabled}
+            accessibilityState={{ selected: choice.id === value, disabled: choice.disabled }}
+            onPress={() => onChoose(choice.id)}
+            style={[styles.option, choice.id === value && styles.selected, choice.disabled && styles.dimmed]}>
+            <Text style={styles.choiceLabel}>{choice.label}</Text>
+            {choice.detail ? <Text style={styles.detail}>{choice.detail}</Text> : null}
+          </Pressable>
+        ))}
+      </View> : null}
+    </View>
+  );
 }
 
 async function getRouteData<T>(url: string, controller: AbortController): Promise<T> {
@@ -34,10 +80,11 @@ export default function WalkingRouteControls({ apiBase, route, onRoute }: {
   route: WalkingRoute | null;
   onRoute: (route: WalkingRoute | null) => void;
 }) {
-  const [doors, setDoors] = useState<Door[]>([]);
+  const [options, setOptions] = useState<RouteOptions | null>(null);
   const [from, setFrom] = useState("");
+  const [destinationId, setDestinationId] = useState("");
   const [to, setTo] = useState("");
-  const [open, setOpen] = useState<"Start" | "Finish" | null>(null);
+  const [open, setOpen] = useState<Field | null>(null);
   const [loading, setLoading] = useState(false);
   const [listError, setListError] = useState(false);
   const [listAttempt, setListAttempt] = useState(0);
@@ -49,13 +96,10 @@ export default function WalkingRouteControls({ apiBase, route, onRoute }: {
     if (!endpoint) return;
     const controller = new AbortController();
     let disposed = false;
-    void getRouteData<Door[]>(endpoint + "/entrances", controller).then((available) => {
+    void getRouteData<RouteOptions>(endpoint + "/options", controller).then((available) => {
       if (disposed) return;
-      setDoors(available);
-      const start = defaultDoor(available, "ENT_RICHARDS_02");
-      setFrom(start);
-      setTo(defaultDoor(available, "ENT_HAYDEN_01", start));
-      setListError(available.length < 2);
+      setOptions(available);
+      setListError(available.entrances.length < 2 || !available.destinations.length);
     }).catch(() => { if (!disposed) setListError(true); });
     return () => {
       disposed = true;
@@ -65,10 +109,37 @@ export default function WalkingRouteControls({ apiBase, route, onRoute }: {
     };
   }, [endpoint, listAttempt]);
 
+  const destination = options?.destinations.find(({ id }) => id === destinationId);
+  const buildingName = (id: string) => options?.destinations.find((item) => item.id === id)?.name ?? id;
+  const arrivalChoices = options?.entrances
+    .filter((door) => destination && door.building_ids.includes(destination.building_id))
+    .map((door) => door.id === from ? { ...doorChoice(door), detail: "Starting entrance", disabled: true } : doorChoice(door))
+    ?? [];
+  const canRoute = Boolean(from && to && from !== to && arrivalChoices.some(({ id }) => id === to));
+
+  function change(field: Field, id: string) {
+    setOpen(null);
+    setError(null);
+    if (field === "start" && id !== from) {
+      setFrom(id);
+      if (to === id) setTo("");
+      onRoute(null);
+    } else if (field === "destination" && id !== destinationId) {
+      setDestinationId(id);
+      setTo("");
+      setOpen("arrival");
+      onRoute(null);
+    } else if (field === "arrival" && id !== to) {
+      setTo(id);
+      onRoute(null);
+    }
+  }
+
   async function showRoute() {
-    if (!endpoint || !from || !to || from === to || pending.current) return;
+    if (!endpoint || !canRoute || pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
+    setOpen(null);
     setLoading(true);
     setError(null);
     onRoute(null);
@@ -93,58 +164,51 @@ export default function WalkingRouteControls({ apiBase, route, onRoute }: {
 
   if (!endpoint) return null;
 
-  const doorPicker = (label: "Start" | "Finish", value: string, other: string, setValue: (id: string) => void) => {
-    const door = doors.find(({ id }) => id === value);
-    const expanded = open === label;
-    return (
-      <View>
-        <Text style={styles.fieldLabel}>{label}</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel={label + " entrance"} accessibilityState={{ expanded }}
-          disabled={loading} onPress={() => setOpen(expanded ? null : label)} style={styles.picker}>
-          <Text style={styles.doorName}>{door ? displayName(door) : "Choose an entrance"}</Text>
-          <Text style={styles.fieldLabel}>{expanded ? "▴" : "▾"}</Text>
-        </Pressable>
-        {expanded ? <View style={styles.options}>
-          {doors.filter(({ id }) => id !== other).map((option) => (
-            <Pressable key={option.id} accessibilityRole="button" accessibilityState={{ selected: option.id === value }}
-              onPress={() => { setValue(option.id); setOpen(null); setError(null); if (option.id !== value) onRoute(null); }}
-              style={styles.option}>
-              <Text style={styles.doorName}>{displayName(option)}</Text>
-            </Pressable>
-          ))}
-        </View> : null}
-      </View>
-    );
-  };
-
+  const toggle = (field: Field) => setOpen((current) => current === field ? null : field);
   return (
     <View style={styles.panel}>
       <Text accessibilityRole="header" style={styles.title}>Walking route</Text>
       {listError ? <>
         <Text accessibilityRole="alert" style={styles.caption}>{unavailable}</Text>
-        <Pressable accessibilityRole="button" onPress={() => { setListError(false); setListAttempt((value) => value + 1); }}>
+        <Pressable accessibilityRole="button" onPress={() => { setListError(false); setOptions(null); setListAttempt((value) => value + 1); }}>
           <Text style={styles.action}>Retry</Text>
         </Pressable>
-      </> : doors.length < 2 ? <Text style={styles.caption}>Loading pilot entrances…</Text> : <>
-        {doorPicker("Start", from, to, setFrom)}
-        {doorPicker("Finish", to, from, setTo)}
+      </> : !options ? <Text style={styles.caption}>Loading route options…</Text> : <>
+        <RoutePicker label="Start from" placeholder="Choose an entrance" choices={options.entrances.map(doorChoice)}
+          value={from} expanded={open === "start"} disabled={loading}
+          onToggle={() => toggle("start")} onChoose={(id) => change("start", id)} />
+        <RoutePicker label="Arrive at" placeholder="Choose a building or place" pin
+          choices={options.destinations.map((item) => ({
+            id: item.id,
+            label: item.name,
+            detail: item.kind === "building" ? "Building" : "Inside " + buildingName(item.building_id),
+          }))}
+          value={destinationId} expanded={open === "destination"} disabled={loading}
+          onToggle={() => toggle("destination")} onChoose={(id) => change("destination", id)} />
+        {destination ? <>
+          <RoutePicker label="Arrival entrance" placeholder="Choose a doorway" choices={arrivalChoices}
+            value={to} expanded={open === "arrival"} disabled={loading}
+            onToggle={() => toggle("arrival")} onChoose={(id) => change("arrival", id)} />
+          {destination.kind === "place" ? <Text style={styles.caption}>
+            The walk ends at an exterior entrance to {buildingName(destination.building_id)}.
+          </Text> : null}
+        </> : null}
         <View style={styles.actions}>
-          <Pressable accessibilityRole="button" disabled={loading} accessibilityState={{ disabled: loading, busy: loading }}
-            onPress={() => { setOpen(null); void showRoute(); }} style={[styles.show, loading && styles.busy]}>
+          <Pressable accessibilityRole="button" disabled={!canRoute || loading}
+            accessibilityState={{ disabled: !canRoute || loading, busy: loading }}
+            onPress={() => void showRoute()} style={[styles.show, (!canRoute || loading) && styles.dimmed]}>
             <Text style={styles.showText}>{loading ? "Finding route…" : "Show walking route"}</Text>
           </Pressable>
           {route ? <Pressable accessibilityRole="button" onPress={() => onRoute(null)}>
             <Text style={styles.action}>Clear route</Text>
           </Pressable> : null}
         </View>
-        {route ? <View>
-          <Text style={styles.caption}>
-            <Text style={{ color: ROUTE_START_COLOR, fontWeight: "700" }}>● Start</Text>
-            {"  "}
-            <Text style={{ color: ROUTE_FINISH_COLOR, fontWeight: "700" }}>● Finish</Text>
-            {"  ·  Accessibility unverified"}
-          </Text>
-        </View> : null}
+        {route ? <Text style={styles.caption}>
+          <Text style={{ color: ROUTE_START_COLOR, fontWeight: "700" }}>● Start</Text>
+          {"  "}
+          <Text style={{ color: ROUTE_FINISH_COLOR, fontWeight: "700" }}>● Finish</Text>
+          {"  ·  Accessibility unverified"}
+        </Text> : null}
         {error ? <Text accessibilityRole="alert" style={styles.caption}>{error}</Text> : null}
       </>}
     </View>
@@ -154,15 +218,20 @@ export default function WalkingRouteControls({ apiBase, route, onRoute }: {
 const styles = StyleSheet.create({
   panel: { borderTopColor: "#EDF0F4", borderTopWidth: 1, gap: 8, paddingHorizontal: 16, paddingVertical: 14 },
   title: { color: "#292D38", fontSize: 16, fontWeight: "700" },
-  fieldLabel: { color: "#454B5A", fontSize: 12, fontWeight: "600" },
+  fieldLabel: { color: "#454B5A", fontSize: 11, fontWeight: "700" },
   picker: { alignItems: "center", borderColor: "#D6DCE5", borderRadius: 8, borderWidth: 1,
-    flexDirection: "row", justifyContent: "space-between", gap: 8, marginTop: 4, minHeight: 44, paddingHorizontal: 10 },
-  doorName: { color: "#292D38", flexShrink: 1, fontSize: 13 },
-  options: { borderColor: "#D6DCE5", borderRadius: 8, borderWidth: 1, marginTop: 4 },
-  option: { justifyContent: "center", minHeight: 40, paddingHorizontal: 10 },
+    flexDirection: "row", gap: 8, minHeight: 50, paddingHorizontal: 10, paddingVertical: 6 },
+  pickerText: { flex: 1, gap: 2 },
+  pin: { alignItems: "center", justifyContent: "center", width: 24 },
+  choiceLabel: { color: "#292D38", fontSize: 13, fontWeight: "600" },
+  placeholder: { color: "#626D7D", fontWeight: "400" },
+  detail: { color: "#626D7D", fontSize: 11, lineHeight: 15 },
+  options: { borderColor: "#D6DCE5", borderRadius: 8, borderWidth: 1, marginTop: 4, overflow: "hidden" },
+  option: { justifyContent: "center", minHeight: 44, paddingHorizontal: 10, paddingVertical: 6 },
+  selected: { backgroundColor: "#EAF3FF" },
   actions: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: 12 },
   show: { backgroundColor: ROUTE_COLOR, borderRadius: 8, justifyContent: "center", minHeight: 44, paddingHorizontal: 14 },
-  busy: { opacity: 0.65 },
+  dimmed: { opacity: 0.55 },
   showText: { color: "#FFFFFF", fontSize: 13, fontWeight: "700" },
   action: { color: ROUTE_COLOR, fontSize: 13, fontWeight: "700", paddingVertical: 9 },
   caption: { color: "#454B5A", fontSize: 12, lineHeight: 18 },

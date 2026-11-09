@@ -28,23 +28,66 @@ def pilot_db() -> Iterator[psycopg.Connection]:
 PilotDb = Annotated[psycopg.Connection, Depends(pilot_db)]
 
 
-@router.get("/entrances")
-def list_entrances(db: PilotDb):
+def routable_entrances(db: psycopg.Connection):
     names = {
         entry["entrance_id"]: entry["name"]
         for entry in campus_data()["inventory"]["entrances"]
     }
     rows = db.execute(
-        """SELECT entrance_id FROM forge_routing_pilot.entrances
+        """SELECT entrance_id, building_ids FROM forge_routing_pilot.entrances
            WHERE vertex_id IS NOT NULL ORDER BY entrance_id"""
     )
     return [
         {
             "id": row["entrance_id"],
             "name": names.get(row["entrance_id"], row["entrance_id"]),
+            "building_ids": row["building_ids"],
         }
         for row in rows
     ]
+
+
+@router.get("/entrances")
+def list_entrances(db: PilotDb):
+    return [{"id": door["id"], "name": door["name"]} for door in routable_entrances(db)]
+
+
+@router.get("/options")
+def route_options(db: PilotDb):
+    data = campus_data()
+    entrances = routable_entrances(db)
+    building_names = {
+        row["building_id"]: row["name"] for row in data["inventory"]["buildings"]
+    }
+    building_ids = {
+        building_id
+        for entrance in entrances
+        for building_id in entrance["building_ids"]
+    }
+    buildings = [
+        {
+            "id": building_id,
+            "name": building_names.get(building_id, building_id),
+            "building_id": building_id,
+            "kind": "building",
+        }
+        for building_id in building_ids
+    ]
+    places = [
+        {
+            "id": place["place_id"],
+            "name": place["name"],
+            "building_id": place["building_id"],
+            "kind": "place",
+        }
+        for place in data["places"]
+        if place["building_id"] in building_ids
+    ]
+    return {
+        "entrances": entrances,
+        "destinations": sorted(buildings, key=lambda item: (item["name"], item["id"]))
+        + sorted(places, key=lambda item: (item["name"], item["id"])),
+    }
 
 
 @router.get("")

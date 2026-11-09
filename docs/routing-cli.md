@@ -43,14 +43,22 @@ development database configuration are independent of the pilot.
 
 After loading the graph, start FastAPI and Expo using the [map setup](map-cli.md).
 Set the same `FORGE_ROUTING_DSN` in the FastAPI terminal before starting the
-backend. The Map tab lists the attached pilot entrances and defaults to Richards
-Hall Entrance 2 and Hayden Hall Entrance 1. Choose two doors and select **Show
-walking route**. The map fits the blue route and marks the start in green and the
+backend. In the Map tab, choose **Start from** to see all eight pilot doors.
+Choose **Arrive at** to select Richards Hall, Hayden Hall, or Dunkin Donuts.
+Then choose an **Arrival entrance** and select **Show walking route**.
+For the 168.95 m example, choose Richards Hall Entrance 2 and Hayden Hall
+Entrance 1. The map fits the blue route and marks the start in green and the
 finish in red. A new terminal entrance selection returns the map to its building
 view.
 
-The Map tab uses the existing map API address. Its pilot routes are available
-through `GET /map/pilot-route/entrances` and `GET /map/pilot-route`.
+The destination list includes buildings with attached pilot doors and places
+inside those buildings. Place-to-building links come from the bundled Airtable
+Places snapshot. Dunkin Donuts inherits Hayden Hall's entrance choices,
+including the shared doors. The outdoor route ends at the chosen building door.
+
+The Map tab uses `GET /map/pilot-route/options` for the entrance and destination
+lists and `GET /map/pilot-route` to calculate the walk. The flat entrance list is
+also available at `GET /map/pilot-route/entrances`.
 The query takes `from_building_entrance_id` and `to_building_entrance_id` and
 shares the CLI's pgRouting query. Requests with `accessible=true` return HTTP
 422 because the pilot lacks a verified accessible profile.
