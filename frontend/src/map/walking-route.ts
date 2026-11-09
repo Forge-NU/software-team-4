@@ -7,6 +7,18 @@ export type WalkingRoute = {
   geometry: LineString & { coordinates: [number, number][] };
 };
 
+export type RouteField = "start" | "destination" | "arrival";
+export type RoutePickerState = {
+  from: string;
+  to: string;
+  open: RouteField | null;
+  loading: boolean;
+};
+
+export function entranceLabel(name: string) {
+  return name.replaceAll("_", " ").replace(/enterance/gi, "Entrance");
+}
+
 export const ROUTE_COLOR = "#0067cf";
 export const ROUTE_START_COLOR = "#00784f";
 export const ROUTE_FINISH_COLOR = "#c63835";

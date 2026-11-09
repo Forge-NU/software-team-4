@@ -6,7 +6,7 @@ import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR } from "@/map/walking-route";
 
 import {
-  CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
+  ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
   EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
   type CampusMapProps,
 } from "@/map/types";
@@ -18,7 +18,7 @@ const images = {
 
 const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
-export function MapView({ frame, route, destinationFocus, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
+export function MapView({ frame, route, destinationFocus, arrivalEntranceId, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
   const renderedFrames = useRef(0);
@@ -105,11 +105,12 @@ export function MapView({ frame, route, destinationFocus, active, onApplied, onI
         <GeoJSONSource id="campus-entrances" data={selection?.entrances ?? EMPTY_POINTS}
           onPress={(event) => {
             event.stopPropagation();
-            const feature = event.nativeEvent.features[0];
-            const id = feature?.properties?.entrance_id ?? feature?.id;
-            const entrance = selection?.entrances.features.find((feature) => feature.id === id);
+            const { features, lngLat } = event.nativeEvent;
+            const entrance = closestEntrance(selection, features, lngLat);
             if (entrance) onSelect(entrance);
           }}>
+          <Layer id={ARRIVAL_HIGHLIGHT_LAYER} type="circle"
+            filter={["==", ["get", "entrance_id"], arrivalEntranceId]} paint={ARRIVAL_HIGHLIGHT_PAINT} />
           <Layer id={UNKNOWN_ENTRANCE_LAYER} type="circle"
             filter={["!", ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]]]}
             paint={{ "circle-radius": 8, "circle-color": "#6D7484", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 }} />

@@ -1,9 +1,9 @@
 import { SymbolView } from "expo-symbols";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import type { MapSelection } from "@/map/types";
-import { ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type WalkingRoute } from "@/map/walking-route";
+import { entranceLabel, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type RouteField, type RoutePickerState, type WalkingRoute } from "@/map/walking-route";
 
 type Door = { id: string; name: string; building_ids: string[] };
 type Destination = { id: string; name: string; building_id: string; kind: "building" | "place" };
@@ -13,13 +13,12 @@ type RouteOptions = {
   building_maps: Record<string, MapSelection>;
 };
 type Choice = { id: string; label: string; detail?: string; disabled?: boolean };
-type Field = "start" | "destination" | "arrival";
 const unavailable = "Walking routes are unavailable right now.";
 
 function doorChoice(door: Door): Choice {
   return {
     id: door.id,
-    label: door.name.replaceAll("_", " ").replace(/enterance/gi, "Entrance"),
+    label: entranceLabel(door.name),
     detail: door.building_ids.length > 1 ? "Shared doorway" : undefined,
   };
 }
@@ -80,18 +79,17 @@ async function getRouteData<T>(url: string, controller: AbortController): Promis
   }
 }
 
-export default function WalkingRouteControls({ apiBase, route, onRoute, onDestination }: {
+export default function WalkingRouteControls({ apiBase, route, picker, setPicker, onRoute, onDestination }: {
   apiBase: string | null;
   route: WalkingRoute | null;
+  picker: RoutePickerState;
+  setPicker: Dispatch<SetStateAction<RoutePickerState>>;
   onRoute: (route: WalkingRoute | null) => void;
   onDestination: (selection: MapSelection) => void;
 }) {
   const [options, setOptions] = useState<RouteOptions | null>(null);
-  const [from, setFrom] = useState("");
+  const { from, to, open, loading } = picker;
   const [destinationId, setDestinationId] = useState("");
-  const [to, setTo] = useState("");
-  const [open, setOpen] = useState<Field | null>(null);
-  const [loading, setLoading] = useState(false);
   const [listError, setListError] = useState(false);
   const [listAttempt, setListAttempt] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -124,23 +122,21 @@ export default function WalkingRouteControls({ apiBase, route, onRoute, onDestin
     ?? [];
   const canRoute = Boolean(from && to && from !== to && arrivalChoices.some(({ id }) => id === to));
 
-  function change(field: Field, id: string) {
-    setOpen(null);
+  function change(field: RouteField, id: string) {
+    setPicker((current) => ({ ...current, open: null }));
     setError(null);
     if (field === "start" && id !== from) {
-      setFrom(id);
-      if (to === id) setTo("");
+      setPicker((current) => ({ ...current, from: id, to: current.to === id ? "" : current.to }));
       onRoute(null);
     } else if (field === "destination") {
       const next = options?.destinations.find((item) => item.id === id);
       const selection = next && options?.building_maps[next.building_id];
       if (!selection) return;
       setDestinationId(id);
-      if (id !== destinationId) setTo("");
-      setOpen("arrival");
+      setPicker((current) => ({ ...current, open: "arrival", to: id === destinationId ? current.to : "" }));
       onDestination(selection);
     } else if (field === "arrival" && id !== to) {
-      setTo(id);
+      setPicker((current) => ({ ...current, to: id }));
       onRoute(null);
     }
   }
@@ -149,8 +145,7 @@ export default function WalkingRouteControls({ apiBase, route, onRoute, onDestin
     if (!endpoint || !canRoute || pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
-    setOpen(null);
-    setLoading(true);
+    setPicker((current) => ({ ...current, open: null, loading: true }));
     setError(null);
     onRoute(null);
     const params = new URLSearchParams({
@@ -167,14 +162,14 @@ export default function WalkingRouteControls({ apiBase, route, onRoute, onDestin
     } finally {
       if (pending.current === controller) {
         pending.current = null;
-        setLoading(false);
+        setPicker((current) => ({ ...current, loading: false }));
       }
     }
   }
 
   if (!endpoint) return null;
 
-  const toggle = (field: Field) => setOpen((current) => current === field ? null : field);
+  const toggle = (field: RouteField) => setPicker((current) => ({ ...current, open: current.open === field ? null : field }));
   return (
     <View style={styles.panel}>
       <Text accessibilityRole="header" style={styles.title}>Walking route</Text>
@@ -196,7 +191,7 @@ export default function WalkingRouteControls({ apiBase, route, onRoute, onDestin
           value={destinationId} expanded={open === "destination"} disabled={loading}
           onToggle={() => toggle("destination")} onChoose={(id) => change("destination", id)} />
         {destination ? <>
-          <RoutePicker label="Arrival entrance" placeholder="Choose a doorway" choices={arrivalChoices}
+          <RoutePicker label="Arrival entrance" placeholder="Tap a map pin or choose a doorway" choices={arrivalChoices}
             value={to} expanded={open === "arrival"} disabled={loading}
             onToggle={() => toggle("arrival")} onChoose={(id) => change("arrival", id)} />
           {destination.kind === "place" ? <Text style={styles.caption}>

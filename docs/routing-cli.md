@@ -46,7 +46,8 @@ Set the same `FORGE_ROUTING_DSN` in the FastAPI terminal before starting the
 backend. In the Map tab, choose **Start from** to see all eight pilot doors.
 Choose **Arrive at** to select Richards Hall, Hayden Hall, or Dunkin Donuts.
 The map centers on the destination's building and displays its attached doors.
-Then choose an **Arrival entrance** and select **Show walking route**.
+Tap a doorway on the map or choose an **Arrival entrance** from the list.
+The selected pin is outlined in blue. Select **Show walking route** to begin.
 For the 168.95 m example, choose Richards Hall Entrance 2 and Hayden Hall
 Entrance 1. The map fits the blue route and marks the start in green and the
 finish in red. A new terminal entrance selection returns the map to its building

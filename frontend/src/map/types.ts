@@ -44,6 +44,7 @@ export type CampusMapProps = {
   frame: MapFrame | null;
   route: WalkingRoute | null;
   destinationFocus: MapSelection | null;
+  arrivalEntranceId: string;
   active: boolean;
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;
@@ -61,8 +62,36 @@ export const EMPTY_POINTS: FeatureCollection<Point, EntranceProperties> = {
 export const EMPTY_LINES: FeatureCollection = { type: "FeatureCollection", features: [] };
 export const ENTRANCE_LAYER = "campus-entrance-icons";
 export const UNKNOWN_ENTRANCE_LAYER = "campus-entrance-unknown";
+export const ARRIVAL_HIGHLIGHT_LAYER = "campus-arrival-highlight";
+export const ARRIVAL_HIGHLIGHT_PAINT = {
+  "circle-radius": 18,
+  "circle-color": "#EAF3FF",
+  "circle-stroke-color": "#0067cf",
+  "circle-stroke-width": 2.5,
+};
 export const CAMERA_PADDING = 28;
 export const ICON_SIZE = 36 / 1346; // Original supplied PNG width; preserve the artwork.
+
+export function closestEntrance(
+  selection: MapSelection | null | undefined,
+  hits: readonly Feature[],
+  [longitude, latitude]: [number, number],
+) {
+  const ids = new Set(hits.map((feature) => feature.properties?.entrance_id ?? feature.id));
+  const longitudeScale = Math.cos(latitude * Math.PI / 180);
+  let nearest: Entrance | undefined;
+  let nearestDistance = Infinity;
+  for (const entrance of selection?.entrances.features ?? []) {
+    if (!ids.has(entrance.properties.entrance_id)) continue;
+    const [x, y] = entrance.geometry.coordinates;
+    const distance = Math.hypot((x - longitude) * longitudeScale, y - latitude);
+    if (distance < nearestDistance) {
+      nearest = entrance;
+      nearestDistance = distance;
+    }
+  }
+  return nearest;
+}
 
 export function containsBounds(outer: Bounds, inner: Bounds) {
   const epsilon = 1e-7;

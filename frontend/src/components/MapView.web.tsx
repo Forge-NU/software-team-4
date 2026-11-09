@@ -6,7 +6,7 @@ import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type WalkingRoute } from "@/map/walking-route";
 
 import {
-  CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
+  ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
   EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
   type CampusMapProps, type MapSelection,
 } from "@/map/types";
@@ -42,6 +42,7 @@ export function MapView(props: CampusMapProps) {
       map.current = instance;
       let ready = false;
       let appliedKey = "";
+      let highlightedId: string | undefined;
       let fittedKey = "";
       let fittedSelection: MapSelection | null = null;
       let fittedRoute: WalkingRoute | null = null;
@@ -59,6 +60,7 @@ export function MapView(props: CampusMapProps) {
         fittedKey = "";
         fittedRoute = null;
         overlayRoute = undefined;
+        highlightedId = undefined;
         latest.current.onInvalidated();
         latest.current.onError("Map rendering paused. Waiting for graphics to recover.");
       });
@@ -68,9 +70,13 @@ export function MapView(props: CampusMapProps) {
       });
       const update = () => {
         if (!ready || disposed) return;
-        const { frame, route, destinationFocus, active } = latest.current;
+        const { frame, route, destinationFocus, arrivalEntranceId, active } = latest.current;
         const selection = destinationFocus ?? frame?.selection;
         (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
+        if (arrivalEntranceId !== highlightedId) {
+          instance.setFilter(ARRIVAL_HIGHLIGHT_LAYER, ["==", ["get", "entrance_id"], arrivalEntranceId]);
+          highlightedId = arrivalEntranceId;
+        }
         (instance.getSource("campus-approaches") as GeoJSONSource).setData(frame?.overlays.approaches ?? EMPTY_LINES);
         (instance.getSource("campus-illustrations") as GeoJSONSource).setData(frame?.overlays.illustrations ?? EMPTY_LINES);
         (instance.getSource("campus-surface") as GeoJSONSource).setData(frame?.overlays.surface_ways ?? EMPTY_LINES);
@@ -130,6 +136,8 @@ export function MapView(props: CampusMapProps) {
             paint: { "line-color": "#ad398f", "line-width": 3 } });
           instance.addLayer({ id: "campus-illustration-lines", source: "campus-illustrations", type: "line",
             paint: { "line-color": "#0877bb", "line-width": 3, "line-dasharray": [2, 2] } });
+          instance.addLayer({ id: ARRIVAL_HIGHLIGHT_LAYER, source: "campus-entrances", type: "circle",
+            filter: ["==", ["get", "entrance_id"], ""], paint: ARRIVAL_HIGHLIGHT_PAINT });
           instance.addLayer({ id: UNKNOWN_ENTRANCE_LAYER, source: "campus-entrances", type: "circle",
             filter: ["!", ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]]],
             paint: { "circle-radius": 8, "circle-color": "#6D7484", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
@@ -148,12 +156,18 @@ export function MapView(props: CampusMapProps) {
             filter: ["==", ["geometry-type"], "Point"],
             paint: { "circle-radius": 7, "circle-stroke-width": 2, "circle-stroke-color": "#ffffff",
               "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] } });
-          instance.on("click", [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER], (event) => {
-            const feature = event.features?.[0];
-            const id = feature?.properties.entrance_id ?? feature?.id;
-            const selection = latest.current.destinationFocus ?? latest.current.frame?.selection;
-            const entrance = selection?.entrances.features.find((feature) => feature.id === id);
-            if (entrance) latest.current.onSelect(entrance);
+          const entranceLayers = [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER];
+          instance.on("mouseenter", entranceLayers, () => { instance.getCanvas().style.cursor = "pointer"; });
+          instance.on("mouseleave", entranceLayers, () => { instance.getCanvas().style.cursor = ""; });
+          instance.on("click", (event) => {
+            const { destinationFocus, frame, onSelect } = latest.current;
+            const { x, y } = event.point;
+            const layers = { layers: entranceLayers };
+            const hits = destinationFocus
+              ? instance.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], layers)
+              : instance.queryRenderedFeatures(event.point, layers);
+            const entrance = closestEntrance(destinationFocus ?? frame?.selection, hits, [event.lngLat.lng, event.lngLat.lat]);
+            if (entrance) onSelect(entrance);
           });
           ready = true;
           latest.current.onError(null);
