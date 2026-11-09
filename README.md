@@ -175,6 +175,8 @@ All commands run from `backend/` with the virtual environment active.
 | Reset everything (deletes all data) | `docker compose down -v`, then rerun the three commands in [Database setup](#3-database-setup) |
 | See the current migration | `alembic current` |
 
+**Schema diagram:** see [docs/database-schema.md](docs/database-schema.md) for every table, its columns and how the tables link.
+
 **Seed data** lives in `backend/data/seed/`, one CSV per table. Keep the header row as is: columns match the database, except locations are written as separate `latitude` and `longitude` columns. Every row needs its ID, since other files refer to rows by ID. `entrance_buildings.csv` links each entrance to the buildings it serves, one row per pair. Opening hours in `opening_hours.csv` are seconds after midnight, Boston time, with 0 for Monday. Seeding replaces everything in those tables, so anything added to the database by hand is removed. It only runs against a database on your own machine.
 
 **Changing the schema:**
