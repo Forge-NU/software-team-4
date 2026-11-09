@@ -23,4 +23,4 @@ def get_building(building_id: int):
 def list_building_entrances(building_id: int):
     if find_building(building_id) is None:
         raise HTTPException(status_code=404, detail="Building not found")
-    return [e for e in BUILDING_ENTRANCES if e.building_id == building_id]
+    return [e for e in BUILDING_ENTRANCES if building_id in e.building_ids]
