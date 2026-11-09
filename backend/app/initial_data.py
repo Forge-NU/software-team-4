@@ -28,6 +28,7 @@ from app.models import (
     BuildingEntrance,
     Category,
     DiningLocation,
+    Event,
     OpeningHours,
     Place,
     ResourceType,
@@ -50,6 +51,7 @@ SEED_FILES: list[tuple[Table, str]] = [
     (Category.__table__, "categories.csv"),
     (ResourceType.__table__, "resource_types.csv"),
     (OpeningHours.__table__, "opening_hours.csv"),
+    (Event.__table__, "events.csv"),
 ]
 
 TRUE_VALUES = {"true", "t", "yes", "y", "1"}
