@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Image,
   Linking,
@@ -12,7 +12,9 @@ import {
 import { colors } from "@/constants/colors";
 import { MapView } from "@/components/MapView";
 import { useMapSession } from "@/map/useMapSession";
-import type { Entrance } from "@/map/types";
+import type { Entrance, MapFrame } from "@/map/types";
+import type { WalkingRoute } from "@/map/walking-route";
+import WalkingRouteControls from "@/components/WalkingRouteControls";
 
 type FilterKey = "dining" | "dorms" | "study" | "libraries" | "recreation";
 
@@ -59,6 +61,14 @@ function Checkbox({
 
 export default function CampusMapScreen() {
   const mapSession = useMapSession();
+  const scroll = useRef<ScrollView>(null);
+  const [preview, setPreview] = useState<{ route: WalkingRoute; frame: MapFrame | null } | null>(null);
+  const route = preview?.frame === mapSession.frame ? preview.route : null;
+
+  const showRoute = (result: WalkingRoute | null) => {
+    setPreview(result ? { route: result, frame: mapSession.frame } : null);
+    if (result) scroll.current?.scrollTo({ y: 0, animated: true });
+  };
   const [mapError, setMapError] = useState<string | null>(null);
   const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
   const selection = mapSession.frame?.selection;
@@ -98,15 +108,20 @@ export default function CampusMapScreen() {
   return (
     <View style={styles.screen}>
       <ScrollView
+        ref={scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.mapCard}>
           <View style={styles.map}>
-            <MapView frame={mapSession.frame} active={mapSession.active}
+            <MapView frame={mapSession.frame} route={route} active={mapSession.active}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
               onSelect={setSelectedEntrance} onError={setMapError} />
+            {route ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
+              <Text style={styles.routeDistance} testID="walking-route-result">{route.distance_m.toFixed(2)} m · shortest walk</Text>
+            </View> : null}
           </View>
+          <WalkingRouteControls apiBase={mapSession.apiBase} route={route} onRoute={showRoute} />
           <View style={styles.legend}>
             <Text style={styles.legendTitle} testID="map-selection-title">
               {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}
@@ -240,6 +255,9 @@ const styles = StyleSheet.create({
     aspectRatio: 320 / 296,
     backgroundColor: "#EEF1F4",
   },
+  routeBadge: { position: "absolute", top: 12, left: 12, borderRadius: 8, backgroundColor: colors.white,
+    paddingHorizontal: 10, paddingVertical: 7 },
+  routeDistance: { color: "#163C67", fontSize: 13, fontWeight: "700" },
   legendIcon: { width: 28, height: 25, resizeMode: "contain" },
   mapStatus: { color: "#454B5A", fontSize: 12, marginTop: 10 },
   mapSource: { color: "#6D7484", fontSize: 11, lineHeight: 16, marginTop: 4 },

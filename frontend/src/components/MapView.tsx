@@ -3,6 +3,7 @@ import { Camera, GeoJSONSource, Images, Layer, Map, type CameraRef, type MapProp
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
+import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR } from "@/map/walking-route";
 
 import {
   CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
@@ -17,7 +18,7 @@ const images = {
 
 const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
-export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
+export function MapView({ frame, route, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
   const renderedFrames = useRef(0);
@@ -26,7 +27,17 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
   const selection = frame?.selection;
 
   useEffect(() => {
-    if (!loaded || !active || !selection?.building.center || !frame || !viewport.width || !viewport.height) return;
+    if (!loaded || !active || !viewport.width || !viewport.height) return;
+    if (route) {
+      const target = fitRouteCamera(route.geometry.coordinates, viewport);
+      if (target) {
+        onInvalidated();
+        void camera.current?.setStop({ ...target, duration: 0, pitch: 0, bearing: 0 })
+          .catch(() => onError("Could not adjust the map camera."));
+      }
+      return;
+    }
+    if (!selection?.building.center || !frame) return;
     const targetCamera = fitBuildingCamera(selection.building.center,
       selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
       viewport, CAMERA_PADDING);
@@ -63,7 +74,7 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
     };
     const timer = setInterval(() => void verify(), 250);
     return () => { disposed = true; clearInterval(timer); };
-  }, [active, frame, loaded, onApplied, onInvalidated, onError, selection, viewport]);
+  }, [active, frame, loaded, onApplied, onInvalidated, onError, route, selection, viewport]);
 
   return (
     <View style={styles.container} onLayout={(event) => {
@@ -106,6 +117,15 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
             "icon-image": ["match", ["get", "approach_type"], "ramp", "entrance-ramp", "entrance-steps"],
             "icon-size": ICON_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true,
           }} />
+        </GeoJSONSource>
+        <GeoJSONSource id="campus-route" data={routeOverlay(route)}>
+          <Layer id="campus-route-outline" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
+            paint={{ "line-color": "#ffffff", "line-width": 9 }} />
+          <Layer id="campus-route-line" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
+            paint={{ "line-color": ROUTE_COLOR, "line-width": 5 }} />
+          <Layer id="campus-route-ends" type="circle" filter={["==", ["geometry-type"], "Point"]} paint={{ "circle-radius": 7, "circle-stroke-width": 2,
+            "circle-stroke-color": "#ffffff",
+            "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] }} />
         </GeoJSONSource>
       </Map>
     </View>

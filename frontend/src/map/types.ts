@@ -1,4 +1,5 @@
 import type { Feature, FeatureCollection, Geometry, Point } from "geojson";
+import type { WalkingRoute } from "./walking-route";
 import campusBaseStyle from "./campus-base-style.json";
 
 export type Bounds = [west: number, south: number, east: number, north: number];
@@ -40,6 +41,7 @@ export type RenderProof = {
 };
 export type CampusMapProps = {
   frame: MapFrame | null;
+  route: WalkingRoute | null;
   active: boolean;
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;

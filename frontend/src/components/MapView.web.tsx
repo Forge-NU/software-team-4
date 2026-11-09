@@ -3,6 +3,7 @@ import { Asset } from "expo-asset";
 import { useEffect, useRef } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
+import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type WalkingRoute } from "@/map/walking-route";
 
 import {
   CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
@@ -42,6 +43,8 @@ export function MapView(props: CampusMapProps) {
       let ready = false;
       let appliedKey = "";
       let fittedKey = "";
+      let fittedRoute: WalkingRoute | null = null;
+      let overlayRoute: WalkingRoute | null | undefined;
       let frameCount = 0;
       let fitFrame = 0;
       instance.on("render", () => { frameCount += 1; });
@@ -53,6 +56,8 @@ export function MapView(props: CampusMapProps) {
       instance.on("webglcontextlost", () => {
         ready = false;
         fittedKey = "";
+        fittedRoute = null;
+        overlayRoute = undefined;
         latest.current.onInvalidated();
         latest.current.onError("Map rendering paused. Waiting for graphics to recover.");
       });
@@ -62,15 +67,34 @@ export function MapView(props: CampusMapProps) {
       });
       const update = () => {
         if (!ready || disposed) return;
-        const { frame, active } = latest.current;
+        const { frame, route, active } = latest.current;
         const selection = frame?.selection;
         (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
         (instance.getSource("campus-approaches") as GeoJSONSource).setData(frame?.overlays.approaches ?? EMPTY_LINES);
         (instance.getSource("campus-illustrations") as GeoJSONSource).setData(frame?.overlays.illustrations ?? EMPTY_LINES);
         (instance.getSource("campus-surface") as GeoJSONSource).setData(frame?.overlays.surface_ways ?? EMPTY_LINES);
-        if (!active) { fittedKey = ""; appliedKey = ""; return; }
-        if (!frame || !selection?.building.center) return;
+        if (route !== overlayRoute) {
+          (instance.getSource("campus-route") as GeoJSONSource).setData(routeOverlay(route));
+          overlayRoute = route;
+        }
+        if (!active) { fittedKey = ""; appliedKey = ""; fittedRoute = null; return; }
         const { width, height } = instance.getContainer().getBoundingClientRect();
+        if (route) {
+          fittedKey = "";
+          appliedKey = "";
+          if (fittedRoute !== route) {
+            const target = fitRouteCamera(route.geometry.coordinates, { width, height });
+            if (target) {
+              latest.current.onInvalidated();
+              instance.resize();
+              instance.jumpTo({ ...target, pitch: 0, bearing: 0 });
+              fittedRoute = route;
+            }
+          }
+          return;
+        }
+        fittedRoute = null;
+        if (!frame || !selection?.building.center) return;
         const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
         if (width > 0 && height > 0 && fittedKey !== key) {
           instance.resize();
@@ -94,7 +118,7 @@ export function MapView(props: CampusMapProps) {
             instance.addImage(id, loaded.data);
           }
           if (disposed) return;
-          for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", "campus-entrances"]) {
+          for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", "campus-entrances", "campus-route"]) {
             instance.addSource(id, { type: "geojson", data: EMPTY_LINES });
           }
           instance.addLayer({ id: "campus-surface-lines", source: "campus-surface", type: "line",
@@ -111,6 +135,16 @@ export function MapView(props: CampusMapProps) {
             "icon-image": ["match", ["get", "approach_type"], "ramp", "entrance-ramp", "entrance-steps"],
             "icon-size": ICON_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true,
           } });
+          instance.addLayer({ id: "campus-route-outline", source: "campus-route", type: "line",
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": "#ffffff", "line-width": 9 } });
+          instance.addLayer({ id: "campus-route-line", source: "campus-route", type: "line",
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: { "line-color": ROUTE_COLOR, "line-width": 5 } });
+          instance.addLayer({ id: "campus-route-ends", source: "campus-route", type: "circle",
+            filter: ["==", ["geometry-type"], "Point"],
+            paint: { "circle-radius": 7, "circle-stroke-width": 2, "circle-stroke-color": "#ffffff",
+              "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] } });
           instance.on("click", [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER], (event) => {
             const feature = event.features?.[0];
             const id = feature?.properties.entrance_id ?? feature?.id;
@@ -122,11 +156,11 @@ export function MapView(props: CampusMapProps) {
           update();
         })().catch(() => latest.current.onError("Entrance icons could not load."));
       });
-      observer = new ResizeObserver(() => { fittedKey = ""; update(); });
+      observer = new ResizeObserver(() => { fittedKey = ""; fittedRoute = null; update(); });
       observer.observe(container.current);
       timer = setInterval(() => {
-        const { frame, active, onApplied } = latest.current;
-        if (!ready || !active || !frame?.selection?.building.center || disposed || frameCount <= fitFrame) return;
+        const { frame, route, active, onApplied } = latest.current;
+        if (route || !ready || !active || !frame?.selection?.building.center || disposed || frameCount <= fitFrame) return;
         const { width, height } = instance.getContainer().getBoundingClientRect();
         const key = `${frame.epoch}:${frame.revision}:${width}:${height}`;
         if (key === appliedKey || key !== fittedKey || instance.isMoving()) return;
