@@ -12,7 +12,7 @@ Matches the tables to the Forge Campus Data Airtable base so its data can be imp
   the tables that come from Airtable.
 
 Revision ID: 8ab43d5f91f0
-Revises: c8ac5b50b49b
+Revises: 7ed510f4076a
 Create Date: 2026-11-08 22:35:06.350432
 
 """
@@ -26,7 +26,7 @@ from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
 revision: str = "8ab43d5f91f0"
-down_revision: str | Sequence[str] | None = "c8ac5b50b49b"
+down_revision: str | Sequence[str] | None = "7ed510f4076a"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 
