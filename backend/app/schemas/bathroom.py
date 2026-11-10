@@ -2,7 +2,7 @@ from pydantic import BaseModel
 
 
 class Bathroom(BaseModel):
-    """Matches the proposed bathrooms table in docs/adr/0001-bathrooms-own-table.md."""
+    """Shape of one bathroom returned by the bathrooms endpoints."""
 
     bathroom_id: int
     building_id: int
