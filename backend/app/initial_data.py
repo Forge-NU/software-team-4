@@ -28,6 +28,7 @@ from app.models import (
     Building,
     BuildingEntrance,
     DiningLocation,
+    Event,
     Resource,
 )
 
@@ -44,6 +45,7 @@ SEED_FILES = [
     (DiningLocation, "dining_locations.csv"),
     (Resource, "resources.csv"),
     (AccessibilityFeature, "accessibility_features.csv"),
+    (Event, "events.csv"),
 ]
 
 TRUE_VALUES = {"true", "t", "yes", "y", "1"}
