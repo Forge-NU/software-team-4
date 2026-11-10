@@ -3,9 +3,10 @@ import { Camera, GeoJSONSource, Images, Layer, Map, type CameraRef, type MapProp
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
+import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR } from "@/map/walking-route";
 
 import {
-  CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, containsBounds,
+  ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
   EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
   type CampusMapProps,
 } from "@/map/types";
@@ -17,16 +18,26 @@ const images = {
 
 const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
-export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
+export function MapView({ frame, route, destinationFocus, arrivalEntranceId, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
   const renderedFrames = useRef(0);
   const [loaded, setLoaded] = useState(false);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
-  const selection = frame?.selection;
+  const selection = destinationFocus ?? frame?.selection;
 
   useEffect(() => {
-    if (!loaded || !active || !selection?.building.center || !frame || !viewport.width || !viewport.height) return;
+    if (!loaded || !active || !viewport.width || !viewport.height) return;
+    if (route) {
+      const target = fitRouteCamera(route.geometry.coordinates, viewport);
+      if (target) {
+        onInvalidated();
+        void camera.current?.setStop({ ...target, duration: 0, pitch: 0, bearing: 0 })
+          .catch(() => onError("Could not adjust the map camera."));
+      }
+      return;
+    }
+    if (!selection) return;
     const targetCamera = fitBuildingCamera(selection.building.center,
       selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
       viewport, CAMERA_PADDING);
@@ -40,6 +51,7 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
       ...targetCamera, duration: 0, bearing: 0, pitch: 0,
       padding: { top: 0, right: 0, bottom: 0, left: 0 },
     }).then(() => { cameraApplied = true; }).catch(() => { onInvalidated(); onError("Could not adjust the map camera."); });
+    if (destinationFocus || !frame) return;
     const verify = async () => {
       if (disposed || checking || applied || !cameraApplied || renderedFrames.current <= initialFrame || !map.current) return;
       checking = true;
@@ -63,7 +75,7 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
     };
     const timer = setInterval(() => void verify(), 250);
     return () => { disposed = true; clearInterval(timer); };
-  }, [active, frame, loaded, onApplied, onInvalidated, onError, selection, viewport]);
+  }, [active, destinationFocus, frame, loaded, onApplied, onInvalidated, onError, route, selection, viewport]);
 
   return (
     <View style={styles.container} onLayout={(event) => {
@@ -93,11 +105,12 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
         <GeoJSONSource id="campus-entrances" data={selection?.entrances ?? EMPTY_POINTS}
           onPress={(event) => {
             event.stopPropagation();
-            const feature = event.nativeEvent.features[0];
-            const id = feature?.properties?.entrance_id ?? feature?.id;
-            const entrance = selection?.entrances.features.find((feature) => feature.id === id);
+            const { features, lngLat } = event.nativeEvent;
+            const entrance = closestEntrance(selection, features, lngLat);
             if (entrance) onSelect(entrance);
           }}>
+          <Layer id={ARRIVAL_HIGHLIGHT_LAYER} type="circle"
+            filter={["==", ["get", "entrance_id"], arrivalEntranceId]} paint={ARRIVAL_HIGHLIGHT_PAINT} />
           <Layer id={UNKNOWN_ENTRANCE_LAYER} type="circle"
             filter={["!", ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]]]}
             paint={{ "circle-radius": 8, "circle-color": "#6D7484", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 }} />
@@ -106,6 +119,15 @@ export function MapView({ frame, active, onApplied, onInvalidated, onSelect, onE
             "icon-image": ["match", ["get", "approach_type"], "ramp", "entrance-ramp", "entrance-steps"],
             "icon-size": ICON_SIZE, "icon-allow-overlap": true, "icon-ignore-placement": true,
           }} />
+        </GeoJSONSource>
+        <GeoJSONSource id="campus-route" data={routeOverlay(route)}>
+          <Layer id="campus-route-outline" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
+            paint={{ "line-color": "#ffffff", "line-width": 9 }} />
+          <Layer id="campus-route-line" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
+            paint={{ "line-color": ROUTE_COLOR, "line-width": 5 }} />
+          <Layer id="campus-route-ends" type="circle" filter={["==", ["geometry-type"], "Point"]} paint={{ "circle-radius": 7, "circle-stroke-width": 2,
+            "circle-stroke-color": "#ffffff",
+            "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] }} />
         </GeoJSONSource>
       </Map>
     </View>

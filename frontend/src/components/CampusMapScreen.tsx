@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Image,
   Linking,
@@ -12,7 +12,9 @@ import {
 import { colors } from "@/constants/colors";
 import { MapView } from "@/components/MapView";
 import { useMapSession } from "@/map/useMapSession";
-import type { Entrance } from "@/map/types";
+import type { Entrance, MapFrame, MapSelection } from "@/map/types";
+import { entranceLabel, type RoutePickerState, type WalkingRoute } from "@/map/walking-route";
+import WalkingRouteControls from "@/components/WalkingRouteControls";
 
 type FilterKey = "dining" | "dorms" | "study" | "libraries" | "recreation";
 
@@ -59,10 +61,40 @@ function Checkbox({
 
 export default function CampusMapScreen() {
   const mapSession = useMapSession();
+  const scroll = useRef<ScrollView>(null);
+  const [preview, setPreview] = useState<{ route: WalkingRoute; frame: MapFrame | null } | null>(null);
+  const [picker, setPicker] = useState<RoutePickerState>({ from: "", to: "", open: null, loading: false });
+  const [focus, setFocus] = useState<{ selection: MapSelection; frame: MapFrame | null } | null>(null);
+  const isCurrentFrame = (frame: MapFrame | null) =>
+    frame === mapSession.frame || (frame === null && !mapSession.frame?.selection);
+  const route = preview && isCurrentFrame(preview.frame) ? preview.route : null;
+  const destinationFocus = focus && isCurrentFrame(focus.frame) ? focus.selection : null;
+
+  const showRoute = (result: WalkingRoute | null) => {
+    setPreview(result ? { route: result, frame: mapSession.frame } : null);
+    if (result) scroll.current?.scrollTo({ y: 0, animated: true });
+  };
   const [mapError, setMapError] = useState<string | null>(null);
   const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
-  const selection = mapSession.frame?.selection;
+  const showDestination = (selection: MapSelection) => {
+    mapSession.onInvalidated();
+    setPreview(null);
+    setSelectedEntrance(null);
+    setFocus({ selection: { ...selection }, frame: mapSession.frame });
+    scroll.current?.scrollTo({ y: 0, animated: true });
+  };
+  const selection = destinationFocus ?? mapSession.frame?.selection;
   const currentEntrance = selection?.entrances.features.find((entrance) => entrance.id === selectedEntrance?.id);
+  const arrivalEntrance = destinationFocus?.entrances.features.find(({ id }) => id === picker.to);
+
+  const selectEntrance = (entrance: Entrance) => {
+    setSelectedEntrance(entrance);
+    const id = entrance.properties.entrance_id;
+    if (picker.loading || id === picker.from ||
+        !destinationFocus?.entrances.features.some((door) => door.id === id)) return;
+    setPicker((current) => ({ ...current, to: id, open: null }));
+    if (id !== picker.to) setPreview(null);
+  };
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, boolean>
   >({
@@ -98,15 +130,29 @@ export default function CampusMapScreen() {
   return (
     <View style={styles.screen}>
       <ScrollView
+        ref={scroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.mapCard}>
           <View style={styles.map}>
-            <MapView frame={mapSession.frame} active={mapSession.active}
+            <MapView frame={mapSession.frame} route={route} destinationFocus={destinationFocus}
+              arrivalEntranceId={arrivalEntrance?.properties.entrance_id ?? ""} active={mapSession.active}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
-              onSelect={setSelectedEntrance} onError={setMapError} />
+              onSelect={selectEntrance} onError={setMapError} />
+            {route ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
+              <Text style={styles.routeDistance} testID="walking-route-result">{route.distance_m.toFixed(2)} m · shortest walk</Text>
+            </View> : destinationFocus ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
+              <Text style={styles.routeDistance} testID="destination-map-focus">
+                {destinationFocus.building.name} · {destinationFocus.entrances.features.length} entrances
+              </Text>
+            </View> : null}
           </View>
+          {destinationFocus && !route ? <Text style={styles.routeHint} accessibilityLiveRegion="polite" testID="arrival-pin-status">
+            {arrivalEntrance ? "Arrival: " + entranceLabel(arrivalEntrance.properties.name) : "Tap an entrance pin to choose your arrival"}
+          </Text> : null}
+          <WalkingRouteControls apiBase={mapSession.apiBase} route={route} picker={picker} setPicker={setPicker}
+            onRoute={showRoute} onDestination={showDestination} />
           <View style={styles.legend}>
             <Text style={styles.legendTitle} testID="map-selection-title">
               {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}
@@ -139,14 +185,14 @@ export default function CampusMapScreen() {
               <View testID="entrance-list">
                 {selection.entrances.features.map((entrance) => <Pressable
                   key={String(entrance.id)} testID={`entrance-${entrance.id}`}
-                  accessibilityRole="button" onPress={() => setSelectedEntrance(entrance)}
+                  accessibilityRole="button" onPress={() => selectEntrance(entrance)}
                   style={styles.entranceRow}>
-                  <Text style={styles.entranceName}>{entrance.properties.name.replaceAll("_", " ").replace(/enterance/gi, "Entrance")}</Text>
+                  <Text style={styles.entranceName}>{entranceLabel(entrance.properties.name)}</Text>
                   <Text style={styles.mapSource}>{entrance.properties.approach_type ?? "Approach unknown"}{entrance.properties.building_ids.length > 1 ? " · Shared doorway" : ""}</Text>
                 </Pressable>)}
               </View>
               {currentEntrance ? <View style={styles.entranceDetail} testID="entrance-detail">
-                <Text style={styles.entranceName}>{currentEntrance.properties.name.replaceAll("_", " ").replace(/enterance/gi, "Entrance")}</Text>
+                <Text style={styles.entranceName}>{entranceLabel(currentEntrance.properties.name)}</Text>
                 <Text style={styles.mapSource}>Serves {currentEntrance.properties.building_names.join(" and ")}</Text>
                 <Text style={styles.mapSource}>Step-free status: {currentEntrance.properties.step_free_status ?? "Unknown"}</Text>
                 <Text style={styles.mapSource}>Verification: {currentEntrance.properties.verification_status ?? "Unknown"}</Text>
@@ -240,6 +286,10 @@ const styles = StyleSheet.create({
     aspectRatio: 320 / 296,
     backgroundColor: "#EEF1F4",
   },
+  routeBadge: { position: "absolute", top: 12, left: 12, borderRadius: 8, backgroundColor: colors.white,
+    paddingHorizontal: 10, paddingVertical: 7 },
+  routeHint: { backgroundColor: "#EAF3FF", color: "#163C67", fontSize: 12, fontWeight: "600", paddingHorizontal: 16, paddingVertical: 9 },
+  routeDistance: { color: "#163C67", fontSize: 13, fontWeight: "700" },
   legendIcon: { width: 28, height: 25, resizeMode: "contain" },
   mapStatus: { color: "#454B5A", fontSize: 12, marginTop: 10 },
   mapSource: { color: "#6D7484", fontSize: 11, lineHeight: 16, marginTop: 4 },

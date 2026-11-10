@@ -1,5 +1,5 @@
-building_id,name,abbreviation,address,description,latitude,longitude,hours,number_of_floors,source,last_verified_at
-1,Snell Library,SL,"360 Huntington Ave, Boston, MA 02115","Main campus library with study spaces, printers, and the Digital Media Commons.",42.3384,-71.088,Open 24 hours,4,placeholder,
-2,Curry Student Center,CSC,"346 Huntington Ave, Boston, MA 02115","Student center with dining, the bookstore, and student organization offices.",42.3391,-71.0875,7:00 AM - 12:00 AM,3,placeholder,
-3,Richards Hall,RI,"360 Huntington Ave, Boston, MA 02115",Academic building with classrooms and faculty offices.,42.34,-71.0886,7:00 AM - 10:00 PM,4,placeholder,
-4,Interdisciplinary Science and Engineering Complex,ISEC,"805 Columbus Ave, Boston, MA 02120",Research building for science and engineering.,42.3377,-71.087,7:00 AM - 11:00 PM,6,placeholder,
+building_id,external_id,record_state,name,abbreviation,address,description,latitude,longitude,number_of_floors,has_bathrooms,bathroom_locations_note,source,last_verified_at
+1,BLDG_SNELL,,Snell Library,SL,"360 Huntington Ave, Boston, MA 02115","Main campus library with study spaces, printers, and the Digital Media Commons.",42.3384,-71.088,4,,,placeholder,
+2,,,Curry Student Center,CSC,"346 Huntington Ave, Boston, MA 02115","Student center with dining, the bookstore, and student organization offices.",42.3391,-71.0875,3,,,placeholder,
+3,BLDG_RICHARDS,,Richards Hall,RI,"360 Huntington Ave, Boston, MA 02115",Academic building with classrooms and faculty offices.,42.34,-71.0886,4,,,placeholder,
+4,,,Interdisciplinary Science and Engineering Complex,ISEC,"805 Columbus Ave, Boston, MA 02120",Research building for science and engineering.,42.3377,-71.087,6,,,placeholder,

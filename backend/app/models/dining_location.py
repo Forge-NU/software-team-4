@@ -5,13 +5,16 @@ from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
-from app.models.mixins import SourceTrackingMixin
+from app.models.associations import dining_categories
+from app.models.mixins import AirtableRecordMixin, SourceTrackingMixin
 
 if TYPE_CHECKING:
     from app.models.building import Building
+    from app.models.category import Category
+    from app.models.opening_hours import OpeningHours
 
 
-class DiningLocation(SourceTrackingMixin, Base):
+class DiningLocation(AirtableRecordMixin, SourceTrackingMixin, Base):
     __tablename__ = "dining_locations"
 
     dining_id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -26,10 +29,17 @@ class DiningLocation(SourceTrackingMixin, Base):
     location: Mapped[WKBElement] = mapped_column(
         Geometry("POINT", srid=4326), nullable=False
     )
-    hours: Mapped[str | None] = mapped_column(String)
     accepts_husky_dollars: Mapped[bool | None] = mapped_column(Boolean)
     accepts_dining_dollars: Mapped[bool | None] = mapped_column(Boolean)
 
     building: Mapped["Building | None"] = relationship(
         back_populates="dining_locations"
+    )
+    opening_hours: Mapped[list["OpeningHours"]] = relationship(
+        back_populates="dining_location",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    categories: Mapped[list["Category"]] = relationship(
+        secondary=dining_categories, back_populates="dining_locations"
     )

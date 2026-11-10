@@ -17,20 +17,32 @@ from datetime import datetime
 from pathlib import Path
 
 from geoalchemy2 import WKTElement
-from sqlalchemy import Boolean, Connection, DateTime, Integer, Table, insert, text
+from sqlalchemy import (
+    Boolean,
+    Connection,
+    DateTime,
+    Engine,
+    Integer,
+    Table,
+    insert,
+    text,
+)
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
 
 from app.core.config import settings
 from app.core.db import engine
 from app.models import (
-    AccessibilityFeature,
     Building,
     BuildingEntrance,
+    Category,
     DiningLocation,
     Event,
-    Resource,
+    OpeningHours,
+    Place,
+    ResourceType,
 )
+from app.models.associations import entrance_buildings
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
@@ -39,13 +51,16 @@ SEED_DIR = Path(__file__).resolve().parents[1] / "data" / "seed"
 LOCAL_HOSTS = {None, "localhost", "127.0.0.1", "::1"}
 
 # Parents before children, so every foreign key points at a row that already exists.
-SEED_FILES = [
-    (Building, "buildings.csv"),
-    (BuildingEntrance, "building_entrances.csv"),
-    (DiningLocation, "dining_locations.csv"),
-    (Resource, "resources.csv"),
-    (AccessibilityFeature, "accessibility_features.csv"),
-    (Event, "events.csv"),
+SEED_FILES: list[tuple[Table, str]] = [
+    (Building.__table__, "buildings.csv"),
+    (BuildingEntrance.__table__, "building_entrances.csv"),
+    (entrance_buildings, "entrance_buildings.csv"),
+    (DiningLocation.__table__, "dining_locations.csv"),
+    (Place.__table__, "places.csv"),
+    (Category.__table__, "categories.csv"),
+    (ResourceType.__table__, "resource_types.csv"),
+    (OpeningHours.__table__, "opening_hours.csv"),
+    (Event.__table__, "events.csv"),
 ]
 
 TRUE_VALUES = {"true", "t", "yes", "y", "1"}
@@ -123,6 +138,8 @@ def read_rows(table: Table, path: Path) -> list[tuple[int, dict]]:
 
 def reset_id_sequence(conn: Connection, table: Table) -> None:
     """Point the table's ID counter past the highest seeded ID, so the next insert doesn't collide."""
+    if len(table.primary_key.columns) != 1:
+        return  # Link tables have a two-column key and no ID counter.
     pk = next(iter(table.primary_key.columns)).name
     conn.execute(
         text(
@@ -132,10 +149,10 @@ def reset_id_sequence(conn: Connection, table: Table) -> None:
     )
 
 
-def seed() -> dict[str, int]:
+def seed(bind: Engine = engine) -> dict[str, int]:
     counts = {}
-    tables = [model.__table__ for model, _ in SEED_FILES]
-    with engine.begin() as conn:
+    tables = [table for table, _ in SEED_FILES]
+    with bind.begin() as conn:
         table_list = ", ".join(t.name for t in tables)
         conn.execute(text(f"TRUNCATE {table_list} RESTART IDENTITY CASCADE"))
 
