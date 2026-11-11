@@ -1,4 +1,4 @@
-dining_id,building_id,name,address,description,latitude,longitude,hours,accepts_husky_dollars,accepts_dining_dollars,source,last_verified_at
-1,2,Curry,,,42.3395,-71.0888,,true,true,placeholder,
-2,1,Snell Library Equator Coffees,,,42.3386,-71.0901,,true,false,placeholder,
-3,,IV Campus Roots,,,42.3377,-71.0914,,true,true,placeholder,
+dining_id,external_id,record_state,building_id,name,address,description,latitude,longitude,accepts_husky_dollars,accepts_dining_dollars,source,last_verified_at
+1,,,2,Curry,,,42.3395,-71.0888,true,true,placeholder,
+2,,,1,Snell Library Equator Coffees,,,42.3386,-71.0901,true,false,placeholder,
+3,,,,IV Campus Roots,,,42.3377,-71.0914,true,true,placeholder,

@@ -55,8 +55,8 @@ def test_corrected_inventory_counts_shared_identity_and_snapshot(bridge):
         assert receipt["source"]["mode"] == "committed_snapshot"
         assert receipt["source"]["fetchCompletedAt"] == "2026-10-28T21:46:03.554Z"
         selections.append(client.get("/map/sessions/campus").json()["selection"])
-    assert selections[0]["building"]["center"] == [-71.088547, 42.339264]
-    assert selections[1]["building"]["center"] == [-71.088767, 42.339922]
+    assert selections[0]["building"]["center"] == [-71.088767, 42.339922]
+    assert selections[1]["building"]["center"] == [-71.088547, 42.339264]
     for selection in selections:
         west, south, east, north = selection["bounds"]
         assert selection["building"]["center"] != [(west + east) / 2, (south + north) / 2]
@@ -156,7 +156,7 @@ def test_only_matching_live_render_ack_applies_and_repeat_requires_new_ack(bridg
     (lambda ack: ack.update(bounds=[ack["bounds"][1], ack["bounds"][0], ack["bounds"][3], ack["bounds"][2]]), 422),
     (lambda ack: ack.update(bounds=[-71.0885, 42.3398, -71.0884, 42.3399]), 422),
     (lambda ack: ack.pop("center"), 422),
-    (lambda ack: ack.update(center=[-71.088767, 42.339922]), 422),
+    (lambda ack: ack.update(center=[-71.088547, 42.339264]), 422),
     (lambda ack: ack.update(center=[181, 42]), 422),
     (lambda ack: ack.update(center=[-71]), 422),
     (lambda ack: ack.pop("center_pixel"), 422),
@@ -183,12 +183,16 @@ def test_full_camera_bounds_and_id_order_independence(bridge):
     result = client.post("/map/sessions/campus/ack", json=ack)
     assert result.status_code == 200
     assert result.json()["applied_clients"][0]["viewport"] == {"width": 320, "height": 296}
-    assert result.json()["applied_clients"][0]["center"] == [-71.088547, 42.339264]
+    assert result.json()["applied_clients"][0]["center"] == [-71.088767, 42.339922]
     assert result.json()["applied_clients"][0]["center_pixel"] == [160, 148]
 
 
-def test_rejects_bounds_that_omit_building_center_even_when_all_doors_fit(bridge):
+def test_rejects_bounds_that_omit_building_center_even_when_all_doors_fit(bridge, monkeypatch):
     client, _, _ = bridge
+    data = deepcopy(campus_data())
+    building = resolve_building(data["inventory"], "BLDG_RICHARDS")
+    building.update(longitude=-71.1, latitude=42.35)
+    monkeypatch.setattr(campus_inventory, "campus_data", lambda: data)
     command(client)
     ack = frame(client)
     ack["bounds"] = client.get("/map/sessions/campus").json()["selection"]["bounds"]

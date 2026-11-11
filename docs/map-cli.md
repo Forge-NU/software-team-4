@@ -161,11 +161,9 @@ their unassigned doorway fields. The illustration is `routable=false`; neither
 proximity nor its drawing implies a graph connection. The 44 unchanged OSM
 surface ways retain OSM provenance. No QGIS process is needed at runtime.
 
-This feature is independent of routing. Kenny's PR #32 and issue #19 use
-GraphHopper 11.1; earlier external planning mentioned pgRouting. No competing
-routing engine, route graph, inferred doorway attachment or route endpoint is
-introduced here. The existing category filters and route preview remain team
-prototype work.
+This map-display feature is independent of routing. The local GraphHopper 11.1
+server is documented in the repository README. See the separate
+[pgRouting CLI pilot](routing-cli.md) for fixed entrance-to-entrance routes.
 
 ## Development bridge contract
 

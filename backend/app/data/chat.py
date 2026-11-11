@@ -1,4 +1,4 @@
-# Canned replies until the LangChain agent exists. building_id values match app/data/buildings.py.
+# Canned replies until the LangChain agent exists. building_id values match backend/data/seed/buildings.csv.
 
 import re
 
