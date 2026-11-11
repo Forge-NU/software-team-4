@@ -2,13 +2,15 @@ from pydantic import BaseModel
 
 
 class Bathroom(BaseModel):
-    """Shape of one bathroom returned by the bathrooms endpoints."""
+    """A restroom: a row in places linked to the Restrooms category (CAT_RESTROOM) or a child of it."""
 
-    bathroom_id: int
-    building_id: int
+    id: int  # places.place_id
+    building_id: int | None
     name: str
-    floor: int  # negative = basement
-    room_number: str | None = None
-    location_description: str | None = None
-    is_accessible: bool
+    floor: int | None  # negative = basement, null = unknown
+    room_number: str | None
+    description: str | None
+    availability_note: str | None
+    is_accessible: bool | None  # null = nobody has checked yet
+    # True when the place is linked to the Gender-neutral restrooms category.
     is_gender_neutral: bool

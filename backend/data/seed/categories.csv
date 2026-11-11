@@ -1,1 +1,4 @@
 category_id,external_id,record_state,label,applies_to,description,parent_id,source,last_verified_at
+1,CAT_AMENITY,,Campus amenities,place,,,placeholder,
+2,CAT_RESTROOM,,Restrooms,place,,1,placeholder,
+3,CAT_RESTROOM_GENDER_NEUTRAL,,Gender-neutral restrooms,place,Restrooms open to people of any gender.,2,placeholder,

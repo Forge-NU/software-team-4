@@ -1,7 +1,7 @@
 from typing import TYPE_CHECKING
 
 from geoalchemy2 import Geometry, WKBElement
-from sqlalchemy import ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
@@ -36,6 +36,10 @@ class Place(AirtableRecordMixin, SourceTrackingMixin, Base):
     floor: Mapped[int | None] = mapped_column(Integer)
     room_number: Mapped[str | None] = mapped_column(String)
     availability_note: Mapped[str | None] = mapped_column(Text)
+    # Whether the place itself is accessible; it says nothing about the route there. NULL means
+    # nobody has checked yet. Applies to every kind of place, so it is a column; type-specific
+    # details such as gender-neutral restrooms are child categories instead.
+    is_accessible: Mapped[bool | None] = mapped_column(Boolean)
     location: Mapped[WKBElement | None] = mapped_column(Geometry("POINT", srid=4326))
 
     building: Mapped["Building | None"] = relationship(back_populates="places")

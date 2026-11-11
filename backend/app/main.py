@@ -5,9 +5,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
-import app.routers.bathrooms as bathrooms_routes
 from app.core.db import DbSession
-from app.routers import auth, buildings, chat, dining, events, map_routes, map_sessions, users
+from app.routers import (
+    auth,
+    bathrooms,
+    buildings,
+    chat,
+    dining,
+    events,
+    map_routes,
+    map_sessions,
+    users,
+)
 
 app = FastAPI(title="Campus Nav API")
 
@@ -26,7 +35,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 app.include_router(auth.router)
-app.include_router(bathrooms_routes.router)
+app.include_router(bathrooms.router)
 app.include_router(users.router)
 app.include_router(buildings.router)
 app.include_router(chat.router)
