@@ -1,11 +1,26 @@
 import { router, Stack } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/constants/colors";
-import { useEntry } from "@/state/entry";
+import { useSession } from "@/state/session";
 
 export default function Welcome() {
-  const { enter } = useEntry();
+  const { continueAsGuest } = useSession();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleGuest = async () => {
+    setError("");
+    setLoading(true);
+    try {
+      await continueAsGuest();
+    } catch (e) {
+      setError((e as Error).message);
+      setLoading(false);
+    }
+  };
+
   return (
     <View style={styles.screen}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -34,10 +49,21 @@ export default function Welcome() {
           testID="guest-button"
           accessibilityRole="button"
           style={styles.secondary}
-          onPress={enter}
+          onPress={handleGuest}
+          disabled={loading}
         >
-          <Text style={styles.secondaryText}>Continue as Guest</Text>
+          {loading ? (
+            <ActivityIndicator color={colors.red} />
+          ) : (
+            <Text style={styles.secondaryText}>Continue as Guest</Text>
+          )}
         </Pressable>
+
+        {error ? (
+          <Text testID="guest-error" style={styles.error}>
+            {error}
+          </Text>
+        ) : null}
       </View>
     </View>
   );
@@ -72,4 +98,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   secondaryText: { color: colors.red, fontSize: 16, fontWeight: "600" },
+  error: { color: colors.red, fontSize: 13, textAlign: "center" },
 });

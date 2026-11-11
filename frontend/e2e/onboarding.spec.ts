@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test";
 
+import { GUEST_SESSION, mockApi } from "./mock-api";
+
 test("welcome screen shows the three buttons", async ({ page }) => {
   await page.goto("/welcome", { waitUntil: "networkidle" });
   await expect(page.getByRole("button", { name: "Sign In" })).toBeVisible();
@@ -36,6 +38,7 @@ test("opening / on a fresh load shows the welcome screen", async ({ page }) => {
 });
 
 test("Continue as Guest shows the map screen", async ({ page }) => {
+  await mockApi(page, "/auth/guest", 200, GUEST_SESSION);
   await page.goto("/welcome", { waitUntil: "networkidle" });
   await expect(async () => {
     await page.getByTestId("guest-button").click();

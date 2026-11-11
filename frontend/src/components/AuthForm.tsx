@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  ActivityIndicator,
   Pressable,
   StyleSheet,
   Text,
@@ -13,20 +14,42 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 type Props = {
   title: string;
   submitLabel: string;
+  onSubmit: (email: string, password: string) => Promise<void>;
+  minPasswordLength?: number;
 };
 
-export default function AuthForm({ title, submitLabel }: Props) {
+export default function AuthForm({ title, submitLabel, onSubmit, minPasswordLength }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [formError, setFormError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const trimmedEmail = email.trim();
-    if (!trimmedEmail) setEmailError("Email is required");
-    else if (!EMAIL_PATTERN.test(trimmedEmail)) setEmailError("Enter a valid email");
-    else setEmailError("");
-    setPasswordError(password.trim() ? "" : "Password is required");
+    let newEmailError = "";
+    if (!trimmedEmail) newEmailError = "Email is required";
+    else if (!EMAIL_PATTERN.test(trimmedEmail)) newEmailError = "Enter a valid email";
+
+    let newPasswordError = "";
+    if (!password.trim()) newPasswordError = "Password is required";
+    else if (minPasswordLength && password.length < minPasswordLength) {
+      newPasswordError = `Password must be at least ${minPasswordLength} characters`;
+    }
+
+    setEmailError(newEmailError);
+    setPasswordError(newPasswordError);
+    setFormError("");
+    if (newEmailError || newPasswordError) return;
+
+    setLoading(true);
+    try {
+      await onSubmit(trimmedEmail, password);
+    } catch (e) {
+      setFormError((e as Error).message);
+      setLoading(false);
+    }
   };
 
   return (
@@ -67,13 +90,24 @@ export default function AuthForm({ title, submitLabel }: Props) {
           </Text>
         ) : null}
 
+        {formError ? (
+          <Text testID="form-error" style={styles.error}>
+            {formError}
+          </Text>
+        ) : null}
+
         <Pressable
           testID="submit-button"
           accessibilityRole="button"
           style={styles.button}
           onPress={handleSubmit}
+          disabled={loading}
         >
-          <Text style={styles.buttonText}>{submitLabel}</Text>
+          {loading ? (
+            <ActivityIndicator color={colors.white} />
+          ) : (
+            <Text style={styles.buttonText}>{submitLabel}</Text>
+          )}
         </Pressable>
       </View>
     </View>

@@ -33,6 +33,7 @@
           "imageWidth": 76
         }
       ],
+      "expo-secure-store",
       "@maplibre/maplibre-react-native",
       "expo-asset"
     ],
