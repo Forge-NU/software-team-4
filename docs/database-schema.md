@@ -1,6 +1,6 @@
 # Database Schema
 
-The PostgreSQL + PostGIS schema as of migration `8ab43d5f91f0` (align schema with Airtable). It was read from a database upgraded with `alembic upgrade head`, so it shows what is actually in Postgres. GitHub renders the diagram below; elsewhere, paste it into [mermaid.live](https://mermaid.live).
+The PostgreSQL + PostGIS schema as of migration `72a0be3ff244` (add `is_accessible` to places). It was read from a database upgraded with `alembic upgrade head`, so it shows what is actually in Postgres. GitHub renders the diagram below; elsewhere, paste it into [mermaid.live](https://mermaid.live).
 
 ```mermaid
 erDiagram
@@ -61,6 +61,7 @@ erDiagram
         integer floor "negative = basement"
         varchar room_number
         text availability_note
+        boolean is_accessible "null = unknown"
         geometry location "POINT 4326"
         varchar source "not null"
         timestamptz last_verified_at
@@ -176,3 +177,21 @@ erDiagram
 - **Opening hours** are in Boston local time (America/New_York). "Open 24 hours" is 0 to 86400, and a window that runs past midnight closes after 86400 (e.g. 25200 to 93600 is 7 AM to 2 AM). A day with no rows is closed.
 - **Places vs. resource types:** a place is one specific spot (a classroom, a restroom, a printer); a resource type says a building or place offers a kind of service at all (printing, scanning).
 - **Events** are not linked to Airtable yet; they have no `external_id`.
+- **Restrooms** have no table of their own. A restroom is a place linked to the Restrooms category (`CAT_RESTROOM`) or one of its children, such as Gender-neutral restrooms (`CAT_RESTROOM_GENDER_NEUTRAL`). `GET /bathrooms` returns these places.
+
+## Columns vs. categories for place attributes
+
+When a place needs a new attribute, decide between a column on `places` and a child category with these rules:
+
+| Use a column when… | Use a child category when… |
+|---|---|
+| it applies to most kinds of place | it only means something for one kind of place |
+| "unknown" must be kept apart from "no" (make it nullable) | a missing tag can mean "not confirmed" |
+| it is one value per place | the set of options will keep growing |
+
+Applying them so far:
+
+- **`is_accessible`** is a nullable column on `places`. Accessibility matters for restrooms, classrooms, labs, study spaces, help desks and transit stops alike, and telling someone a place is inaccessible when nobody has checked is as bad as the reverse, so NULL means "not checked". It describes the place itself, not the route to it (Airtable's Paths table makes the same point about step-free routes). It is on `places` only for now; `dining_locations` and `buildings` may get it later. This replaces the `accessibility_features` table that was dropped in `8ab43d5f91f0`.
+- **Gender-neutral** is a child category of Restrooms (`CAT_RESTROOM_GENDER_NEUTRAL`), because it only applies to restrooms and will sit alongside future restroom tags such as family or single-stall.
+- Avoid columns that only one kind of place fills in; a column that is NULL for almost every row is a sign it should be a category.
+- **Airtable** does not have the `is_accessible` field or the Gender-neutral restrooms category yet. When they are added there, the category should use the ID `CAT_RESTROOM_GENDER_NEUTRAL` so the importer matches the seeded row.

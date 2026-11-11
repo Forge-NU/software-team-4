@@ -7,7 +7,18 @@ from sqlalchemy.exc import OperationalError
 
 from app.core.db import DbSession
 
-from app.routers import auth, buildings, chat, dining, events, map_routes, map_sessions, users
+from app.routers import (
+    auth,
+    bathrooms,
+    buildings,
+    chat,
+    dining,
+    events,
+    map_routes,
+    map_sessions,
+    users,
+)
+
 
 app = FastAPI(title="Campus Nav API")
 
@@ -26,6 +37,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization"],
 )
 app.include_router(auth.router)
+app.include_router(bathrooms.router)
 app.include_router(users.router)
 app.include_router(buildings.router)
 app.include_router(chat.router)

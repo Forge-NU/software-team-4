@@ -42,7 +42,7 @@ from app.models import (
     Place,
     ResourceType,
 )
-from app.models.associations import entrance_buildings
+from app.models.associations import entrance_buildings, place_categories
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 logger = logging.getLogger(__name__)
@@ -58,6 +58,7 @@ SEED_FILES: list[tuple[Table, str]] = [
     (DiningLocation.__table__, "dining_locations.csv"),
     (Place.__table__, "places.csv"),
     (Category.__table__, "categories.csv"),
+    (place_categories, "place_categories.csv"),
     (ResourceType.__table__, "resource_types.csv"),
     (OpeningHours.__table__, "opening_hours.csv"),
     (Event.__table__, "events.csv"),
