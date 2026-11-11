@@ -77,6 +77,23 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color, size }) => (
+            <SymbolView
+              name={{
+                ios: "person.crop.circle.fill",
+                android: "account_circle",
+                web: "account_circle",
+              }}
+              size={size}
+              tintColor={color}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
