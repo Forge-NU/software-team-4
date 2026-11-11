@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR } from "@/map/walking-route";
+import {
+  LOCATE_ZOOM, RING_SCALE_AT_ZOOM_22, USER_ACCURACY_LAYER, USER_DOT_LAYER, USER_LOCATION_COLOR,
+  USER_LOCATION_SOURCE, userLocationOverlay,
+} from "@/map/user-location";
 
 import {
   ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
@@ -18,13 +22,25 @@ const images = {
 
 const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
-export function MapView({ frame, route, destinationFocus, arrivalEntranceId, active, onApplied, onInvalidated, onSelect, onError }: CampusMapProps) {
+export function MapView({
+  frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active,
+  onApplied, onInvalidated, onSelect, onError,
+}: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
   const renderedFrames = useRef(0);
+  const handledRecenter = useRef(0);
   const [loaded, setLoaded] = useState(false);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const selection = destinationFocus ?? frame?.selection;
+
+  // Recenter once per locate tap, as soon as both the map and a fix are ready.
+  useEffect(() => {
+    if (!loaded || !userLocation || recenterRequest === handledRecenter.current) return;
+    handledRecenter.current = recenterRequest;
+    onInvalidated(); // The camera no longer shows the terminal's building frame.
+    camera.current?.easeTo({ center: userLocation.coordinate, zoom: LOCATE_ZOOM, bearing: 0, pitch: 0, duration: 500 });
+  }, [loaded, onInvalidated, recenterRequest, userLocation]);
 
   useEffect(() => {
     if (!loaded || !active || !viewport.width || !viewport.height) return;
@@ -128,6 +144,15 @@ export function MapView({ frame, route, destinationFocus, arrivalEntranceId, act
           <Layer id="campus-route-ends" type="circle" filter={["==", ["geometry-type"], "Point"]} paint={{ "circle-radius": 7, "circle-stroke-width": 2,
             "circle-stroke-color": "#ffffff",
             "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] }} />
+        </GeoJSONSource>
+        <GeoJSONSource id={USER_LOCATION_SOURCE} data={userLocationOverlay(userLocation)}>
+          <Layer id={USER_ACCURACY_LAYER} type="circle" filter={["has", "ring_z0"]} paint={{
+            "circle-radius": ["interpolate", ["exponential", 2], ["zoom"],
+              0, ["get", "ring_z0"], 22, ["*", ["get", "ring_z0"], RING_SCALE_AT_ZOOM_22]],
+            "circle-color": USER_LOCATION_COLOR, "circle-opacity": 0.15, "circle-pitch-alignment": "map",
+            "circle-stroke-color": USER_LOCATION_COLOR, "circle-stroke-opacity": 0.35, "circle-stroke-width": 1 }} />
+          <Layer id={USER_DOT_LAYER} type="circle" paint={{ "circle-radius": 7, "circle-color": USER_LOCATION_COLOR,
+            "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 }} />
         </GeoJSONSource>
       </Map>
     </View>

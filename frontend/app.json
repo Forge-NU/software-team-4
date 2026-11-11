@@ -34,7 +34,13 @@
         }
       ],
       "@maplibre/maplibre-react-native",
-      "expo-asset"
+      "expo-asset",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Your location is shown as a dot on the campus map so you can see where you are and find nearby buildings. It is only used while the app is open."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

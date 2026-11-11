@@ -1,7 +1,10 @@
+import { SymbolView } from "expo-symbols";
 import { useRef, useState } from "react";
 import {
+  ActivityIndicator,
   Image,
   Linking,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -12,6 +15,8 @@ import {
 import { colors } from "@/constants/colors";
 import { MapView } from "@/components/MapView";
 import { useMapSession } from "@/map/useMapSession";
+import { USER_LOCATION_COLOR } from "@/map/user-location";
+import { useUserLocation, type LocationStatus } from "@/map/useUserLocation";
 import type { Entrance, MapFrame, MapSelection } from "@/map/types";
 import { entranceLabel, type RoutePickerState, type WalkingRoute } from "@/map/walking-route";
 import WalkingRouteControls from "@/components/WalkingRouteControls";
@@ -59,8 +64,59 @@ function Checkbox({
   );
 }
 
+function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
+  status: LocationStatus;
+  canAskAgain: boolean;
+  onRetry: () => void;
+  onDismiss: () => void;
+}) {
+  const web = Platform.OS === "web";
+  const message = status === "unavailable"
+    ? "Your location isn't available right now. Check that Location Services are turned on."
+    : canAskAgain
+      ? "Location access is off, so the map is staying on campus."
+      : web
+        ? "Location is blocked for this site. Allow it in your browser's site settings to see where you are."
+        : "Location access is off for this app. Turn it on in Settings to see where you are.";
+  const action = status === "denied" && canAskAgain
+    ? { label: "Allow location", onPress: onRetry }
+    : !web ? { label: "Open Settings", onPress: () => void Linking.openSettings() } : null;
+  return (
+    <View style={styles.locationBanner} accessibilityRole="alert" testID="location-banner">
+      <Text style={styles.locationBannerText}>{message}</Text>
+      <View style={styles.locationBannerActions}>
+        {action ? <Pressable accessibilityRole="button" onPress={action.onPress} hitSlop={6}>
+          <Text style={styles.locationBannerAction}>{action.label}</Text>
+        </Pressable> : null}
+        <Pressable accessibilityRole="button" accessibilityLabel="Dismiss location message" onPress={onDismiss} hitSlop={8}>
+          <Text style={styles.locationBannerDismiss}>✕</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
 export default function CampusMapScreen() {
   const mapSession = useMapSession();
+  const userLocation = useUserLocation();
+  const [recenterRequest, setRecenterRequest] = useState(0);
+  const [requestingLocation, setRequestingLocation] = useState(false);
+  const [locateTapped, setLocateTapped] = useState(false);
+  const waitingForFix = recenterRequest > 0 && userLocation.status === "granted" && !userLocation.location;
+  const showLocationBanner = locateTapped && (userLocation.status === "denied" || userLocation.status === "unavailable");
+
+  const locate = async () => {
+    if (requestingLocation) return;
+    setRequestingLocation(true);
+    try {
+      const status = await userLocation.request();
+      setLocateTapped(true);
+      // Denied or unavailable: leave the camera on campus and show the banner.
+      if (status === "granted") setRecenterRequest((count) => count + 1);
+    } finally {
+      setRequestingLocation(false);
+    }
+  };
   const scroll = useRef<ScrollView>(null);
   const [preview, setPreview] = useState<{ route: WalkingRoute; frame: MapFrame | null } | null>(null);
   const [picker, setPicker] = useState<RoutePickerState>({ from: "", to: "", open: null, loading: false });
@@ -137,7 +193,8 @@ export default function CampusMapScreen() {
         <View style={styles.mapCard}>
           <View style={styles.map}>
             <MapView frame={mapSession.frame} route={route} destinationFocus={destinationFocus}
-              arrivalEntranceId={arrivalEntrance?.properties.entrance_id ?? ""} active={mapSession.active}
+              arrivalEntranceId={arrivalEntrance?.properties.entrance_id ?? ""}
+              userLocation={userLocation.location} recenterRequest={recenterRequest} active={mapSession.active}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
               onSelect={selectEntrance} onError={setMapError} />
             {route ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
@@ -147,7 +204,17 @@ export default function CampusMapScreen() {
                 {destinationFocus.building.name} · {destinationFocus.entrances.features.length} entrances
               </Text>
             </View> : null}
+            <Pressable accessibilityRole="button" accessibilityLabel="Show my location"
+              accessibilityState={{ busy: requestingLocation || waitingForFix }} testID="locate-button"
+              onPress={() => void locate()} style={styles.locateButton}>
+              {requestingLocation || waitingForFix
+                ? <ActivityIndicator color={USER_LOCATION_COLOR} />
+                : <SymbolView name={{ ios: "location.fill", android: "my_location", web: "my_location" }}
+                  tintColor={USER_LOCATION_COLOR} size={22} />}
+            </Pressable>
           </View>
+          {showLocationBanner ? <LocationBanner status={userLocation.status} canAskAgain={userLocation.canAskAgain}
+            onRetry={() => void locate()} onDismiss={() => setLocateTapped(false)} /> : null}
           {destinationFocus && !route ? <Text style={styles.routeHint} accessibilityLiveRegion="polite" testID="arrival-pin-status">
             {arrivalEntrance ? "Arrival: " + entranceLabel(arrivalEntrance.properties.name) : "Tap an entrance pin to choose your arrival"}
           </Text> : null}
@@ -288,6 +355,15 @@ const styles = StyleSheet.create({
   },
   routeBadge: { position: "absolute", top: 12, left: 12, borderRadius: 8, backgroundColor: colors.white,
     paddingHorizontal: 10, paddingVertical: 7 },
+  locateButton: { position: "absolute", right: 12, bottom: 12, width: 44, height: 44, borderRadius: 22,
+    alignItems: "center", justifyContent: "center", backgroundColor: colors.white,
+    boxShadow: "0px 1px 4px rgba(0, 0, 0, 0.18)" },
+  locationBanner: { backgroundColor: "#FFF4E5", flexDirection: "row", alignItems: "center", gap: 10,
+    paddingHorizontal: 16, paddingVertical: 10 },
+  locationBannerText: { flex: 1, color: "#5C3B00", fontSize: 12, lineHeight: 17 },
+  locationBannerActions: { flexDirection: "row", alignItems: "center", gap: 12 },
+  locationBannerAction: { color: "#0067cf", fontSize: 12, fontWeight: "700" },
+  locationBannerDismiss: { color: "#7A5A1E", fontSize: 14, fontWeight: "700" },
   routeHint: { backgroundColor: "#EAF3FF", color: "#163C67", fontSize: 12, fontWeight: "600", paddingHorizontal: 16, paddingVertical: 9 },
   routeDistance: { color: "#163C67", fontSize: 13, fontWeight: "700" },
   legendIcon: { width: 28, height: 25, resizeMode: "contain" },
