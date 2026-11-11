@@ -153,3 +153,150 @@ def building_selection(
             "mode": "committed_snapshot",
         },
     }
+
+
+# Hayden Hall and Richards Hall are the Airtable buildings that currently have
+# reviewed OpenStreetMap walking geometry. Other inventory rows stay out of the
+# default map until they have the same entrance and path data.
+ROUTED_BUILDING_IDS = ("BLDG_HAYDEN", "BLDG_RICHARDS")
+
+
+def _place_feature(
+    feature_id: str,
+    name: str,
+    kind: str,
+    longitude: float,
+    latitude: float,
+    building_id: str,
+    extra: dict | None = None,
+) -> dict:
+    properties = {"id": feature_id, "name": name, "kind": kind, "building_id": building_id}
+    if extra:
+        properties.update(extra)
+    return {
+        "type": "Feature",
+        "id": feature_id,
+        "geometry": {"type": "Point", "coordinates": [longitude, latitude]},
+        "properties": properties,
+    }
+
+
+def _lines_only(collection: dict) -> dict:
+    """Keep features a line layer can draw. A point in that layer logs an invalid-geometry warning."""
+    features = []
+    for feature in collection.get("features", []):
+        geometry = feature.get("geometry") or {}
+        coordinates = geometry.get("coordinates")
+        if geometry.get("type") != "LineString" or not isinstance(coordinates, list) or len(coordinates) < 2:
+            continue
+        features.append(
+            {
+                "type": "Feature",
+                "id": feature.get("id"),
+                "properties": feature.get("properties") or {},
+                "geometry": {"type": "LineString", "coordinates": coordinates},
+            }
+        )
+    return {"type": "FeatureCollection", "features": features}
+
+
+def campus_overview() -> dict:
+    """Buildings, places, doors, and OpenStreetMap paths for the default map."""
+    data = campus_data()
+    inventory = data["inventory"]
+    by_id = {building["building_id"]: building for building in inventory["buildings"]}
+    buildings = [by_id[building_id] for building_id in ROUTED_BUILDING_IDS if building_id in by_id]
+    if len(buildings) != len(ROUTED_BUILDING_IDS):
+        raise HTTPException(500, "The campus snapshot is missing Hayden Hall or Richards Hall.")
+
+    features = []
+    seen: set[str] = set()
+    for building in buildings:
+        for feature in building_selection(inventory, building)["entrances"]["features"]:
+            if feature["id"] in seen:
+                continue
+            seen.add(feature["id"])
+            features.append(feature)
+
+    longitudes = [feature["geometry"]["coordinates"][0] for feature in features]
+    latitudes = [feature["geometry"]["coordinates"][1] for feature in features]
+    for building in buildings:
+        longitudes.append(building["longitude"])
+        latitudes.append(building["latitude"])
+    bounds = [min(longitudes), min(latitudes), max(longitudes), max(latitudes)]
+    center = [
+        sum(building["longitude"] for building in buildings) / len(buildings),
+        sum(building["latitude"] for building in buildings) / len(buildings),
+    ]
+    source = {
+        **inventory["source"],
+        "inventoryVersion": inventory["inventoryVersion"],
+        "mode": "committed_snapshot",
+    }
+    destinations = [
+        {
+            "id": building["building_id"],
+            "name": building["name"],
+            "kind": "building",
+            "building_id": building["building_id"],
+        }
+        for building in buildings
+    ]
+    place_features = [
+        _place_feature(
+            building["building_id"],
+            building["name"],
+            "building",
+            building["longitude"],
+            building["latitude"],
+            building["building_id"],
+        )
+        for building in buildings
+    ]
+    for place in data["places"]:
+        building = by_id.get(place["building_id"])
+        if place["building_id"] not in ROUTED_BUILDING_IDS or building is None:
+            continue
+        category = place.get("category")
+        destinations.append(
+            {
+                "id": place["place_id"],
+                "name": place["name"],
+                "kind": "place",
+                "building_id": place["building_id"],
+                "category": category,
+            }
+        )
+        # Nudge the place off the building dot so both labels stay readable.
+        place_features.append(
+            _place_feature(
+                place["place_id"],
+                place["name"],
+                "place",
+                building["longitude"],
+                building["latitude"] + 0.00015,
+                place["building_id"],
+                {
+                    "category": category,
+                    "dining_hall": bool(place.get("dining_hall")),
+                    "accepts_dining_dollars": bool(place.get("accepts_dining_dollars")),
+                },
+            )
+        )
+
+    return {
+        "source": source,
+        "destinations": destinations,
+        "places": {"type": "FeatureCollection", "features": place_features},
+        "selection": {
+            "building": {
+                "id": "CAMPUS_HAYDEN_RICHARDS",
+                "name": "Hayden Hall and Richards Hall",
+                "center": center,
+            },
+            "entrances": {"type": "FeatureCollection", "features": features, "bbox": bounds},
+            "bounds": bounds,
+            "source": source,
+        },
+        "overlays": {name: _lines_only(collection) for name, collection in data["overlays"].items()},
+    }

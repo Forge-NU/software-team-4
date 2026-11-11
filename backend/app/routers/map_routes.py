@@ -7,15 +7,33 @@ from typing import Annotated
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException
 from psycopg.rows import dict_row
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from app.campus_inventory import building_selection, campus_data
+from app.campus_inventory import building_selection, campus_data, campus_overview
 from app.campus_routing import PilotError, route
+from app.core.config import ENV_FILE
 
 router = APIRouter(prefix="/map/pilot-route", tags=["map routing pilot"])
+campus_router = APIRouter(prefix="/map", tags=["campus map"])
+
+
+class RoutingSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=ENV_FILE, extra="ignore")
+
+    forge_routing_dsn: str = ""
+
+
+def routing_dsn() -> str:
+    return os.environ.get("FORGE_ROUTING_DSN") or RoutingSettings().forge_routing_dsn
+
+
+@campus_router.get("/campus")
+def campus_map():
+    return campus_overview()
 
 
 def pilot_db() -> Iterator[psycopg.Connection]:
-    dsn = os.environ.get("FORGE_ROUTING_DSN")
+    dsn = routing_dsn()
     if not dsn:
         raise HTTPException(503, "Walking routes are unavailable.")
     try:

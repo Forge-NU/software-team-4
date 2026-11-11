@@ -23,24 +23,27 @@ const images = {
 const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
 export function MapView({
-  frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active,
-  onApplied, onInvalidated, onSelect, onError,
+  frame, places = EMPTY_POINTS, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active,
+  onApplied, onInvalidated, onSelect, onSelectPlace, onError,
 }: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
   const renderedFrames = useRef(0);
   const handledRecenter = useRef(0);
+  const heldLocate = useRef<{ request: number; key: string } | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const selection = destinationFocus ?? frame?.selection;
+  const frameKey = `${frame?.epoch ?? ""}:${frame?.revision ?? ""}`;
 
   // Recenter once per locate tap, as soon as both the map and a fix are ready.
   useEffect(() => {
     if (!loaded || !userLocation || recenterRequest === handledRecenter.current) return;
     handledRecenter.current = recenterRequest;
+    heldLocate.current = { request: recenterRequest, key: frameKey };
     onInvalidated(); // The camera no longer shows the terminal's building frame.
     camera.current?.easeTo({ center: userLocation.coordinate, zoom: LOCATE_ZOOM, bearing: 0, pitch: 0, duration: 500 });
-  }, [loaded, onInvalidated, recenterRequest, userLocation]);
+  }, [frameKey, loaded, onInvalidated, recenterRequest, userLocation]);
 
   useEffect(() => {
     if (!loaded || !active || !viewport.width || !viewport.height) return;
@@ -53,6 +56,9 @@ export function MapView({
       }
       return;
     }
+    // A locate tap keeps the camera on the user until a different building frame arrives.
+    const held = heldLocate.current;
+    if (held && held.request === recenterRequest && held.key === frameKey) return;
     if (!selection) return;
     const targetCamera = fitBuildingCamera(selection.building.center,
       selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
@@ -91,7 +97,7 @@ export function MapView({
     };
     const timer = setInterval(() => void verify(), 250);
     return () => { disposed = true; clearInterval(timer); };
-  }, [active, destinationFocus, frame, loaded, onApplied, onInvalidated, onError, route, selection, viewport]);
+  }, [active, destinationFocus, frame, frameKey, loaded, onApplied, onInvalidated, onError, recenterRequest, route, selection, viewport]);
 
   return (
     <View style={styles.container} onLayout={(event) => {
@@ -109,14 +115,34 @@ export function MapView({
       >
         <Camera ref={camera} initialViewState={{ center: CAMPUS_CENTER, zoom: 16 }} maxZoom={21} />
         <Images images={images} />
+        <GeoJSONSource id="campus-places" data={places}
+          onPress={(event) => {
+            event.stopPropagation();
+            const feature = event.nativeEvent.features?.[0];
+            const id = feature?.id ?? feature?.properties?.id;
+            if (id) onSelectPlace?.(String(id));
+          }}>
+          <Layer id="campus-place-dots" type="circle" paint={{
+            "circle-radius": 10,
+            "circle-color": ["match", ["get", "kind"], "place", "#0067cf", "#C8102E"],
+            "circle-stroke-color": "#ffffff", "circle-stroke-width": 2,
+          }} />
+          <Layer id="campus-place-labels" type="symbol" layout={{
+            "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12,
+            "text-offset": [0, -1.15], "text-anchor": "bottom", "text-allow-overlap": true,
+          }} paint={{ "text-color": "#292D38", "text-halo-color": "#ffffff", "text-halo-width": 1.5 }} />
+        </GeoJSONSource>
         <GeoJSONSource id="campus-surface" data={frame?.overlays.surface_ways ?? EMPTY_LINES}>
-          <Layer id="campus-surface-lines" type="line" paint={{ "line-color": "#ad398f", "line-width": 2, "line-opacity": 0.55 }} />
+          <Layer id="campus-surface-lines" type="line" filter={["==", ["geometry-type"], "LineString"]}
+            paint={{ "line-color": "#ad398f", "line-width": 2, "line-opacity": 0.55 }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-approaches" data={frame?.overlays.approaches ?? EMPTY_LINES}>
-          <Layer id="campus-approach-lines" type="line" paint={{ "line-color": "#ad398f", "line-width": 3 }} />
+          <Layer id="campus-approach-lines" type="line" filter={["==", ["geometry-type"], "LineString"]}
+            paint={{ "line-color": "#ad398f", "line-width": 3 }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-illustrations" data={frame?.overlays.illustrations ?? EMPTY_LINES}>
-          <Layer id="campus-illustration-lines" type="line" paint={{ "line-color": "#0877bb", "line-width": 3, "line-dasharray": [2, 2] }} />
+          <Layer id="campus-illustration-lines" type="line" filter={["==", ["geometry-type"], "LineString"]}
+            paint={{ "line-color": "#0877bb", "line-width": 3, "line-dasharray": [2, 2] }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-entrances" data={selection?.entrances ?? EMPTY_POINTS}
           onPress={(event) => {
@@ -137,9 +163,11 @@ export function MapView({
           }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-route" data={routeOverlay(route)}>
-          <Layer id="campus-route-outline" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
+          <Layer id="campus-route-outline" type="line" filter={["==", ["geometry-type"], "LineString"]}
+            layout={{ "line-cap": "round", "line-join": "round" }}
             paint={{ "line-color": "#ffffff", "line-width": 9 }} />
-          <Layer id="campus-route-line" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
+          <Layer id="campus-route-line" type="line" filter={["==", ["geometry-type"], "LineString"]}
+            layout={{ "line-cap": "round", "line-join": "round" }}
             paint={{ "line-color": ROUTE_COLOR, "line-width": 5 }} />
           <Layer id="campus-route-ends" type="circle" filter={["==", ["geometry-type"], "Point"]} paint={{ "circle-radius": 7, "circle-stroke-width": 2,
             "circle-stroke-color": "#ffffff",

@@ -1,8 +1,8 @@
+import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  Image,
   Linking,
   Platform,
   Pressable,
@@ -14,22 +14,23 @@ import {
 
 import { colors } from "@/constants/colors";
 import { MapView } from "@/components/MapView";
+import { visiblePlaces, type DiningFilterKey, type ResourceCategory } from "@/map/placeFilters";
+import { campusFrame, useCampusOverview } from "@/map/useCampusOverview";
 import { useMapSession } from "@/map/useMapSession";
 import { USER_LOCATION_COLOR } from "@/map/user-location";
 import { useUserLocation, type LocationStatus } from "@/map/useUserLocation";
-import type { Entrance, MapFrame, MapSelection } from "@/map/types";
-import { entranceLabel, type RoutePickerState, type WalkingRoute } from "@/map/walking-route";
-import WalkingRouteControls from "@/components/WalkingRouteControls";
+import type { Entrance } from "@/map/types";
+import { entranceLabel } from "@/map/walking-route";
 
-type FilterKey = "dining" | "dorms" | "study" | "libraries" | "recreation";
+type FilterKey = ResourceCategory;
 
-const filterOptions: { key: FilterKey; label: string; icon: string }[] = [
-  { key: "dining", label: "Dining", icon: "🍽" },
-  { key: "dorms", label: "Dorms", icon: "⌂" },
-  { key: "study", label: "Study spaces", icon: "▤" },
-  { key: "libraries", label: "Libraries", icon: "▥" },
-  { key: "recreation", label: "Recreation", icon: "⚽" },
-];
+const filterOptions = [
+  { key: "dining", label: "Dining", icon: { ios: "fork.knife", android: "restaurant", web: "restaurant" } },
+  { key: "dorms", label: "Dorms", icon: { ios: "house.fill", android: "home", web: "home" } },
+  { key: "study", label: "Study spaces", icon: { ios: "book.fill", android: "menu_book", web: "menu_book" } },
+  { key: "bathrooms", label: "Bathrooms", icon: { ios: "toilet.fill", android: "wc", web: "wc" } },
+  { key: "printers", label: "Printers", icon: { ios: "printer.fill", android: "print", web: "print" } },
+] as const;
 
 const diningFilters = [
   { key: "diningHalls", label: "Dining halls" },
@@ -37,7 +38,6 @@ const diningFilters = [
   { key: "allDining", label: "All food & dining" },
 ] as const;
 
-type DiningFilterKey = (typeof diningFilters)[number]["key"];
 
 function Checkbox({
   checked,
@@ -98,6 +98,7 @@ function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
 
 export default function CampusMapScreen() {
   const mapSession = useMapSession();
+  const campus = useCampusOverview(mapSession.apiBase);
   const userLocation = useUserLocation();
   const [recenterRequest, setRecenterRequest] = useState(0);
   const [requestingLocation, setRequestingLocation] = useState(false);
@@ -118,38 +119,16 @@ export default function CampusMapScreen() {
     }
   };
   const scroll = useRef<ScrollView>(null);
-  const [preview, setPreview] = useState<{ route: WalkingRoute; frame: MapFrame | null } | null>(null);
-  const [picker, setPicker] = useState<RoutePickerState>({ from: "", to: "", open: null, loading: false });
-  const [focus, setFocus] = useState<{ selection: MapSelection; frame: MapFrame | null } | null>(null);
-  const isCurrentFrame = (frame: MapFrame | null) =>
-    frame === mapSession.frame || (frame === null && !mapSession.frame?.selection);
-  const route = preview && isCurrentFrame(preview.frame) ? preview.route : null;
-  const destinationFocus = focus && isCurrentFrame(focus.frame) ? focus.selection : null;
-
-  const showRoute = (result: WalkingRoute | null) => {
-    setPreview(result ? { route: result, frame: mapSession.frame } : null);
-    if (result) scroll.current?.scrollTo({ y: 0, animated: true });
-  };
   const [mapError, setMapError] = useState<string | null>(null);
   const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
-  const showDestination = (selection: MapSelection) => {
-    mapSession.onInvalidated();
-    setPreview(null);
-    setSelectedEntrance(null);
-    setFocus({ selection: { ...selection }, frame: mapSession.frame });
-    scroll.current?.scrollTo({ y: 0, animated: true });
-  };
-  const selection = destinationFocus ?? mapSession.frame?.selection;
+  const selection = mapSession.frame?.selection;
   const currentEntrance = selection?.entrances.features.find((entrance) => entrance.id === selectedEntrance?.id);
-  const arrivalEntrance = destinationFocus?.entrances.features.find(({ id }) => id === picker.to);
+  const openPlace = (id: string) => {
+    router.push({ pathname: "/route", params: { to: id } });
+  };
 
   const selectEntrance = (entrance: Entrance) => {
     setSelectedEntrance(entrance);
-    const id = entrance.properties.entrance_id;
-    if (picker.loading || id === picker.from ||
-        !destinationFocus?.entrances.features.some((door) => door.id === id)) return;
-    setPicker((current) => ({ ...current, to: id, open: null }));
-    if (id !== picker.to) setPreview(null);
   };
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, boolean>
@@ -157,8 +136,8 @@ export default function CampusMapScreen() {
     dining: true,
     dorms: false,
     study: false,
-    libraries: false,
-    recreation: false,
+    bathrooms: false,
+    printers: false,
   });
   const [expandedDining, setExpandedDining] = useState(true);
   const [selectedDiningFilters, setSelectedDiningFilters] = useState<
@@ -182,6 +161,17 @@ export default function CampusMapScreen() {
       [key]: !current[key],
     }));
   };
+  // Memoized so the camera fits the places once. A new frame on every render
+  // was refitting the buildings and cancelling the locate button.
+  const shownFrame = useMemo(() => {
+    if (mapSession.frame?.selection) return mapSession.frame;
+    if (campus.overview) return campusFrame(campus.overview);
+    return mapSession.frame;
+  }, [campus.overview, mapSession.frame]);
+  const shownPlaces = useMemo(
+    () => visiblePlaces(campus.overview?.places, selectedFilters, selectedDiningFilters),
+    [campus.overview, selectedFilters, selectedDiningFilters],
+  );
 
   return (
     <View style={styles.screen}>
@@ -192,18 +182,12 @@ export default function CampusMapScreen() {
       >
         <View style={styles.mapCard}>
           <View style={styles.map}>
-            <MapView frame={mapSession.frame} route={route} destinationFocus={destinationFocus}
-              arrivalEntranceId={arrivalEntrance?.properties.entrance_id ?? ""}
+            <MapView frame={shownFrame} places={shownPlaces} route={null} destinationFocus={null}
+              arrivalEntranceId=""
               userLocation={userLocation.location} recenterRequest={recenterRequest} active={mapSession.active}
-              onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
-              onSelect={selectEntrance} onError={setMapError} />
-            {route ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
-              <Text style={styles.routeDistance} testID="walking-route-result">{route.distance_m.toFixed(2)} m · shortest walk</Text>
-            </View> : destinationFocus ? <View pointerEvents="none" style={styles.routeBadge} accessibilityLiveRegion="polite">
-              <Text style={styles.routeDistance} testID="destination-map-focus">
-                {destinationFocus.building.name} · {destinationFocus.entrances.features.length} entrances
-              </Text>
-            </View> : null}
+              onApplied={(proof) => { if (mapSession.frame?.selection) mapSession.onApplied(proof); }}
+              onInvalidated={mapSession.onInvalidated}
+              onSelect={selectEntrance} onSelectPlace={openPlace} onError={setMapError} />
             <Pressable accessibilityRole="button" accessibilityLabel="Show my location"
               accessibilityState={{ busy: requestingLocation || waitingForFix }} testID="locate-button"
               onPress={() => void locate()} style={styles.locateButton}>
@@ -215,30 +199,10 @@ export default function CampusMapScreen() {
           </View>
           {showLocationBanner ? <LocationBanner status={userLocation.status} canAskAgain={userLocation.canAskAgain}
             onRetry={() => void locate()} onDismiss={() => setLocateTapped(false)} /> : null}
-          {destinationFocus && !route ? <Text style={styles.routeHint} accessibilityLiveRegion="polite" testID="arrival-pin-status">
-            {arrivalEntrance ? "Arrival: " + entranceLabel(arrivalEntrance.properties.name) : "Tap an entrance pin to choose your arrival"}
-          </Text> : null}
-          <WalkingRouteControls apiBase={mapSession.apiBase} route={route} picker={picker} setPicker={setPicker}
-            onRoute={showRoute} onDestination={showDestination} />
           <View style={styles.legend}>
-            <Text style={styles.legendTitle} testID="map-selection-title">
-              {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}
-            </Text>
-            <View style={styles.legendItems}>
-              <View style={styles.legendItem}>
-                <Image source={require("../../assets/images/entrances/stair_enterance.png")} style={styles.legendIcon} />
-                <Text style={styles.legendLabel}>Steps</Text>
-              </View>
-              <View style={styles.legendItem}>
-                <Image source={require("../../assets/images/entrances/ramp_enterance.png")} style={styles.legendIcon} />
-                <Text style={styles.legendLabel}>Ramp</Text>
-              </View>
-            </View>
-            <Text style={styles.mapStatus} testID="map-session-status">
-              {!mapSession.configured ? "Map control needs a backend address." : mapSession.connected
-                ? selection ? "Live map" : "Waiting for an entrance selection."
-                : "Map control offline · showing last selection"}
-            </Text>
+            {selection ? <Text style={styles.legendTitle} testID="map-selection-title">
+              {`${selection.building.name} · ${selection.entrances.features.length} entrances`}
+            </Text> : null}
             {mapError ? <Text accessibilityRole="alert" style={styles.mapStatus}>{mapError}</Text> : null}
             <Text style={styles.mapSource}>
               <Text accessibilityRole="link" onPress={() => void Linking.openURL("https://openfreemap.org/")}>© OpenFreeMap</Text>
@@ -280,7 +244,7 @@ export default function CampusMapScreen() {
                 <View style={styles.filterRow}>
                   <View style={styles.filterName}>
                     <View style={styles.iconCircle}>
-                      <Text style={styles.filterIcon}>{option.icon}</Text>
+                      <SymbolView name={option.icon} tintColor="#454B5A" size={18} style={styles.filterIcon} />
                     </View>
                     <Text style={styles.filterLabel}>{option.label}</Text>
                   </View>
@@ -438,8 +402,8 @@ const styles = StyleSheet.create({
     width: 36,
   },
   filterIcon: {
-    color: "#454B5A",
-    fontSize: 17,
+    width: 18,
+    height: 18,
   },
   filterLabel: {
     color: "#292D38",

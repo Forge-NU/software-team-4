@@ -43,6 +43,8 @@ export type RenderProof = {
 };
 export type CampusMapProps = {
   frame: MapFrame | null;
+  /** Airtable buildings and places drawn on top of the basemap. */
+  places?: FeatureCollection<Point, { name: string; kind: string }>;
   route: WalkingRoute | null;
   destinationFocus: MapSelection | null;
   arrivalEntranceId: string;
@@ -53,6 +55,8 @@ export type CampusMapProps = {
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;
   onSelect: (entrance: Entrance) => void;
+  /** Tapping an Airtable place opens it on the route page. */
+  onSelectPlace?: (id: string) => void;
   onError: (message: string | null) => void;
 };
 

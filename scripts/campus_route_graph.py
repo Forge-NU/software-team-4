@@ -98,13 +98,13 @@ def is_surface_walk(attributes):
     )
 
 
-def connect_to_walk(walk, point, cuts, description):
-    if walk.distance(point) > JOIN_TOLERANCE_M:
+def connect_to_walk(walk, point, cuts, description, tolerance=JOIN_TOLERANCE_M):
+    if walk.distance(point) > tolerance:
         raise ValueError(
-            f"{description}: gap exceeds {JOIN_TOLERANCE_M:g} m; review it in QGIS"
+            f"{description}: gap exceeds {tolerance:g} m; review it in QGIS"
         )
     vertex = min(walk.coords, key=lambda xy: math.dist(point.coords[0], xy))
-    if math.dist(point.coords[0], vertex) <= JOIN_TOLERANCE_M:
+    if math.dist(point.coords[0], vertex) <= tolerance:
         return vertex
     measure = walk.project(point)
     junction = walk.interpolate(measure).coords[0]
@@ -215,6 +215,134 @@ def build_graph(directory, inventory):
         )
         coords[0], coords[-1] = junction, door_point.coords[0]
         # The doorway is a terminal vertex even if another line happens to cross it.
+        attached[door_id] = vertex_id(door_id)
+        edges.append(
+            (
+                vertex_id(junction),
+                attached[door_id],
+                approach_id,
+                LineString(coords).wkb_hex,
+            )
+        )
+
+    for path_id, walk in walks.items():
+        coords = list(walk.coords)
+        measure = 0.0
+        points = [(measure, coords[0])]
+        for start, end in pairwise(coords):
+            measure += math.dist(start, end)
+            points.append((measure, end))
+        points.extend(cuts[path_id].items())
+        points.sort()
+        for (_, start), (_, end) in pairwise(points):
+            if start != end:
+                edges.append(
+                    (
+                        vertex_id(start),
+                        vertex_id(end),
+                        path_id,
+                        LineString((start, end)).wkb_hex,
+                    )
+                )
+
+    entrances = [
+        (key, buildings, attached.get(key)) for key, buildings in served.items()
+    ]
+    version_data = json.dumps(
+        [inventory["inventoryVersion"], entrances, edges], separators=(",", ":")
+    )
+    graph_version = "sha256:" + sha256(version_data.encode()).hexdigest()
+    return graph_version, entrances, edges
+
+
+def build_graph_from_snapshot(inventory, surface, approaches, tolerance=0.5):
+    """Build the pilot graph from the committed WGS84 OpenStreetMap export.
+
+    The QGIS GeoPackages are not in the repo. The saved surface ways are the
+    OpenStreetMap footways, and the approach lines are the reviewed door links.
+    Coordinates are projected to EPSG:26986 before the same snap used by the
+    QGIS loader. ``tolerance`` absorbs export rounding; it is still a snap,
+    not a new path.
+    """
+    from shapely.geometry import shape
+    from shapely.ops import transform as project_geometry
+
+    project = Transformer.from_crs(4326, 26986, always_xy=True)
+
+    def to_state_plane(geometry):
+        return project_geometry(
+            lambda x, y: project.transform(x, y, errcheck=True), geometry
+        )
+
+    walks = {}
+    for feature in surface["features"]:
+        attrs = feature["properties"]
+        if is_surface_walk(attrs):
+            walks[attrs["path_id"]] = to_state_plane(shape(feature["geometry"]))
+
+    additions = {}
+    for feature in approaches["features"]:
+        attrs = feature["properties"]
+        additions[attrs["path_id"]] = (attrs, to_state_plane(shape(feature["geometry"])))
+
+    served = inventory_buildings(inventory)
+    doors = {row["entrance_id"]: row for row in inventory["entrances"]}
+    vertices = {}
+    edges = []
+    attached = {}
+    cuts = defaultdict(dict)
+
+    def vertex_id(key):
+        return vertices.setdefault(key, len(vertices) + 1)
+
+    for door_id, (walk_id, approach_id) in ATTACHMENTS.items():
+        entrance = doors.get(door_id)
+        if (
+            entrance is None
+            or walk_id not in walks
+            or (approach_id and approach_id not in additions)
+        ):
+            raise ValueError(
+                f"{door_id}: missing reviewed doorway, walking way or approach"
+            )
+        door_point = Point(
+            project.transform(
+                entrance["longitude"], entrance["latitude"], errcheck=True
+            )
+        )
+        if approach_id is None:
+            junction = connect_to_walk(
+                walks[walk_id], door_point, cuts[walk_id], door_id, tolerance
+            )
+            attached[door_id] = vertex_id(junction)
+            continue
+
+        attrs, approach = additions[approach_id]
+        if (
+            attrs.get("to_entrance_id") not in (None, "", door_id)
+            or attrs.get("purpose") not in (None, "", "entrance_approach")
+            or attrs.get("access_rule") not in PUBLIC_OR_UNKNOWN
+            or attrs.get("record_state") == "retired"
+        ):
+            raise ValueError(
+                f"{approach_id}: approach attributes conflict with the reviewed attachment"
+            )
+        coords = list(approach.coords)
+        matches = [
+            i
+            for i in (0, -1)
+            if door_point.distance(Point(coords[i])) <= tolerance
+        ]
+        if len(matches) != 1:
+            raise ValueError(
+                f"{approach_id}: expected exactly one endpoint on {door_id}"
+            )
+        if matches[0] == 0:
+            coords.reverse()
+        junction = connect_to_walk(
+            walks[walk_id], Point(coords[0]), cuts[walk_id], approach_id, tolerance
+        )
+        coords[0], coords[-1] = junction, door_point.coords[0]
         attached[door_id] = vertex_id(door_id)
         edges.append(
             (

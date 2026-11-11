@@ -253,3 +253,23 @@ def test_existing_buildings_and_health_routes_and_explicit_dev_cors(bridge):
     assert allowed.headers["access-control-allow-origin"] == "http://localhost:8081"
     other = client.get("/map/sessions/campus", headers={"Origin": "https://unconfigured.example"})
     assert "access-control-allow-origin" not in other.headers
+
+
+def test_campus_places_come_from_the_airtable_snapshot(bridge):
+    client, _, _ = bridge
+    result = client.get("/map/campus")
+    assert result.status_code == 200, result.text
+    body = result.json()
+    buildings = [item["name"] for item in body["destinations"] if item["kind"] == "building"]
+    assert buildings == ["Hayden Hall", "Richards Hall"]
+    assert any(item["id"] == "PLACE_HAYDEN_DUNKIN" for item in body["destinations"])
+    assert body["source"]["service"] == "airtable"
+    assert len(body["overlays"]["surface_ways"]["features"]) == 44
+    entrance_ids = {feature["id"] for feature in body["selection"]["entrances"]["features"]}
+    assert {"ENT_HAYDEN_01", "ENT_RICHARDS_02"} <= entrance_ids
+    names = {feature["properties"]["name"] for feature in body["places"]["features"]}
+    assert {"Hayden Hall", "Richards Hall", "Dunkin Donuts"} <= names
+    dunkin = next(feature for feature in body["places"]["features"] if feature["id"] == "PLACE_HAYDEN_DUNKIN")
+    assert dunkin["properties"]["category"] == "dining"
+    assert dunkin["properties"]["dining_hall"] is False
+    assert "Snell Library" not in names

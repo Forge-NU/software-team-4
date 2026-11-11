@@ -31,6 +31,15 @@ function defaultApiUrl() {
 
 const API_URL = defaultApiUrl();
 
+// The map uses the same host as auth unless a map-specific URL is set.
+// The iOS simulator and web can reach the API on this machine; a phone uses
+// the Metro host, and EXPO_PUBLIC_MAP_API_URL overrides both.
+export function apiBaseUrl() {
+  const mapOverride = process.env.EXPO_PUBLIC_MAP_API_URL?.replace(/\/$/, "");
+  if (mapOverride) return mapOverride;
+  return defaultApiUrl();
+}
+
 export type User = {
   id: string;
   email: string | null;

@@ -2,15 +2,12 @@ import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
 
+import { apiBaseUrl } from "@/api/auth";
+
 import type { MapFrame, RenderProof } from "./types";
 
 function apiUrl() {
-  const configured = process.env.EXPO_PUBLIC_MAP_API_URL;
-  if (configured) return configured.replace(/\/$/, "");
-  if (Platform.OS === "web" && typeof window !== "undefined") {
-    return `${window.location.protocol}//${window.location.hostname}:8000`;
-  }
-  return null; // Device localhost is not the development computer.
+  return apiBaseUrl();
 }
 
 async function request(url: string, options?: RequestInit) {

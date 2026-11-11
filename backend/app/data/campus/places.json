@@ -2,7 +2,10 @@
   {
     "place_id": "PLACE_HAYDEN_DUNKIN",
     "name": "Dunkin Donuts",
-    "building_id": "BLDG_HAYDEN"
+    "building_id": "BLDG_HAYDEN",
+    "category": "dining",
+    "dining_hall": false,
+    "accepts_dining_dollars": false
   },
   {
     "place_id": "PLACE_SNELL_LIBRARY_CLASSROOMS",
