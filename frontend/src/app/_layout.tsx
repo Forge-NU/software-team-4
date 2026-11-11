@@ -14,17 +14,16 @@ function RootStack() {
     if (!loading) SplashScreen.hide();
   }, [loading]);
 
-  // Rendering before the session loads would bounce links like /profile to the welcome screen.
-  if (loading) return null;
-
+  // The navigator has to stay mounted while the saved session loads, or a deep link
+  // opened during that time is dropped. The splash screen covers the wait.
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={!session}>
+      <Stack.Protected guard={!loading && !session}>
         <Stack.Screen name="welcome" />
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="create-account" />
       </Stack.Protected>
-      <Stack.Protected guard={!!session}>
+      <Stack.Protected guard={!loading && !!session}>
         <Stack.Screen name="(tabs)" />
       </Stack.Protected>
     </Stack>

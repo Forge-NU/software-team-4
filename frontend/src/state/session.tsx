@@ -1,6 +1,6 @@
 import * as SecureStore from "expo-secure-store";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { Platform } from "react-native";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { AppState, Platform } from "react-native";
 
 import * as api from "@/api/auth";
 
@@ -39,31 +39,84 @@ const SessionContext = createContext<SessionState | null>(null);
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<api.Session | null>(null);
+  const sessionRef = useRef<api.Session | null>(null);
+
+  const remember = useCallback((next: api.Session | null) => {
+    sessionRef.current = next;
+    setSession(next);
+  }, []);
+
+  // Only the token that failed is removed, so a newer sign-in is left alone.
+  const dropIfCurrent = useCallback(
+    async (token: string) => {
+      if (sessionRef.current?.token !== token) return;
+      remember(null);
+      const saved = await loadSession().catch(() => null);
+      if (saved?.token !== token) return;
+      if (sessionRef.current && sessionRef.current.token !== token) return;
+      await clearSession();
+      const replacement = sessionRef.current;
+      if (replacement && replacement.token !== token) await saveSession(replacement);
+    },
+    [remember],
+  );
+
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    api.setUnauthorizedHandler((token) => {
+      void dropIfCurrent(token);
+    });
+
+    let active = true;
     async function restore() {
       const saved = await loadSession().catch(() => null);
-      setSession(saved);
+      if (!active) return;
+      remember(saved);
       setLoading(false);
 
-      if (saved && !(await api.isTokenValid(saved.token))) {
-        await clearSession();
-        setSession(null);
+      if (saved && !(await api.isTokenValid(saved.token)) && active) {
+        await dropIfCurrent(saved.token);
       }
     }
     restore();
-  }, []);
+
+    const subscription = AppState.addEventListener("change", (state) => {
+      const token = sessionRef.current?.token;
+      if (state !== "active" || !token) return;
+      void api.isTokenValid(token).then((valid) => {
+        if (!valid) void dropIfCurrent(token);
+      });
+    });
+
+    return () => {
+      active = false;
+      subscription.remove();
+      api.setUnauthorizedHandler(null);
+    };
+  }, [dropIfCurrent, remember]);
+
+  useEffect(() => {
+    if (!session?.expiresAt) return;
+    const delay = session.expiresAt - Date.now();
+    if (delay <= 0) {
+      void dropIfCurrent(session.token);
+      return;
+    }
+    const timer = setTimeout(() => void dropIfCurrent(session.token), delay);
+    return () => clearTimeout(timer);
+  }, [dropIfCurrent, session]);
 
   async function start(newSession: api.Session) {
+    remember(newSession);
     await saveSession(newSession);
-    setSession(newSession);
   }
 
   async function logOut() {
-    if (session) api.logOut(session.token).catch(() => {});
+    const token = sessionRef.current?.token;
+    remember(null);
     await clearSession();
-    setSession(null);
+    if (token) api.logOut(token).catch(() => {});
   }
 
   return (

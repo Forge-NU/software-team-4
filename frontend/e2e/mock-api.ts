@@ -7,20 +7,26 @@ export const GUEST_SESSION = {
   user: { id: "guest-1", email: null, is_anonymous: true },
 };
 
-// The app and the API run on different ports, so the browser needs CORS headers.
-const CORS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-};
+// Same development origins, methods, and headers as backend/app/main.py.
+const ALLOWED_ORIGINS = ["http://localhost:8081", "http://127.0.0.1:8081"];
+
+function corsHeaders(origin: string | undefined) {
+  return {
+    "Access-Control-Allow-Origin":
+      origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Methods": "GET, POST",
+  };
+}
 
 // Fakes one backend endpoint so the tests don't need the real server or Supabase.
 export async function mockApi(page: Page, path: string, status: number, body: object = {}) {
   await page.route(`**${path}`, (route) => {
+    const headers = corsHeaders(route.request().headers().origin);
     if (route.request().method() === "OPTIONS") {
-      return route.fulfill({ status: 204, headers: CORS });
+      return route.fulfill({ status: 204, headers });
     }
-    return route.fulfill({ status, headers: CORS, json: body });
+    return route.fulfill({ status, headers, json: body });
   });
 }
 
