@@ -1,4 +1,5 @@
 import type { Feature, FeatureCollection, Geometry, Point } from "geojson";
+import type { UserPosition } from "./user-location";
 import type { WalkingRoute } from "./walking-route";
 import campusBaseStyle from "./campus-base-style.json";
 
@@ -45,6 +46,9 @@ export type CampusMapProps = {
   route: WalkingRoute | null;
   destinationFocus: MapSelection | null;
   arrivalEntranceId: string;
+  userLocation: UserPosition | null;
+  /** Incremented by the locate button; the map recenters once a fix is available. */
+  recenterRequest: number;
   active: boolean;
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;

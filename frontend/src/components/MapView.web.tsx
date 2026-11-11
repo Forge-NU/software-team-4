@@ -4,6 +4,10 @@ import { useEffect, useRef } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type WalkingRoute } from "@/map/walking-route";
+import {
+  LOCATE_ZOOM, RING_SCALE_AT_ZOOM_22, USER_ACCURACY_LAYER, USER_DOT_LAYER, USER_LOCATION_COLOR,
+  USER_LOCATION_SOURCE, userLocationOverlay, type UserPosition,
+} from "@/map/user-location";
 
 import {
   ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
@@ -47,6 +51,8 @@ export function MapView(props: CampusMapProps) {
       let fittedSelection: MapSelection | null = null;
       let fittedRoute: WalkingRoute | null = null;
       let overlayRoute: WalkingRoute | null | undefined;
+      let overlayUser: UserPosition | null | undefined;
+      let handledRecenter = 0;
       let frameCount = 0;
       let fitFrame = 0;
       instance.on("render", () => { frameCount += 1; });
@@ -60,6 +66,7 @@ export function MapView(props: CampusMapProps) {
         fittedKey = "";
         fittedRoute = null;
         overlayRoute = undefined;
+        overlayUser = undefined;
         highlightedId = undefined;
         latest.current.onInvalidated();
         latest.current.onError("Map rendering paused. Waiting for graphics to recover.");
@@ -70,7 +77,7 @@ export function MapView(props: CampusMapProps) {
       });
       const update = () => {
         if (!ready || disposed) return;
-        const { frame, route, destinationFocus, arrivalEntranceId, active } = latest.current;
+        const { frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active } = latest.current;
         const selection = destinationFocus ?? frame?.selection;
         (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
         if (arrivalEntranceId !== highlightedId) {
@@ -83,6 +90,17 @@ export function MapView(props: CampusMapProps) {
         if (route !== overlayRoute) {
           (instance.getSource("campus-route") as GeoJSONSource).setData(routeOverlay(route));
           overlayRoute = route;
+        }
+        if (userLocation !== overlayUser) {
+          (instance.getSource(USER_LOCATION_SOURCE) as GeoJSONSource).setData(userLocationOverlay(userLocation));
+          overlayUser = userLocation;
+        }
+        // Recenter once per locate tap, as soon as a fix is available.
+        if (userLocation && recenterRequest !== handledRecenter) {
+          handledRecenter = recenterRequest;
+          appliedKey = "";
+          latest.current.onInvalidated(); // The camera no longer shows the terminal's building frame.
+          instance.easeTo({ center: userLocation.coordinate, zoom: LOCATE_ZOOM, bearing: 0, pitch: 0, duration: 500 });
         }
         if (!active) { fittedKey = ""; appliedKey = ""; fittedRoute = null; return; }
         const { width, height } = instance.getContainer().getBoundingClientRect();
@@ -127,7 +145,7 @@ export function MapView(props: CampusMapProps) {
             instance.addImage(id, loaded.data);
           }
           if (disposed) return;
-          for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", "campus-entrances", "campus-route"]) {
+          for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", "campus-entrances", "campus-route", USER_LOCATION_SOURCE]) {
             instance.addSource(id, { type: "geojson", data: EMPTY_LINES });
           }
           instance.addLayer({ id: "campus-surface-lines", source: "campus-surface", type: "line",
@@ -156,6 +174,15 @@ export function MapView(props: CampusMapProps) {
             filter: ["==", ["geometry-type"], "Point"],
             paint: { "circle-radius": 7, "circle-stroke-width": 2, "circle-stroke-color": "#ffffff",
               "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] } });
+          instance.addLayer({ id: USER_ACCURACY_LAYER, source: USER_LOCATION_SOURCE, type: "circle",
+            filter: ["has", "ring_z0"], paint: {
+              "circle-radius": ["interpolate", ["exponential", 2], ["zoom"],
+                0, ["get", "ring_z0"], 22, ["*", ["get", "ring_z0"], RING_SCALE_AT_ZOOM_22]],
+              "circle-color": USER_LOCATION_COLOR, "circle-opacity": 0.15, "circle-pitch-alignment": "map",
+              "circle-stroke-color": USER_LOCATION_COLOR, "circle-stroke-opacity": 0.35, "circle-stroke-width": 1 } });
+          instance.addLayer({ id: USER_DOT_LAYER, source: USER_LOCATION_SOURCE, type: "circle",
+            paint: { "circle-radius": 7, "circle-color": USER_LOCATION_COLOR,
+              "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
           const entranceLayers = [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER];
           instance.on("mouseenter", entranceLayers, () => { instance.getCanvas().style.cursor = "pointer"; });
           instance.on("mouseleave", entranceLayers, () => { instance.getCanvas().style.cursor = ""; });
