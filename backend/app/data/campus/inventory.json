@@ -8,15 +8,15 @@
     "fetchCompletedAt": "2026-10-28T21:46:03.554Z",
     "atomic": false
   },
-  "inventoryVersion": "sha256:c75a5458e1fd9df7af565c40922546c9f41d05cad5dc3131fa24b0b0deefc96f",
+  "inventoryVersion": "sha256:c6df93c133d5df919709d265f512da767f17689a2fe5b4c5b791b7f4e6983349",
   "buildings": [
     {
       "building_id": "BLDG_HAYDEN",
       "name": "Hayden Hall",
       "record_state": "draft",
       "verification_status": "user_reported",
-      "longitude": -71.088767,
-      "latitude": 42.339922
+      "longitude": -71.088547,
+      "latitude": 42.339264
     },
     {
       "building_id": "BLDG_IV",
@@ -31,8 +31,8 @@
       "name": "Richards Hall",
       "record_state": "draft",
       "verification_status": "user_reported",
-      "longitude": -71.088547,
-      "latitude": 42.339264
+      "longitude": -71.088767,
+      "latitude": 42.339922
     },
     {
       "building_id": "BLDG_SNELL",

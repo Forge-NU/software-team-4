@@ -1,25 +1,41 @@
 from fastapi import APIRouter, HTTPException
+from sqlalchemy import false, func, select
 
-from app.data.dining import DINING_LOCATIONS, find_dining_location
+from app import models
+from app.core.db import DbSession
 from app.schemas.dining import DiningLocation
 
 router = APIRouter(prefix="/dining", tags=["dining"])
 
+dining = models.DiningLocation
+# The database allows NULL (not checked yet) for the payment flags, but the API has always
+# returned true/false, so an unchecked flag is reported as not accepted.
+HUSKY_DOLLARS = func.coalesce(dining.accepts_husky_dollars, false())
+DINING_DOLLARS = func.coalesce(dining.accepts_dining_dollars, false())
+
+DINING_COLUMNS = (
+    dining.dining_id,
+    dining.name,
+    func.ST_Y(dining.location).label("latitude"),
+    func.ST_X(dining.location).label("longitude"),
+    HUSKY_DOLLARS.label("accepts_husky_dollars"),
+    DINING_DOLLARS.label("accepts_dining_dollars"),
+)
+
 
 @router.get("", response_model=list[DiningLocation])
-def list_dining_locations(accepts_dining_dollars: bool | None = None):
-    if accepts_dining_dollars is None:
-        return DINING_LOCATIONS
-    return [
-        location
-        for location in DINING_LOCATIONS
-        if location.accepts_dining_dollars == accepts_dining_dollars
-    ]
+def list_dining_locations(db: DbSession, accepts_dining_dollars: bool | None = None):
+    query = select(*DINING_COLUMNS).order_by(dining.dining_id)
+    if accepts_dining_dollars is not None:
+        query = query.where(DINING_DOLLARS == accepts_dining_dollars)
+    return [row._asdict() for row in db.execute(query)]
 
 
 @router.get("/{dining_id}", response_model=DiningLocation)
-def get_dining_location(dining_id: int):
-    location = find_dining_location(dining_id)
-    if location is None:
+def get_dining_location(dining_id: int, db: DbSession):
+    row = db.execute(
+        select(*DINING_COLUMNS).where(dining.dining_id == dining_id)
+    ).one_or_none()
+    if row is None:
         raise HTTPException(status_code=404, detail="Dining location not found")
-    return location
+    return row._asdict()

@@ -91,5 +91,5 @@ export function useMapSession() {
     }
   }, []);
   const onInvalidated = useCallback(() => { proof.current = null; }, []);
-  return { frame, connected: connected && active, active: active && connected, configured: Boolean(endpoint), session, onApplied, onInvalidated };
+  return { frame, apiBase: base, connected: connected && active, active: active && connected, configured: Boolean(endpoint), session, onApplied, onInvalidated };
 }

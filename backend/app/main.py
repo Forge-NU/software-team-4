@@ -7,7 +7,7 @@ from sqlalchemy.exc import OperationalError
 
 import app.routers.bathrooms as bathrooms_routes
 from app.core.db import DbSession
-from app.routers import auth, buildings, chat, dining, events, map_sessions, users
+from app.routers import auth, buildings, chat, dining, events, map_routes, map_sessions, users
 
 app = FastAPI(title="Campus Nav API")
 
@@ -33,6 +33,7 @@ app.include_router(chat.router)
 app.include_router(dining.router)
 app.include_router(events.router)
 app.include_router(map_sessions.router)
+app.include_router(map_routes.router)
 
 
 @app.get("/health")
