@@ -25,6 +25,7 @@ function RootStack() {
       </Stack.Protected>
       <Stack.Protected guard={!loading && !!session}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="walking-arrival" />
       </Stack.Protected>
     </Stack>
   );

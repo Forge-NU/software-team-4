@@ -25,7 +25,9 @@ def load_graph(db, directory, inventory_path):
 
     try:
         inventory = json.loads(inventory_path.read_text(encoding="utf-8-sig"))
-        graph_version, entrances, edges = build_graph(directory, inventory)
+        graph_version, entrances, edges, portals, tunnel = build_graph(
+            directory, inventory
+        )
     except (
         OSError,
         ValueError,
@@ -40,6 +42,8 @@ def load_graph(db, directory, inventory_path):
     # Serialize concurrent loads. The previous graph stays visible until commit.
     db.execute("SELECT pg_advisory_xact_lock(19026986)")
     db.execute(Path(__file__).with_suffix(".sql").read_text(encoding="utf-8"))
+    db.execute("DELETE FROM forge_routing_pilot.tunnel_path")
+    db.execute("DELETE FROM forge_routing_pilot.tunnel_portals")
     db.execute("DELETE FROM forge_routing_pilot.edges")
     db.execute("DELETE FROM forge_routing_pilot.entrances")
     with db.cursor() as cursor:
@@ -49,8 +53,19 @@ def load_graph(db, directory, inventory_path):
             edges,
         )
         cursor.executemany(
-            "INSERT INTO forge_routing_pilot.entrances (entrance_id, building_ids, vertex_id) VALUES (%s, %s, %s)",
+            """INSERT INTO forge_routing_pilot.entrances
+               (entrance_id, building_ids, vertex_id, approach_type) VALUES (%s, %s, %s, %s)""",
             entrances,
+        )
+        cursor.executemany(
+            """INSERT INTO forge_routing_pilot.tunnel_portals
+               (portal_id, building_id, label) VALUES (%s, %s, %s)""",
+            portals,
+        )
+        cursor.executemany(
+            """INSERT INTO forge_routing_pilot.tunnel_path (from_portal, to_portal, geom)
+               VALUES (%s, %s, ST_GeomFromWKB(decode(%s, 'hex'), 26986))""",
+            tunnel,
         )
     db.execute(
         """INSERT INTO forge_routing_pilot.build (graph_version, inventory_version)
@@ -62,8 +77,9 @@ def load_graph(db, directory, inventory_path):
         "graph_version": graph_version,
         "inventory_version": inventory["inventoryVersion"],
         "edges": len(edges),
+        "tunnel_portals": [portal[0] for portal in portals],
         "attached_entrances": [
-            key for key, _, vertex in entrances if vertex is not None
+            key for key, _, vertex, _ in entrances if vertex is not None
         ],
     }
 

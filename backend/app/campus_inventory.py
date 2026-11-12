@@ -89,7 +89,11 @@ def select_command(command: str) -> dict:
 
 
 def building_selection(
-    inventory: dict, building: dict, entrance_ids: set[str] | None = None
+    inventory: dict,
+    building: dict,
+    entrance_ids: set[str] | None = None,
+    entrance_coordinates: dict[str, list[float]] | None = None,
+    entrance_approach_types: dict[str, str] | None = None,
 ) -> dict:
     longitude, latitude = building.get("longitude"), building.get("latitude")
     if not all(
@@ -120,7 +124,9 @@ def building_selection(
             entrance_ids is not None and entrance_id not in entrance_ids
         ):
             continue
-        longitude, latitude = entrance["longitude"], entrance["latitude"]
+        longitude, latitude = (entrance_coordinates or {}).get(
+            entrance_id, (entrance["longitude"], entrance["latitude"])
+        )
         if not all(
             isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
             for value in (longitude, latitude)
@@ -133,6 +139,9 @@ def building_selection(
                 "geometry": {"type": "Point", "coordinates": [longitude, latitude]},
                 "properties": {
                     **{k: v for k, v in entrance.items() if k not in ("longitude", "latitude")},
+                    "approach_type": (entrance_approach_types or {}).get(
+                        entrance_id, entrance.get("approach_type")
+                    ),
                     "building_ids": buildings,
                     "building_names": [names[identifier] for identifier in buildings],
                 },

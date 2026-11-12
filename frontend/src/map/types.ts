@@ -1,7 +1,8 @@
-import type { Feature, FeatureCollection, Geometry, Point } from "geojson";
+import type { Feature, FeatureCollection, Geometry, LineString, Point } from "geojson";
 import type { UserPosition } from "./user-location";
 import type { WalkingRoute } from "./walking-route";
 import campusBaseStyle from "./campus-base-style.json";
+import { desaturate } from "./basemap-colors";
 
 export type Bounds = [west: number, south: number, east: number, north: number];
 export type EntranceProperties = {
@@ -46,6 +47,11 @@ export type CampusMapProps = {
   route: WalkingRoute | null;
   destinationFocus: MapSelection | null;
   arrivalEntranceId: string;
+  routeStart: [number, number] | null;
+  walkingPaths: FeatureCollection<LineString> | null;
+  routeStartDraggable: boolean;
+  indoorRouting: boolean;
+  onMoveRouteStart: (coordinate: [number, number]) => void;
   userLocation: UserPosition | null;
   /** Incremented by the locate button; the map recenters once a fix is available. */
   recenterRequest: number;
@@ -59,6 +65,15 @@ export type CampusMapProps = {
 // Pinned Liberty geometry with external symbols and building shading removed.
 // App-owned layers are added separately from the reviewed inventory snapshot.
 export const CAMPUS_STYLE = campusBaseStyle;
+export const GRAY_CAMPUS_STYLE = {
+  ...campusBaseStyle,
+  layers: campusBaseStyle.layers.map((layer) => layer.paint ? {
+    ...layer,
+    paint: Object.fromEntries(Object.entries(layer.paint).map(([property, value]) => [
+      property, property.endsWith("-color") ? desaturate(value) : value,
+    ])),
+  } : layer),
+};
 export const CAMPUS_CENTER: [number, number] = [-71.0903, 42.3389];
 export const EMPTY_POINTS: FeatureCollection<Point, EntranceProperties> = {
   type: "FeatureCollection", features: [],
@@ -74,6 +89,8 @@ export const ARRIVAL_HIGHLIGHT_PAINT = {
   "circle-stroke-width": 2.5,
 };
 export const CAMERA_PADDING = 28;
+export const ARRIVAL_CAMERA_PADDING = 48;
+export const ARRIVAL_MAX_ZOOM = 18.5;
 export const ICON_SIZE = 36 / 1346; // Original supplied PNG width; preserve the artwork.
 
 export function closestEntrance(

@@ -1,17 +1,18 @@
-import { Map as LibreMap, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
+import { Map as LibreMap, Marker, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
 import { Asset } from "expo-asset";
 import { useEffect, useRef } from "react";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
-import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR, type WalkingRoute } from "@/map/walking-route";
+import { fitRouteCamera, routeOverlay, routeLineColor, indoorConnectorFilter, INDOOR_CONNECTOR_COLOR,
+  ROUTE_FINISH_COLOR, ROUTE_START_ICON, ROUTE_START_PIN_SIZE, TUNNEL_COLOR, type WalkingRoute } from "@/map/walking-route";
 import {
   LOCATE_ZOOM, RING_SCALE_AT_ZOOM_22, USER_ACCURACY_LAYER, USER_DOT_LAYER, USER_LOCATION_COLOR,
   USER_LOCATION_SOURCE, userLocationOverlay, type UserPosition,
 } from "@/map/user-location";
 
 import {
-  ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
-  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
+  ARRIVAL_CAMERA_PADDING, ARRIVAL_MAX_ZOOM, ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
+  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, GRAY_CAMPUS_STYLE, areMarkersInFrame, sameEntranceIds,
   type CampusMapProps, type MapSelection,
 } from "@/map/types";
 
@@ -21,6 +22,7 @@ const iconUrls = {
 };
 
 const baseStyle = CAMPUS_STYLE as StyleSpecification;
+const startPinUrl = Asset.fromModule(ROUTE_START_ICON).uri;
 
 // Expo's web target uses the same session/UI with GL JS; iOS/Android use Native.
 export function MapView(props: CampusMapProps) {
@@ -52,6 +54,9 @@ export function MapView(props: CampusMapProps) {
       let fittedRoute: WalkingRoute | null = null;
       let overlayRoute: WalkingRoute | null | undefined;
       let overlayUser: UserPosition | null | undefined;
+      let startMarker: Marker | null = null;
+      let displayedStart: CampusMapProps["routeStart"] = null;
+      let indoor = false;
       let handledRecenter = 0;
       let frameCount = 0;
       let fitFrame = 0;
@@ -67,6 +72,7 @@ export function MapView(props: CampusMapProps) {
         fittedRoute = null;
         overlayRoute = undefined;
         overlayUser = undefined;
+        indoor = !latest.current.indoorRouting;
         highlightedId = undefined;
         latest.current.onInvalidated();
         latest.current.onError("Map rendering paused. Waiting for graphics to recover.");
@@ -77,16 +83,59 @@ export function MapView(props: CampusMapProps) {
       });
       const update = () => {
         if (!ready || disposed) return;
-        const { frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active } = latest.current;
+        const { frame, route, destinationFocus, arrivalEntranceId, routeStart, walkingPaths, routeStartDraggable,
+          indoorRouting, userLocation, recenterRequest, active } = latest.current;
+        if (indoorRouting !== indoor) {
+          const style = indoorRouting ? GRAY_CAMPUS_STYLE : CAMPUS_STYLE;
+          for (const layer of style.layers) {
+            for (const [property, value] of Object.entries(layer.paint ?? {})) {
+              if (property.endsWith("-color")) {
+                instance.setPaintProperty(layer.id, property as Parameters<LibreMap["setPaintProperty"]>[1], value);
+              }
+            }
+          }
+          for (const [id, color] of [
+            ["campus-surface-lines", "#ad398f"], ["campus-approach-lines", "#ad398f"],
+            ["campus-illustration-lines", "#0877bb"],
+          ]) {
+            instance.setPaintProperty(id, "line-color", indoorRouting ? "#777777" : color);
+          }
+          indoor = indoorRouting;
+        }
+        if (routeStart) {
+          if (!startMarker) {
+            const element = document.createElement("div");
+            element.dataset.testid = "walking-start-pin";
+            element.setAttribute("role", "img");
+            element.setAttribute("aria-label", "Walking start pin");
+            Object.assign(element.style, {
+              width: `${ROUTE_START_PIN_SIZE.width}px`, height: `${ROUTE_START_PIN_SIZE.height}px`,
+              background: `url("${startPinUrl}") center bottom / contain no-repeat`,
+            });
+            startMarker = new Marker({ element, anchor: "bottom", draggable: routeStartDraggable })
+              .setLngLat(routeStart).addTo(instance);
+            startMarker.on("dragend", () => {
+              const point = startMarker?.getLngLat();
+              if (point) latest.current.onMoveRouteStart([point.lng, point.lat]);
+            });
+          }
+          if (routeStart !== displayedStart) startMarker.setLngLat(routeStart);
+          startMarker.setDraggable(routeStartDraggable);
+          startMarker.getElement().style.cursor = routeStartDraggable ? "grab" : "";
+        } else {
+          startMarker?.remove();
+          startMarker = null;
+        }
+        displayedStart = routeStart;
         const selection = destinationFocus ?? frame?.selection;
         (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
         if (arrivalEntranceId !== highlightedId) {
           instance.setFilter(ARRIVAL_HIGHLIGHT_LAYER, ["==", ["get", "entrance_id"], arrivalEntranceId]);
           highlightedId = arrivalEntranceId;
         }
-        (instance.getSource("campus-approaches") as GeoJSONSource).setData(frame?.overlays.approaches ?? EMPTY_LINES);
+        (instance.getSource("campus-approaches") as GeoJSONSource).setData(walkingPaths ? EMPTY_LINES : frame?.overlays.approaches ?? EMPTY_LINES);
         (instance.getSource("campus-illustrations") as GeoJSONSource).setData(frame?.overlays.illustrations ?? EMPTY_LINES);
-        (instance.getSource("campus-surface") as GeoJSONSource).setData(frame?.overlays.surface_ways ?? EMPTY_LINES);
+        (instance.getSource("campus-surface") as GeoJSONSource).setData(walkingPaths ?? frame?.overlays.surface_ways ?? EMPTY_LINES);
         if (route !== overlayRoute) {
           (instance.getSource("campus-route") as GeoJSONSource).setData(routeOverlay(route));
           overlayRoute = route;
@@ -124,9 +173,10 @@ export function MapView(props: CampusMapProps) {
         const key = `${sourceKey}:${width}:${height}`;
         if (width > 0 && height > 0 && (fittedKey !== key || fittedSelection !== selection)) {
           instance.resize();
-          const targetCamera = fitBuildingCamera(selection.building.center,
-            selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
-            { width, height }, CAMERA_PADDING);
+          const doors = selection.entrances.features.map(({ geometry }) => geometry.coordinates as [number, number]);
+          const targetCamera = fitBuildingCamera(selection.building.center, doors, { width, height },
+            destinationFocus ? ARRIVAL_CAMERA_PADDING : CAMERA_PADDING,
+            destinationFocus ? ARRIVAL_MAX_ZOOM : undefined);
           if (!targetCamera) return;
           fitFrame = frameCount;
           instance.jumpTo({ ...targetCamera, bearing: 0, pitch: 0,
@@ -158,7 +208,8 @@ export function MapView(props: CampusMapProps) {
             filter: ["==", ["get", "entrance_id"], ""], paint: ARRIVAL_HIGHLIGHT_PAINT });
           instance.addLayer({ id: UNKNOWN_ENTRANCE_LAYER, source: "campus-entrances", type: "circle",
             filter: ["!", ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]]],
-            paint: { "circle-radius": 8, "circle-color": "#6D7484", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
+            paint: { "circle-radius": 8, "circle-color": ["match", ["get", "approach_type"], "tunnel", TUNNEL_COLOR, "#6D7484"],
+              "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
           instance.addLayer({ id: ENTRANCE_LAYER, source: "campus-entrances", type: "symbol",
             filter: ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]], layout: {
             "icon-image": ["match", ["get", "approach_type"], "ramp", "entrance-ramp", "entrance-steps"],
@@ -166,14 +217,17 @@ export function MapView(props: CampusMapProps) {
           } });
           instance.addLayer({ id: "campus-route-outline", source: "campus-route", type: "line",
             layout: { "line-cap": "round", "line-join": "round" },
-            paint: { "line-color": "#ffffff", "line-width": 9 } });
+            filter: ["!", indoorConnectorFilter()], paint: { "line-color": "#ffffff", "line-width": 9 } });
           instance.addLayer({ id: "campus-route-line", source: "campus-route", type: "line",
             layout: { "line-cap": "round", "line-join": "round" },
-            paint: { "line-color": ROUTE_COLOR, "line-width": 5 } });
+            filter: ["!", indoorConnectorFilter()], paint: { "line-color": routeLineColor(), "line-width": 5 } });
+          instance.addLayer({ id: "campus-route-connector", source: "campus-route", type: "line",
+            filter: indoorConnectorFilter(),
+            paint: { "line-color": INDOOR_CONNECTOR_COLOR, "line-width": 5, "line-dasharray": [2, 2] } });
           instance.addLayer({ id: "campus-route-ends", source: "campus-route", type: "circle",
             filter: ["==", ["geometry-type"], "Point"],
             paint: { "circle-radius": 7, "circle-stroke-width": 2, "circle-stroke-color": "#ffffff",
-              "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] } });
+              "circle-color": ["match", ["get", "endpoint"], "portal", TUNNEL_COLOR, ROUTE_FINISH_COLOR] } });
           instance.addLayer({ id: USER_ACCURACY_LAYER, source: USER_LOCATION_SOURCE, type: "circle",
             filter: ["has", "ring_z0"], paint: {
               "circle-radius": ["interpolate", ["exponential", 2], ["zoom"],

@@ -4,7 +4,7 @@ import { AppState, Platform } from "react-native";
 
 import type { MapFrame, RenderProof } from "./types";
 
-function apiUrl() {
+export function mapApiUrl() {
   const configured = process.env.EXPO_PUBLIC_MAP_API_URL;
   if (configured) return configured.replace(/\/$/, "");
   if (Platform.OS === "web" && typeof window !== "undefined") {
@@ -32,7 +32,7 @@ export function useMapSession() {
   const [clientId] = useState(() => `map-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`);
   const proof = useRef<RenderProof | null>(null);
   const current = useRef<MapFrame | null>(null);
-  const base = apiUrl();
+  const base = mapApiUrl();
   const session = process.env.EXPO_PUBLIC_MAP_SESSION ?? "campus";
   const endpoint = base ? `${base}/map/sessions/${encodeURIComponent(session)}` : null;
   const active = focused && foreground && visible;
