@@ -126,7 +126,29 @@ def test_response_fields(client):
         "availability_note": None,
         "is_accessible": True,
         "is_gender_neutral": False,
+        # No point of its own, so it uses the building's.
+        "latitude": pytest.approx(42.338),
+        "longitude": pytest.approx(-71.088),
     }
+
+
+def test_own_location_wins_over_building(client, db):
+    place = db.get(Place, 4)
+    place.location = WKTElement("POINT(-71.0891 42.3401)", srid=4326)
+    db.flush()
+    bathroom = client.get("/bathrooms/4").json()
+    assert (bathroom["latitude"], bathroom["longitude"]) == (
+        pytest.approx(42.3401),
+        pytest.approx(-71.0891),
+    )
+
+
+def test_location_is_null_without_a_building(client, db):
+    db.get(Place, 6).building_id = None
+    db.flush()
+    db.expire_all()
+    bathroom = client.get("/bathrooms/6").json()
+    assert bathroom["latitude"] is None and bathroom["longitude"] is None
 
 
 def test_is_gender_neutral_comes_from_category(client):

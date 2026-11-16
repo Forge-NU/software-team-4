@@ -17,6 +17,8 @@ import { MapView } from "@/components/MapView";
 import { useMapSession } from "@/map/useMapSession";
 import { USER_LOCATION_COLOR } from "@/map/user-location";
 import { useUserLocation, type LocationStatus } from "@/map/useUserLocation";
+import { PIN_CATEGORIES, type PinCategory, type PlacePin } from "@/map/place-pins";
+import { usePlacePins } from "@/map/usePlacePins";
 import type { Entrance } from "@/map/types";
 import { entranceLabel } from "@/map/walking-route";
 import { getRouteData, pointParams, type RouteStartState, type StartPoint } from "@/map/walking-route-data";
@@ -97,8 +99,35 @@ function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
   );
 }
 
+function listLabels(categories: PinCategory[]) {
+  const labels = categories.map((key) => PIN_CATEGORIES.find((category) => category.key === key)!.label.toLowerCase());
+  return labels.length > 1 ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}` : labels[0];
+}
+
+function PlaceDetail({ pin, onClose }: { pin: PlacePin; onClose: () => void }) {
+  const category = PIN_CATEGORIES.find(({ key }) => key === pin.category)!;
+  return (
+    <View style={styles.placeDetail} testID="place-detail">
+      <View style={styles.placeDetailHeader}>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.placeDetailCategory, { color: category.color }]}>{category.label}</Text>
+          <Text style={styles.placeDetailName}>{pin.name}</Text>
+        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close place details" onPress={onClose} hitSlop={8}>
+          <Text style={styles.locationBannerDismiss}>✕</Text>
+        </Pressable>
+      </View>
+      {pin.details.map((line) => <Text key={line} style={styles.mapSource}>{line}</Text>)}
+    </View>
+  );
+}
+
 export default function CampusMapScreen() {
   const mapSession = useMapSession();
+  const places = usePlacePins();
+  const [selectedPlace, setSelectedPlace] = useState<PlacePin | null>(null);
+  const pinCounts = Object.fromEntries(PIN_CATEGORIES.map(({ key }) =>
+    [key, places.pins.filter((pin) => pin.category === key).length])) as Record<PinCategory, number>;
   const userLocation = useUserLocation();
   const [recenterRequest, setRecenterRequest] = useState(0);
   const [requestingLocation, setRequestingLocation] = useState(false);
@@ -192,6 +221,7 @@ export default function CampusMapScreen() {
               walkingPaths={origin.walkingPaths} routeStartDraggable={!origin.snapping} indoorRouting={false}
               onMoveRouteStart={(coordinate) => void moveStart(coordinate)}
               userLocation={userLocation.location} recenterRequest={recenterRequest} active={mapSession.active}
+              places={places.pins} selectedPlaceId={selectedPlace?.id ?? null} onSelectPlace={setSelectedPlace}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
               onSelect={setSelectedEntrance} onError={setMapError} />
             <Pressable accessibilityRole="button" accessibilityLabel="Show my location"
@@ -205,6 +235,20 @@ export default function CampusMapScreen() {
           </View>
           {showLocationBanner ? <LocationBanner status={userLocation.status} canAskAgain={userLocation.canAskAgain}
             onRetry={() => void locate()} onDismiss={() => setLocateTapped(false)} /> : null}
+          {places.loading ? <View style={styles.placesStatus} testID="places-loading">
+            <ActivityIndicator size="small" color="#6D7484" />
+            <Text style={styles.placesStatusText}>Loading campus places…</Text>
+          </View> : places.failed.length ? <View style={styles.locationBanner} accessibilityRole="alert" testID="places-error">
+            <Text style={styles.locationBannerText}>
+              {places.failed.length === PIN_CATEGORIES.length
+                ? "Couldn't load campus places. Check your connection."
+                : `Couldn't load ${listLabels(places.failed)}. The rest of the map is up to date.`}
+            </Text>
+            <Pressable accessibilityRole="button" onPress={places.retry} hitSlop={6}>
+              <Text style={styles.locationBannerAction}>Retry</Text>
+            </Pressable>
+          </View> : null}
+          {selectedPlace ? <PlaceDetail pin={selectedPlace} onClose={() => setSelectedPlace(null)} /> : null}
           <WalkingRouteControls apiBase={mapSession.apiBase} origin={origin} setOrigin={setOrigin} startError={startError} />
           <View style={styles.legend}>
             <Text style={styles.legendTitle} testID="map-selection-title">
@@ -219,6 +263,12 @@ export default function CampusMapScreen() {
                 <Image source={require("../../assets/images/entrances/ramp_enterance.png")} style={styles.legendIcon} />
                 <Text style={styles.legendLabel}>Ramp</Text>
               </View>
+            </View>
+            <View style={[styles.legendItems, styles.pinLegend]} testID="pin-legend">
+              {PIN_CATEGORIES.map(({ key, label, color }) => <View key={key} style={styles.legendItem} testID={`pin-count-${key}`}>
+                <View style={[styles.pinSwatch, { backgroundColor: color }]} />
+                <Text style={styles.legendLabel}>{label} {pinCounts[key]}</Text>
+              </View>)}
             </View>
             <Text style={styles.mapStatus} testID="map-session-status">
               {!mapSession.configured ? "Map control needs a backend address." : mapSession.connected
@@ -349,6 +399,15 @@ const styles = StyleSheet.create({
   locationBannerActions: { flexDirection: "row", alignItems: "center", gap: 12 },
   locationBannerAction: { color: "#0067cf", fontSize: 12, fontWeight: "700" },
   locationBannerDismiss: { color: "#7A5A1E", fontSize: 14, fontWeight: "700" },
+  placesStatus: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10 },
+  placesStatusText: { color: "#6D7484", fontSize: 12 },
+  placeDetail: { backgroundColor: "#F3F4F7", marginHorizontal: 12, marginTop: 10, padding: 12, borderRadius: 10 },
+  placeDetailHeader: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginBottom: 2 },
+  placeDetailCategory: { fontSize: 11, fontWeight: "700", textTransform: "uppercase" },
+  placeDetailName: { color: "#292D38", fontSize: 15, fontWeight: "700", marginTop: 2 },
+  pinLegend: { flexWrap: "wrap", rowGap: 6, columnGap: 14, marginTop: 10 },
+  pinSwatch: { width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: "#ffffff",
+    boxShadow: "0px 0px 0px 1px rgba(0, 0, 0, 0.15)" },
   legendIcon: { width: 28, height: 25, resizeMode: "contain" },
   mapStatus: { color: "#454B5A", fontSize: 12, marginTop: 10 },
   mapSource: { color: "#6D7484", fontSize: 11, lineHeight: 16, marginTop: 4 },

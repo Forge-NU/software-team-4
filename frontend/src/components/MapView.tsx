@@ -9,6 +9,7 @@ import {
   LOCATE_ZOOM, RING_SCALE_AT_ZOOM_22, USER_ACCURACY_LAYER, USER_DOT_LAYER, USER_LOCATION_COLOR,
   USER_LOCATION_SOURCE, userLocationOverlay,
 } from "@/map/user-location";
+import { pinColorExpression, pinsToGeoJSON, PLACE_LAYER, PLACE_SELECTED_LAYER, PLACE_SOURCE } from "@/map/place-pins";
 
 import {
   ARRIVAL_CAMERA_PADDING, ARRIVAL_MAX_ZOOM, ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
@@ -26,7 +27,7 @@ const grayStyle = GRAY_CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
 export function MapView({
   frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active,
-  routeStart, walkingPaths, routeStartDraggable, indoorRouting,
+  routeStart, walkingPaths, routeStartDraggable, indoorRouting, places, selectedPlaceId, onSelectPlace,
   onMoveRouteStart, onApplied, onInvalidated, onSelect, onError,
 }: CampusMapProps) {
   const map = useRef<MapRef>(null);
@@ -121,6 +122,18 @@ export function MapView({
         </GeoJSONSource>
         <GeoJSONSource id="campus-illustrations" data={frame?.overlays.illustrations ?? EMPTY_LINES}>
           <Layer id="campus-illustration-lines" type="line" paint={{ "line-color": indoorRouting ? "#777777" : "#0877bb", "line-width": 3, "line-dasharray": [2, 2] }} />
+        </GeoJSONSource>
+        <GeoJSONSource id={PLACE_SOURCE} data={pinsToGeoJSON(places ?? [])}
+          onPress={(event) => {
+            event.stopPropagation();
+            const id = event.nativeEvent.features[0]?.properties?.pin_id;
+            const pin = places?.find((place) => place.id === id);
+            if (pin) onSelectPlace?.(pin);
+          }}>
+          <Layer id={PLACE_SELECTED_LAYER} type="circle" filter={["==", ["get", "pin_id"], selectedPlaceId ?? ""]}
+            paint={{ "circle-radius": 12, "circle-color": "#ffffff", "circle-stroke-color": "#292D38", "circle-stroke-width": 2 }} />
+          <Layer id={PLACE_LAYER} type="circle" paint={{ "circle-radius": 7, "circle-color": pinColorExpression(),
+            "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-entrances" data={selection?.entrances ?? EMPTY_POINTS}
           onPress={(event) => {
