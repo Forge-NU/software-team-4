@@ -14,11 +14,30 @@ CREATE TABLE IF NOT EXISTS forge_routing_pilot.edges (
 CREATE TABLE IF NOT EXISTS forge_routing_pilot.entrances (
     entrance_id text PRIMARY KEY,
     building_ids text[] NOT NULL,
-    vertex_id bigint
+    vertex_id bigint,
+    approach_type text
 );
+ALTER TABLE forge_routing_pilot.entrances ADD COLUMN IF NOT EXISTS approach_type text;
 
 CREATE TABLE IF NOT EXISTS forge_routing_pilot.build (
     singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
     graph_version text NOT NULL,
     inventory_version text NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS forge_routing_pilot.tunnel_portals (
+    portal_id text PRIMARY KEY,
+    building_id text NOT NULL UNIQUE,
+    label text NOT NULL
+);
+ALTER TABLE forge_routing_pilot.tunnel_portals
+    DROP COLUMN IF EXISTS exterior_id,
+    DROP COLUMN IF EXISTS connector;
+
+CREATE TABLE IF NOT EXISTS forge_routing_pilot.tunnel_path (
+    singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
+    from_portal text NOT NULL REFERENCES forge_routing_pilot.tunnel_portals,
+    to_portal text NOT NULL REFERENCES forge_routing_pilot.tunnel_portals,
+    geom geometry(LineString, 26986) NOT NULL,
+    CHECK (from_portal <> to_portal)
 );

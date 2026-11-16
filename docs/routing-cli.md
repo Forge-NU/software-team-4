@@ -1,7 +1,7 @@
 # Richards/Hayden pgRouting CLI
 
-This pilot calculates the shortest mapped walking distance between two distinct stable
-entrance IDs. Run the commands from the application repository root. The pilot uses a
+This pilot calculates routes from a point on the mapped walking network or between two
+stable entrance IDs. Run the commands from the application repository root. The pilot uses a
 dedicated local database and does not need a running app, GraphHopper, QGIS, or Airtable.
 
 ## Start and load
@@ -43,15 +43,16 @@ development database configuration are independent of the pilot.
 
 After loading the graph, start FastAPI and Expo using the [map setup](map-cli.md).
 Set the same `FORGE_ROUTING_DSN` in the FastAPI terminal before starting the
-backend. In the Map tab, choose **Start from** to see all eight pilot doors.
-Choose **Arrive at** to select Richards Hall, Hayden Hall, or Dunkin Donuts.
-The map centers on the destination's building and displays its attached doors.
-Tap a doorway on the map or choose an **Arrival entrance** from the list.
-The selected pin is outlined in blue. Select **Show walking route** to begin.
-For the 168.95 m example, choose Richards Hall Entrance 2 and Hayden Hall
-Entrance 1. The map fits the blue route and marks the start in green and the
-finish in red. A new terminal entrance selection returns the map to its building
-view.
+backend. In the Map tab, drag the start pin to a mapped walking path.
+The pin snaps within 20 m of a mapped path. Routes start at the exact point
+along that path. Choose **Arrive at** to select a building or place.
+Keep **Outdoor** selected and press **Choose entrance**. The entrance screen
+centers the building and fits all its doors with room around them. The app
+preselects the closest reachable door by walking distance and marks it in green
+in the entrance list.
+Choose another door from the map or the list if needed, then press
+**Confirm entrance** to draw the route. **Back** at the top of the entrance
+card returns to the destination and routing mode selection.
 
 The destination list includes buildings with attached pilot doors and places
 inside those buildings. Place-to-building links come from the bundled Airtable
@@ -60,12 +61,49 @@ including the shared doors. The outdoor route ends at the chosen building door.
 The bundled map applies the verified Airtable correction for the Richards and
 Hayden building centers while retaining the saved doorway geometry.
 
-The Map tab uses `GET /map/pilot-route/options` for the entrance and destination
-lists and `GET /map/pilot-route` to calculate the walk. The flat entrance list is
-also available at `GET /map/pilot-route/entrances`.
-The query takes `from_building_entrance_id` and `to_building_entrance_id` and
-shares the CLI's pgRouting query. Requests with `accessible=true` return HTTP
-422 because the pilot lacks a verified accessible profile.
+The Map tab uses `GET /map/pilot-route/options` for the initial pin and destination
+options, `GET /map/pilot-route/snap` to place the pin,
+`GET /map/pilot-route/closest-entrance` for the outdoor recommendation, and
+`GET /map/pilot-route/from-point` with `longitude` and `latitude` to route.
+Pass `to_building_id` for the closest reachable outdoor door,
+`to_building_entrance_id` for a specific outdoor door, or
+`to_tunnel_entrance_id` for a mapped tunnel portal.
+The original `GET /map/pilot-route` with two entrance IDs remains available
+for fixed door-to-door queries. On that endpoint, `accessible=true` returns
+HTTP 422 because the pilot lacks a verified accessible profile.
+
+## Draw the Hayden–Snell tunnel in QGIS
+
+Open `project/Forge_Snell_Exterior_Entrance_Editing.qgz`. The tunnel demo reads
+`tunnel_portals` and `tunnel_paths` from `data/review/hayden-snell-tunnel.gpkg`.
+If the file is missing, create it once using QGIS's Python runtime. For example,
+in PowerShell with QGIS 3.44 LTR installed:
+
+```powershell
+& 'C:/Program Files/QGIS 3.44.14/bin/python-qgis-ltr.bat' scripts/prepare_tunnel_layers.py 'C:/path/to/qgis-campus-map'
+```
+
+| Layer | What to draw |
+| --- | --- |
+| `tunnel_portals` | Two teal points. Give each a unique `portal_id`, set `building_id` to `BLDG_HAYDEN` or `BLDG_SNELL`, and set a display `label`, such as “Snell Library basement”. |
+| `tunnel_paths` | One teal dashed line between the two portal points. Enter a unique `path_id` and the `from_portal` and `to_portal` IDs in drawing order. |
+
+Turn on vertex and segment snapping for the relevant layers. The loader checks
+the tunnel endpoints to within 1 cm. The Snell exterior layer labels the ramp
+and two stair doors. Each blue stair approach in `campus_path_additions` snaps to
+a walking line and its named door in `to_entrance_id`. The ramp door attaches to
+the adjacent walking line across its short threshold gap.
+
+Save all layer edits, run the `load` command again, and reload the app.
+An empty tunnel path layer allows surface routing. A saved tunnel line with a
+missing portal or mismatched endpoint fails the load and preserves the last graph.
+
+Select **Indoor** and press **Choose entrance** to see tunnel entrances for the
+selected destination. Choose a portal and press **Confirm entrance**. For
+Snell Library, the route walks to the closest reachable Hayden
+exterior door, shows a straight schematic connector to the Hayden portal,
+then follows the tunnel sketch to the Snell basement portal. The route ends at
+the chosen portal. The pilot has a single tunnel sketch and supports both directions.
 
 ## Source and topology
 
@@ -74,11 +112,11 @@ shares the CLI's pgRouting query. Requests with `accessible=true` return HTTP
 | `campus-walking-edits.gpkg` | `walking_edits` | 44 surface walking lines in EPSG:26986 |
 | `campus-path-additions.gpkg` | `campus_path_additions` | Five manually drawn approaches in EPSG:26986 |
 | `campus-entrance-edits.gpkg` | `entrance_edits` | Eight saved doorway points in EPSG:4326 |
+| `snell-exterior-entrances.gpkg` | `snell_exterior_entrances` | Three Snell doorway points and approach labels |
+| `hayden-snell-tunnel.gpkg` | `tunnel_portals`, `tunnel_paths` | Two tunnel portals and one schematic tunnel path |
 | `ramp-illustrations.gpkg` | `ramp_illustrations` | One display-only feature, excluded |
 
-The saved QGIS files contain five approaches even though the initial project build
-report says zero. The approach IDs are populated and their doorway fields are blank.
-The [attachment list](../scripts/campus_route_graph.py) identifies the five matching
+The [attachment list](../scripts/campus_route_graph.py) identifies the five original
 approaches and three doorways that already touch named walking lines. It uses the
 saved geometry as evidence for those choices. All five approaches meet both named
 features to well under 1 cm. The 1 cm check absorbs coordinate round-off and stops
@@ -115,7 +153,7 @@ continuous step-free evidence, so accessibility is `unverified`.
 | Example request | Exit | Error |
 | --- | --- | --- |
 | Unknown ID, such as `ENT_DOES_NOT_EXIST` | 3 | `unknown_entrance` |
-| Known inventory ID outside the graph, such as `ENT_SNELL_REG_01` | 4 | `unattached_entrance` |
+| Known inventory ID outside the loaded graph | 4 | `unattached_entrance` |
 | Two attached doors in separate components | 4 | `no_route` |
 | Identical entrance IDs | 2 | `same_entrance` |
 | `--accessible` | 2 | `accessibility_unverified` |

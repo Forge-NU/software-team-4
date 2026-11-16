@@ -1,17 +1,18 @@
 // Reconciles the native Map/Camera component introduced in Shashank's PR #12.
-import { Camera, GeoJSONSource, Images, Layer, Map, type CameraRef, type MapProps, type MapRef } from "@maplibre/maplibre-react-native";
+import { Camera, GeoJSONSource, Images, Layer, Map, ViewAnnotation, type CameraRef, type MapProps, type MapRef } from "@maplibre/maplibre-react-native";
 import { useEffect, useRef, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
-import { fitRouteCamera, routeOverlay, ROUTE_COLOR, ROUTE_FINISH_COLOR, ROUTE_START_COLOR } from "@/map/walking-route";
+import { fitRouteCamera, routeOverlay, routeLineColor, indoorConnectorFilter, INDOOR_CONNECTOR_COLOR,
+  ROUTE_FINISH_COLOR, ROUTE_START_ICON, ROUTE_START_PIN_SIZE, TUNNEL_COLOR } from "@/map/walking-route";
 import {
   LOCATE_ZOOM, RING_SCALE_AT_ZOOM_22, USER_ACCURACY_LAYER, USER_DOT_LAYER, USER_LOCATION_COLOR,
   USER_LOCATION_SOURCE, userLocationOverlay,
 } from "@/map/user-location";
 
 import {
-  ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
-  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, areMarkersInFrame, sameEntranceIds,
+  ARRIVAL_CAMERA_PADDING, ARRIVAL_MAX_ZOOM, ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
+  EMPTY_LINES, EMPTY_POINTS, ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER, ICON_SIZE, GRAY_CAMPUS_STYLE, areMarkersInFrame, sameEntranceIds,
   type CampusMapProps,
 } from "@/map/types";
 
@@ -21,10 +22,12 @@ const images = {
 };
 
 const baseStyle = CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
+const grayStyle = GRAY_CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
 export function MapView({
   frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active,
-  onApplied, onInvalidated, onSelect, onError,
+  routeStart, walkingPaths, routeStartDraggable, indoorRouting,
+  onMoveRouteStart, onApplied, onInvalidated, onSelect, onError,
 }: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
@@ -56,7 +59,8 @@ export function MapView({
     if (!selection) return;
     const targetCamera = fitBuildingCamera(selection.building.center,
       selection.entrances.features.map((feature) => feature.geometry.coordinates as [number, number]),
-      viewport, CAMERA_PADDING);
+      viewport, destinationFocus ? ARRIVAL_CAMERA_PADDING : CAMERA_PADDING,
+      destinationFocus ? ARRIVAL_MAX_ZOOM : undefined);
     if (!targetCamera) return;
     let disposed = false;
     let checking = false;
@@ -99,7 +103,7 @@ export function MapView({
       setViewport((old) => old.width === width && old.height === height ? old : { width, height });
     }}>
       <Map
-        ref={map} mapStyle={baseStyle} style={styles.map} testID="campus-map"
+        ref={map} mapStyle={indoorRouting ? grayStyle : baseStyle} style={styles.map} testID="campus-map"
         attribution={false} logo={false}
         compass compassPosition={{ top: 6, right: 6 }} androidView="texture"
         onWillStartLoadingMap={() => { setLoaded(false); onInvalidated(); }}
@@ -109,14 +113,14 @@ export function MapView({
       >
         <Camera ref={camera} initialViewState={{ center: CAMPUS_CENTER, zoom: 16 }} maxZoom={21} />
         <Images images={images} />
-        <GeoJSONSource id="campus-surface" data={frame?.overlays.surface_ways ?? EMPTY_LINES}>
-          <Layer id="campus-surface-lines" type="line" paint={{ "line-color": "#ad398f", "line-width": 2, "line-opacity": 0.55 }} />
+        <GeoJSONSource id="campus-surface" data={walkingPaths ?? frame?.overlays.surface_ways ?? EMPTY_LINES}>
+          <Layer id="campus-surface-lines" type="line" paint={{ "line-color": indoorRouting ? "#777777" : "#ad398f", "line-width": 2, "line-opacity": 0.55 }} />
         </GeoJSONSource>
-        <GeoJSONSource id="campus-approaches" data={frame?.overlays.approaches ?? EMPTY_LINES}>
-          <Layer id="campus-approach-lines" type="line" paint={{ "line-color": "#ad398f", "line-width": 3 }} />
+        <GeoJSONSource id="campus-approaches" data={walkingPaths ? EMPTY_LINES : frame?.overlays.approaches ?? EMPTY_LINES}>
+          <Layer id="campus-approach-lines" type="line" paint={{ "line-color": indoorRouting ? "#777777" : "#ad398f", "line-width": 3 }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-illustrations" data={frame?.overlays.illustrations ?? EMPTY_LINES}>
-          <Layer id="campus-illustration-lines" type="line" paint={{ "line-color": "#0877bb", "line-width": 3, "line-dasharray": [2, 2] }} />
+          <Layer id="campus-illustration-lines" type="line" paint={{ "line-color": indoorRouting ? "#777777" : "#0877bb", "line-width": 3, "line-dasharray": [2, 2] }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-entrances" data={selection?.entrances ?? EMPTY_POINTS}
           onPress={(event) => {
@@ -126,10 +130,12 @@ export function MapView({
             if (entrance) onSelect(entrance);
           }}>
           <Layer id={ARRIVAL_HIGHLIGHT_LAYER} type="circle"
-            filter={["==", ["get", "entrance_id"], arrivalEntranceId]} paint={ARRIVAL_HIGHLIGHT_PAINT} />
+            filter={["==", ["get", "entrance_id"], arrivalEntranceId]}
+            paint={ARRIVAL_HIGHLIGHT_PAINT} />
           <Layer id={UNKNOWN_ENTRANCE_LAYER} type="circle"
             filter={["!", ["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]]]}
-            paint={{ "circle-radius": 8, "circle-color": "#6D7484", "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 }} />
+            paint={{ "circle-radius": 8, "circle-color": ["match", ["get", "approach_type"], "tunnel", TUNNEL_COLOR, "#6D7484"],
+              "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 }} />
           <Layer id={ENTRANCE_LAYER} type="symbol"
             filter={["in", ["get", "approach_type"], ["literal", ["steps", "ramp"]]]} layout={{
             "icon-image": ["match", ["get", "approach_type"], "ramp", "entrance-ramp", "entrance-steps"],
@@ -138,13 +144,20 @@ export function MapView({
         </GeoJSONSource>
         <GeoJSONSource id="campus-route" data={routeOverlay(route)}>
           <Layer id="campus-route-outline" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
-            paint={{ "line-color": "#ffffff", "line-width": 9 }} />
+            filter={["!", indoorConnectorFilter()]} paint={{ "line-color": "#ffffff", "line-width": 9 }} />
           <Layer id="campus-route-line" type="line" layout={{ "line-cap": "round", "line-join": "round" }}
-            paint={{ "line-color": ROUTE_COLOR, "line-width": 5 }} />
+            filter={["!", indoorConnectorFilter()]} paint={{ "line-color": routeLineColor(), "line-width": 5 }} />
+          <Layer id="campus-route-connector" type="line" filter={indoorConnectorFilter()}
+            paint={{ "line-color": INDOOR_CONNECTOR_COLOR, "line-width": 5, "line-dasharray": [2, 2] }} />
           <Layer id="campus-route-ends" type="circle" filter={["==", ["geometry-type"], "Point"]} paint={{ "circle-radius": 7, "circle-stroke-width": 2,
             "circle-stroke-color": "#ffffff",
-            "circle-color": ["match", ["get", "endpoint"], "start", ROUTE_START_COLOR, ROUTE_FINISH_COLOR] }} />
+            "circle-color": ["match", ["get", "endpoint"], "portal", TUNNEL_COLOR, ROUTE_FINISH_COLOR] }} />
         </GeoJSONSource>
+        {routeStart ? <ViewAnnotation id="walking-start-pin" lngLat={routeStart} anchor="bottom" draggable={routeStartDraggable}
+          onDragEnd={(event) => onMoveRouteStart(event.nativeEvent.lngLat)}>
+          <Image source={ROUTE_START_ICON} resizeMode="contain" accessible accessibilityLabel="Walking start pin"
+            testID="walking-start-pin" style={ROUTE_START_PIN_SIZE} />
+        </ViewAnnotation> : null}
         <GeoJSONSource id={USER_LOCATION_SOURCE} data={userLocationOverlay(userLocation)}>
           <Layer id={USER_ACCURACY_LAYER} type="circle" filter={["has", "ring_z0"]} paint={{
             "circle-radius": ["interpolate", ["exponential", 2], ["zoom"],
@@ -159,4 +172,6 @@ export function MapView({
   );
 }
 
-const styles = StyleSheet.create({ container: { flex: 1 }, map: { flex: 1 } });
+const styles = StyleSheet.create({
+  container: { flex: 1 }, map: { flex: 1 },
+});

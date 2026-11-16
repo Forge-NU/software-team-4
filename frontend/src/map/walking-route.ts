@@ -2,17 +2,16 @@ import type { FeatureCollection, LineString, Point } from "geojson";
 
 import { fitBuildingCamera, type MapCoordinate, type MapViewport } from "./building-camera";
 
+export type RouteLine = LineString & { coordinates: [number, number][] };
+type RouteSegment = { kind: "surface" | "indoor" | "tunnel"; geometry: RouteLine };
+
 export type WalkingRoute = {
   distance_m: number;
-  geometry: LineString & { coordinates: [number, number][] };
-};
-
-export type RouteField = "start" | "destination" | "arrival";
-export type RoutePickerState = {
-  from: string;
-  to: string;
-  open: RouteField | null;
-  loading: boolean;
+  geometry: RouteLine;
+  segments?: RouteSegment[];
+  to_entrance?: { entrance_id: string };
+  from_tunnel_entrance?: { id: string; name: string };
+  to_tunnel_entrance?: { id: string; name: string };
 };
 
 export function entranceLabel(name: string) {
@@ -20,18 +19,37 @@ export function entranceLabel(name: string) {
 }
 
 export const ROUTE_COLOR = "#0067cf";
-export const ROUTE_START_COLOR = "#00784f";
+export const ROUTE_START_ICON = require("../../assets/images/walking-start-pin.png");
+export const ROUTE_START_PIN_SIZE = { width: 25, height: 36 };
 export const ROUTE_FINISH_COLOR = "#c63835";
+export const TUNNEL_COLOR = "#0e7490";
+export const INDOOR_CONNECTOR_COLOR = "#a65d00";
+export const SURFACE_APPROACH_COLOR = "#58616b";
+export const routeLineColor = (): ["match", ["get", "kind"], string, string, string, string, string] => [
+  "match", ["get", "kind"], "tunnel", TUNNEL_COLOR, "approach", SURFACE_APPROACH_COLOR, ROUTE_COLOR,
+];
+export const indoorConnectorFilter = (): ["==", ["get", "kind"], "indoor"] => [
+  "==", ["get", "kind"], "indoor",
+];
 
 export function routeOverlay(route: WalkingRoute | null): FeatureCollection<LineString | Point> {
   if (!route) return { type: "FeatureCollection", features: [] };
-  const coordinates = route.geometry.coordinates;
+  const segments = route.segments ?? [{ kind: "surface", geometry: route.geometry }];
+  const finish = route.geometry.coordinates.at(-1);
   return {
     type: "FeatureCollection",
     features: [
-      { type: "Feature", geometry: route.geometry, properties: {} },
-      { type: "Feature", geometry: { type: "Point", coordinates: coordinates[0] }, properties: { endpoint: "start" } },
-      { type: "Feature", geometry: { type: "Point", coordinates: coordinates[coordinates.length - 1] }, properties: { endpoint: "finish" } },
+      ...segments.map(({ kind, geometry }) => ({
+        type: "Feature" as const, geometry,
+        properties: { kind: kind === "surface" && route.from_tunnel_entrance ? "approach" : kind },
+      })),
+      ...segments.filter(({ kind }) => kind === "tunnel").map(({ geometry }) => ({
+        type: "Feature" as const,
+        geometry: { type: "Point" as const, coordinates: geometry.coordinates[0] },
+        properties: { endpoint: "portal" },
+      })),
+      ...(finish ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: finish },
+        properties: { endpoint: route.to_tunnel_entrance ? "portal" : "finish" } }] : []),
     ],
   };
 }

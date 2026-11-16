@@ -31,6 +31,8 @@ ATTACHMENTS = {
 JOIN_TOLERANCE_M = 0.01
 PUBLIC_OR_UNKNOWN = (None, "", "unknown", "public")
 OSM_WALKABLE = (None, "", "yes", "designated", "permissive")
+TUNNEL_FILE = "hayden-snell-tunnel.gpkg"
+TUNNEL_BUILDINGS = {"BLDG_HAYDEN", "BLDG_SNELL"}
 
 
 def read_layer(directory, filename, layer, key, kind, srid):
@@ -125,6 +127,132 @@ def inventory_buildings(inventory):
             )
         entrances[entrance_id].add(building_id)
     return {key: sorted(value) for key, value in sorted(entrances.items())}
+
+
+def align_line(line, start, end, label):
+    """Use the authored direction and reconcile only rounding at its endpoints."""
+    coords = list(line.coords)
+    if (
+        line.length <= 0
+        or Point(coords[0]).distance(Point(start)) > JOIN_TOLERANCE_M
+        or Point(coords[-1]).distance(Point(end)) > JOIN_TOLERANCE_M
+    ):
+        raise ValueError(
+            f"{label}: line endpoints must snap to the named points in order"
+        )
+    coords[0], coords[-1] = start, end
+    result = LineString(coords)
+    if result.length <= 0:
+        raise ValueError(f"{label}: line has zero length")
+    return result
+
+
+def load_tunnel(directory):
+    if not (directory / TUNNEL_FILE).exists():
+        return [], []
+    tunnels = read_layer(
+        directory, TUNNEL_FILE, "tunnel_paths", "path_id", "LineString", 26986
+    )
+    if not tunnels:
+        return [], []
+    portals = read_layer(
+        directory, TUNNEL_FILE, "tunnel_portals", "portal_id", "Point", 26986
+    )
+    if (
+        len(portals) != 2
+        or {attrs["building_id"] for attrs, _ in portals.values()} != TUNNEL_BUILDINGS
+        or len(tunnels) != 1
+    ):
+        raise ValueError(
+            "Expected one portal per Hayden and Snell, and one tunnel path"
+        )
+
+    rows = []
+    for portal_id, (attrs, _) in portals.items():
+        name = (attrs["label"] or "").strip()
+        if not name:
+            raise ValueError(f"{portal_id}: enter a portal label")
+        rows.append((portal_id, attrs["building_id"], name))
+
+    ((path_id, (attrs, line)),) = tunnels.items()
+    start, end = attrs["from_portal"], attrs["to_portal"]
+    if {start, end} != portals.keys():
+        raise ValueError(
+            f"{path_id}: name both pilot portals in the direction the line was drawn"
+        )
+    line = align_line(
+        line, portals[start][1].coords[0], portals[end][1].coords[0], path_id
+    )
+    return rows, [(start, end, line.wkb_hex)]
+
+
+def snell_approaches(directory, additions, walks, project):
+    filename = "snell-exterior-entrances.gpkg"
+    if not (directory / filename).exists():
+        return {}
+    doors = read_layer(
+        directory, filename, "snell_exterior_entrances", "entrance_id", "Point", 4326
+    )
+    by_door = defaultdict(list)
+    for path_id, (attrs, line) in additions.items():
+        if (
+            attrs["purpose"] == "entrance_approach"
+            and attrs["access_rule"] in PUBLIC_OR_UNKNOWN
+            and attrs["record_state"] != "retired"
+            and attrs["to_entrance_id"] in doors
+        ):
+            by_door[attrs["to_entrance_id"]].append((path_id, line))
+    attachments = {}
+    for door_id, (attrs, geom) in doors.items():
+        door = Point(project.transform(*geom.coords[0], errcheck=True))
+        matches = by_door[door_id]
+        if len(matches) > 1:
+            raise ValueError(f"{door_id}: expected one saved approach")
+        if not matches:
+            # The ramp doorway is 42 cm from this reviewed walkway. The
+            # separate ramp illustration is excluded from the graph.
+            walk_id = "OSM_WAY_220481317"
+            if door_id == "ENT_SNELL_ACCESS_01" and walk_id in walks:
+                walk = walks[walk_id]
+                gap = walk.distance(door)
+                if gap <= 0.5:
+                    contact = walk.interpolate(walk.project(door))
+                    attachments[door_id] = (
+                        walk_id,
+                        door_id + ":threshold",
+                        LineString((contact, door)) if gap > JOIN_TOLERANCE_M else None,
+                        door.coords[0],
+                        attrs.get("approach_type"),
+                    )
+            continue
+        path_id, line = matches[0]
+        coords = list(line.coords)
+        if door.distance(Point(coords[0])) <= JOIN_TOLERANCE_M:
+            coords.reverse()
+        if door.distance(Point(coords[-1])) > JOIN_TOLERANCE_M:
+            raise ValueError(f"{path_id}: approach must reach {door_id}")
+        start = Point(coords[0])
+        candidates = [
+            key
+            for key, walk in walks.items()
+            if walk.distance(start) <= JOIN_TOLERANCE_M
+        ]
+        if not candidates:
+            raise ValueError(f"{path_id}: approach must start on a mapped walking path")
+        if len(candidates) > 1 and not all(
+            coords[0] in walks[key].coords for key in candidates
+        ):
+            raise ValueError(
+                f"{path_id}: approach starts at an ambiguous walking path crossing"
+            )
+        attachments[door_id] = (
+            candidates[0],
+            path_id,
+            LineString(coords),
+            door.coords[0],
+            attrs.get("approach_type"),
+        )
+    return attachments
 
 
 def build_graph(directory, inventory):
@@ -225,6 +353,24 @@ def build_graph(directory, inventory):
             )
         )
 
+    approach_types = {}
+    for door_id, (walk_id, path_id, line, door, kind) in snell_approaches(
+        directory, additions, walks, project
+    ).items():
+        if "BLDG_SNELL" not in served.get(door_id, []):
+            raise ValueError(f"{door_id}: missing Snell inventory association")
+        approach_types[door_id] = kind
+        start = line.coords[0] if line is not None else door
+        junction = connect_to_walk(walks[walk_id], Point(start), cuts[walk_id], path_id)
+        if line is None:
+            attached[door_id] = vertex_id(junction)
+            continue
+        line = align_line(line, junction, door, path_id)
+        attached[door_id] = vertex_id(door_id)
+        edges.append((vertex_id(junction), attached[door_id], path_id, line.wkb_hex))
+
+    portals, tunnel = load_tunnel(directory)
+
     for path_id, walk in walks.items():
         coords = list(walk.coords)
         measure = 0.0
@@ -246,10 +392,12 @@ def build_graph(directory, inventory):
                 )
 
     entrances = [
-        (key, buildings, attached.get(key)) for key, buildings in served.items()
+        (key, buildings, attached.get(key), approach_types.get(key))
+        for key, buildings in served.items()
     ]
     version_data = json.dumps(
-        [inventory["inventoryVersion"], entrances, edges], separators=(",", ":")
+        [inventory["inventoryVersion"], entrances, edges, portals, tunnel],
+        separators=(",", ":"),
     )
     graph_version = "sha256:" + sha256(version_data.encode()).hexdigest()
-    return graph_version, entrances, edges
+    return graph_version, entrances, edges, portals, tunnel
