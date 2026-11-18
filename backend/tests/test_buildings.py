@@ -11,6 +11,7 @@ SNELL = {
     "latitude": 42.3384,
     "longitude": -71.088,
     "number_of_floors": 4,
+    "categories": ["CAT_STUDY_SPACE"],
 }
 
 
@@ -64,3 +65,16 @@ def test_list_building_entrances_not_found(db_client):
     response = db_client.get("/buildings/999/entrances")
     assert response.status_code == 404
     assert response.json() == {"detail": "Building not found"}
+
+
+def test_buildings_list_their_categories(db_client):
+    by_id = {
+        b["building_id"]: b["categories"] for b in db_client.get("/buildings").json()
+    }
+    # Curry has no type yet; Richards and ISEC are academic.
+    assert by_id == {
+        1: ["CAT_STUDY_SPACE"],
+        2: [],
+        3: ["CAT_BUILDING_ACADEMIC"],
+        4: ["CAT_BUILDING_ACADEMIC"],
+    }
