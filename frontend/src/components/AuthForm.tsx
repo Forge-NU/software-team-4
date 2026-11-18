@@ -1,7 +1,10 @@
 import { useState } from "react";
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -9,6 +12,8 @@ import {
 } from "react-native";
 
 import { colors } from "@/constants/colors";
+
+import Logo from "./Logo";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Props = {
@@ -53,73 +58,85 @@ export default function AuthForm({ title, submitLabel, onSubmit, minPasswordLeng
   };
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.card}>
-        <Text style={styles.title}>{title}</Text>
+    <KeyboardAvoidingView
+      style={styles.screen}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.card}>
+          <Logo />
+          <Text style={styles.title}>{title}</Text>
 
-        <TextInput
-          testID="email-input"
-          accessibilityLabel="Email"
-          style={[styles.input, emailError ? styles.inputError : null]}
-          placeholder="Email"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-        {emailError ? (
-          <Text testID="email-error" style={styles.error}>
-            {emailError}
-          </Text>
-        ) : null}
+          <TextInput
+            testID="email-input"
+            accessibilityLabel="Email"
+            style={[styles.input, emailError ? styles.inputError : null]}
+            placeholder="Email"
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+          {emailError ? (
+            <Text testID="email-error" style={styles.error}>
+              {emailError}
+            </Text>
+          ) : null}
 
-        <TextInput
-          testID="password-input"
-          accessibilityLabel="Password"
-          style={[styles.input, passwordError ? styles.inputError : null]}
-          placeholder="Password"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-          autoCapitalize="none"
-        />
-        {passwordError ? (
-          <Text testID="password-error" style={styles.error}>
-            {passwordError}
-          </Text>
-        ) : null}
+          <TextInput
+            testID="password-input"
+            accessibilityLabel="Password"
+            style={[styles.input, passwordError ? styles.inputError : null]}
+            placeholder="Password"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+            autoCapitalize="none"
+          />
+          {passwordError ? (
+            <Text testID="password-error" style={styles.error}>
+              {passwordError}
+            </Text>
+          ) : null}
 
-        {formError ? (
-          <Text testID="form-error" style={styles.error}>
-            {formError}
-          </Text>
-        ) : null}
+          {formError ? (
+            <Text testID="form-error" style={styles.error}>
+              {formError}
+            </Text>
+          ) : null}
 
-        <Pressable
-          testID="submit-button"
-          accessibilityRole="button"
-          style={styles.button}
-          onPress={handleSubmit}
-          disabled={loading}
-        >
-          {loading ? (
-            <ActivityIndicator color={colors.white} />
-          ) : (
-            <Text style={styles.buttonText}>{submitLabel}</Text>
-          )}
-        </Pressable>
-      </View>
-    </View>
+          <Pressable
+            testID="submit-button"
+            accessibilityRole="button"
+            style={styles.button}
+            onPress={handleSubmit}
+            disabled={loading}
+          >
+            {loading ? (
+              <ActivityIndicator color={colors.white} />
+            ) : (
+              <Text style={styles.buttonText}>{submitLabel}</Text>
+            )}
+          </Pressable>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
+    backgroundColor: colors.background,
+  },
+  content: {
+    flexGrow: 1,
     justifyContent: "center",
     padding: 24,
-    backgroundColor: colors.background,
   },
   card: {
     backgroundColor: colors.white,
