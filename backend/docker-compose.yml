@@ -1,11 +1,12 @@
-# Local PostgreSQL + PostGIS for development. Start with `docker compose up -d` from backend/.
+# Local PostgreSQL + PostGIS + pgvector for development. Start with `docker compose up -d --build` from backend/.
 # Uses host port 5432. If a native Postgres already uses it, stop that one or set DB_PORT in backend/.env
 # (and match the port in DATABASE_URL).
 
 services:
   db:
-    image: postgis/postgis:16-3.4
-    # The image is only published for amd64; Apple Silicon runs it through emulation.
+    # Built from db/Dockerfile: the postgis/postgis:16-3.4 image with pgvector added.
+    build: ./db
+    # The PostGIS image is only published for amd64; Apple Silicon runs it through emulation.
     platform: linux/amd64
     environment:
       POSTGRES_USER: campus

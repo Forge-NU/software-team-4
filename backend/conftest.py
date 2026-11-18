@@ -43,6 +43,7 @@ def db_engine() -> Iterator[Engine]:
     engine = create_engine(test_url)
     with engine.begin() as conn:
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS postgis"))
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     seed(engine)

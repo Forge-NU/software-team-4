@@ -138,11 +138,21 @@ erDiagram
         timestamptz last_verified_at
     }
 
+    campus_documents {
+        integer document_id PK
+        text content "not null, one chunk of a knowledge file"
+        vector embedding "not null, 768 numbers"
+        varchar source_url "not null"
+        integer building_id FK "optional"
+        date last_updated "not null"
+    }
+
     buildings ||--o{ entrance_buildings : "served by"
     building_entrances ||--o{ entrance_buildings : serves
     buildings |o--o{ places : contains
     buildings |o--o{ dining_locations : houses
     buildings |o--o{ events : hosts
+    buildings |o--o{ campus_documents : "described by"
     buildings |o--o{ opening_hours : "open during"
     places |o--o{ opening_hours : "open during"
     dining_locations |o--o{ opening_hours : "open during"
@@ -163,7 +173,7 @@ erDiagram
 
 | Deleting a… | Effect |
 |---|---|
-| building | Its places, opening hours, entrance links, category links and resource type links are deleted. Its dining locations and events stay, with `building_id` set to NULL. The entrances themselves stay, since a doorway can serve other buildings. |
+| building | Its places, opening hours, entrance links, category links and resource type links are deleted. Its dining locations, events and campus documents stay, with `building_id` set to NULL. The entrances themselves stay, since a doorway can serve other buildings. |
 | entrance | Its building links are deleted. |
 | place or dining location | Its opening hours and category links are deleted (and resource type links, for places). |
 | category | Its links are deleted; child categories stay, with `parent_id` set to NULL. |

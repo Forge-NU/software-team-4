@@ -11,5 +11,10 @@ class Settings(BaseSettings):
 
     database_url: str
 
+    # Used for both indexing and searching the knowledge base. Changing the model means
+    # changing EMBEDDING_DIMENSIONS in app/embeddings.py too, plus a migration and a re-ingest.
+    embedding_model: str = "nomic-embed-text"
+    ollama_base_url: str = "http://localhost:11434"
+
 
 settings = Settings()

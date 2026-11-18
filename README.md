@@ -64,9 +64,9 @@ Reactivate the virtual environment every time you open a new terminal.
 Make sure Docker Desktop is running, then from `backend/`:
 
 ```bash
-docker compose up -d --wait        # start PostgreSQL + PostGIS on localhost:5432
-alembic upgrade head               # create the tables
-python -m app.initial_data         # load the seed data from data/seed/
+docker compose up -d --build --wait  # start PostgreSQL + PostGIS + pgvector on localhost:5432
+alembic upgrade head                # create the tables
+python -m app.initial_data          # load the seed data from data/seed/
 ```
 
 The database keeps its data between restarts. Stop it with `docker compose stop` and start it again with `docker compose up -d`.
@@ -187,12 +187,41 @@ All commands run from `backend/` with the virtual environment active.
 4. Apply it: `alembic upgrade head`
 5. Update the seed CSVs if columns changed
 
+### Campus knowledge base
+
+The AI assistant answers questions like "how do I add Husky Dollars?" from text files in `backend/data/knowledge/`. Each file is split into chunks, turned into embeddings, and stored in the `campus_documents` table. `search_campus_info(query)` in `app/knowledge.py` finds the closest chunks and is meant to be added to the agent as a tool.
+
+Embeddings come from [Ollama](https://ollama.com) running on your machine, using the model in `EMBEDDING_MODEL` in `backend/.env` (`nomic-embed-text`). The same model is used for loading and searching. One-time setup, then load the files:
+
+```bash
+ollama pull nomic-embed-text
+python -m app.ingest_knowledge     # rerun any time you add or edit a file
+```
+
+Running `python -m app.initial_data` empties `campus_documents` too, because its rows link to buildings. Run the ingest again after seeding.
+
+**Adding a file:** start it with a short header, a blank line, then a `#` title and the text. `building_id` is optional, and `last_updated` is the date you last checked the text against the source.
+
+```
+source_url: https://huskycard.northeastern.edu/print-allowance
+last_updated: 2026-11-18
+building_id: 1
+
+# Printing and the print allowance
+
+Every active student gets...
+```
+
+Only put facts in these files that come from the linked page, since the assistant repeats them to students.
+
 ### Troubleshooting
 
 - **`docker: command not found`:** Docker Desktop's command-line tools aren't on your PATH. In Docker Desktop, open Settings → Advanced and choose to install them, or on macOS run `sudo ln -sf /Applications/Docker.app/Contents/Resources/bin/docker /usr/local/bin/docker`.
 - **`role "campus" does not exist` or `password authentication failed`:** another PostgreSQL install on your computer is using port 5432, so you're connecting to it instead of Docker. Check with `lsof -iTCP:5432 -sTCP:LISTEN` (macOS/Linux). Either stop it (for Homebrew: `brew services stop postgresql@14`, using your version), or set `DB_PORT=5433` in `backend/.env`, change the port in `DATABASE_URL` to `5433`, and run `docker compose up -d` again.
 - **`/health/db` returns 503:** the database isn't running. Start Docker Desktop, then `docker compose up -d --wait`.
 - **Apple Silicon Macs:** the PostGIS image is Intel-only and runs through emulation. It works, just a little slower to start.
+- **`extension "vector" is not available`:** your database container was built before pgvector was added. Run `docker compose up -d --build --wait`. Your data is kept.
+- **`Can't reach Ollama` when ingesting:** start the Ollama app (or run `ollama serve`), then try again.
 
 ## Tests and Linting
 
