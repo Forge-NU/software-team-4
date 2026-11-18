@@ -16,6 +16,8 @@ class Building(BaseModel):
     latitude: float | None = None
     longitude: float | None = None
     number_of_floors: int | None = None
+    # External IDs of the building's categories, for example CAT_BUILDING_ACADEMIC.
+    categories: list[str] = []
 
 
 class BuildingEntrance(BaseModel):

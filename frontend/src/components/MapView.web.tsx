@@ -9,7 +9,7 @@ import {
   LOCATE_ZOOM, RING_SCALE_AT_ZOOM_22, USER_ACCURACY_LAYER, USER_DOT_LAYER, USER_LOCATION_COLOR,
   USER_LOCATION_SOURCE, userLocationOverlay, type UserPosition,
 } from "@/map/user-location";
-import { pinColorExpression, pinsToGeoJSON, PLACE_LAYER, PLACE_SELECTED_LAYER, PLACE_SOURCE, type PlacePin } from "@/map/place-pins";
+import { pinsToGeoJSON, PLACE_LAYER, PLACE_SELECTED_LAYER, PLACE_SOURCE, type PlacePin } from "@/map/place-pins";
 
 import {
   ARRIVAL_CAMERA_PADDING, ARRIVAL_MAX_ZOOM, ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
@@ -221,7 +221,7 @@ export function MapView(props: CampusMapProps) {
             filter: ["==", ["get", "pin_id"], ""],
             paint: { "circle-radius": 12, "circle-color": "#ffffff", "circle-stroke-color": "#292D38", "circle-stroke-width": 2 } });
           instance.addLayer({ id: PLACE_LAYER, source: PLACE_SOURCE, type: "circle",
-            paint: { "circle-radius": 7, "circle-color": pinColorExpression(),
+            paint: { "circle-radius": 7, "circle-color": ["get", "color"],
               "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
           instance.addLayer({ id: ARRIVAL_HIGHLIGHT_LAYER, source: "campus-entrances", type: "circle",
             filter: ["==", ["get", "entrance_id"], ""], paint: ARRIVAL_HIGHLIGHT_PAINT });

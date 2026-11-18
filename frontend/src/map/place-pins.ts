@@ -4,6 +4,7 @@ import type { FeatureCollection, Point } from "geojson";
 
 import type { CampusEvent } from "@/api/events";
 import type { ApiBathroom, ApiBuilding, ApiDiningLocation } from "@/api/places";
+import { pinColor } from "./map-filters";
 
 export type PinCategory = "building" | "dining" | "resource" | "event";
 
@@ -11,7 +12,10 @@ export type PlacePin = {
   /** Unique across categories, for example "dining-3". */
   id: string;
   category: PinCategory;
-  /** dining: "dining_dollars" or "dining"; resource: "restroom"; event: the event category; building: null. */
+  /**
+   * building: "residential", "academic", "study_space" or null when its type isn't known;
+   * dining: "dining_dollars" or "dining"; resource: "restroom"; event: the event category.
+   */
   subtype: string | null;
   name: string;
   latitude: number;
@@ -20,13 +24,6 @@ export type PlacePin = {
   /** Short lines shown when the pin is tapped. Empty values are left out. */
   details: string[];
 };
-
-export const PIN_CATEGORIES: { key: PinCategory; label: string; color: string }[] = [
-  { key: "building", label: "Buildings", color: "#5B6475" },
-  { key: "dining", label: "Dining", color: "#E07A1F" },
-  { key: "resource", label: "Restrooms", color: "#0F8A7E" },
-  { key: "event", label: "Events", color: "#C8102E" },
-];
 
 export const PLACE_SOURCE = "campus-places";
 export const PLACE_LAYER = "campus-place-pins";
@@ -54,6 +51,18 @@ function floorLabel(floor: number | null) {
   return floor < 0 ? `Basement ${-floor}` : floor === 0 ? "Ground floor" : `Floor ${floor}`;
 }
 
+// Building categories from /buildings, most specific first. A building shows under its first match.
+const BUILDING_TYPES: [externalId: string, subtype: string][] = [
+  ["CAT_BUILDING_RESIDENTIAL", "residential"],
+  ["CAT_BUILDING_ACADEMIC", "academic"],
+  ["CAT_STUDY_SPACE", "study_space"],
+];
+
+function buildingType(building: ApiBuilding) {
+  const categories = building.categories ?? [];
+  return BUILDING_TYPES.find(([externalId]) => categories.includes(externalId))?.[1] ?? null;
+}
+
 export function indexBuildings(buildings: ApiBuilding[]): BuildingIndex {
   return new Map(buildings.map((building) => [building.building_id, building]));
 }
@@ -63,7 +72,7 @@ export function buildingPins(buildings: ApiBuilding[]): PlacePin[] {
     const point = validPoint(building.latitude, building.longitude);
     if (!point) return [];
     return [{
-      id: `building-${building.building_id}`, category: "building", subtype: null, name: building.name,
+      id: `building-${building.building_id}`, category: "building", subtype: buildingType(building), name: building.name,
       ...point, building_id: building.building_id,
       details: compact([building.abbreviation, building.address,
         building.number_of_floors ? `${building.number_of_floors} floors` : null]),
@@ -135,7 +144,7 @@ const METERS_PER_DEGREE_LATITUDE = 111_320;
  * small ring around it so each one can be seen and tapped; the pin's own
  * latitude/longitude stay as the endpoint returned them.
  */
-export function pinsToGeoJSON(pins: PlacePin[]): FeatureCollection<Point, { pin_id: string; category: PinCategory }> {
+export function pinsToGeoJSON(pins: PlacePin[]): FeatureCollection<Point, { pin_id: string; color: string }> {
   const stacks = new Map<string, PlacePin[]>();
   for (const pin of pins) {
     const key = `${pin.longitude.toFixed(6)},${pin.latitude.toFixed(6)}`;
@@ -152,18 +161,8 @@ export function pinsToGeoJSON(pins: PlacePin[]): FeatureCollection<Point, { pin_
       return {
         type: "Feature" as const, id: pin.id,
         geometry: { type: "Point" as const, coordinates: [pin.longitude + longitudeOffset, pin.latitude + latitudeOffset] },
-        properties: { pin_id: pin.id, category: pin.category },
+        properties: { pin_id: pin.id, color: pinColor(pin) },
       };
     })),
   };
 }
-
-const color = (key: PinCategory) => PIN_CATEGORIES.find((category) => category.key === key)!.color;
-
-/** MapLibre expression that colors each pin by category. */
-export const pinColorExpression = (): ["match", ["get", "category"],
-  string, string, string, string, string, string, string, string, string] => [
-  "match", ["get", "category"],
-  "building", color("building"), "dining", color("dining"), "resource", color("resource"), "event", color("event"),
-  "#5B6475",
-];
