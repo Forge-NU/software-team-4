@@ -14,7 +14,7 @@ A Northeastern-specific campus navigation app for new and returning students. Be
 
 **Planned**
 
-- **Hosting:** AWS
+- **Hosting:** AWS, managed with Terraform (see [infra/README.md](infra/README.md))
 - **Routing:** GraphHopper (outdoor), with tunnel routing to be finalized
 - **Map display:** MapLibre
 
@@ -25,6 +25,7 @@ campus-nav/
 ├── frontend/     React Native app (Expo)
 ├── backend/      FastAPI server
 │   └── graphhopper/   Local routing server (jar + config)
+├── infra/        AWS infrastructure as code (Terraform)
 ├── .gitignore
 └── README.md
 ```

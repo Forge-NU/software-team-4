@@ -1,0 +1,42 @@
+name: Terraform
+
+# Runs on every pull request (not only ones that touch infra/) so this check can
+# safely be made required in branch protection later. It takes well under a minute.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: fmt and validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [infra, infra/bootstrap]
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+
+      - name: terraform fmt
+        run: terraform fmt -check -diff
+
+      # -backend=false skips the S3 backend, so no AWS credentials are needed.
+      # -lockfile=readonly fails if .terraform.lock.hcl is missing or out of date.
+      - name: terraform init
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: terraform validate
+        run: terraform validate
