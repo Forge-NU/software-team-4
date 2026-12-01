@@ -1,6 +1,6 @@
 // Reconciles the native Map/Camera component introduced in Shashank's PR #12.
 import { Camera, GeoJSONSource, Images, Layer, Map, ViewAnnotation, type CameraRef, type MapProps, type MapRef } from "@maplibre/maplibre-react-native";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Image, StyleSheet, View } from "react-native";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 import { fitRouteCamera, routeOverlay, routeLineColor, indoorConnectorFilter, INDOOR_CONNECTOR_COLOR,
@@ -36,6 +36,8 @@ export function MapView({
   const handledRecenter = useRef(0);
   const [loaded, setLoaded] = useState(false);
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
+  // Rebuilt only when the pins change, not on every location fix or session frame.
+  const placesGeoJSON = useMemo(() => pinsToGeoJSON(places ?? []), [places]);
   const selection = destinationFocus ?? frame?.selection;
 
   // Recenter once per locate tap, as soon as both the map and a fix are ready.
@@ -123,7 +125,7 @@ export function MapView({
         <GeoJSONSource id="campus-illustrations" data={frame?.overlays.illustrations ?? EMPTY_LINES}>
           <Layer id="campus-illustration-lines" type="line" paint={{ "line-color": indoorRouting ? "#777777" : "#0877bb", "line-width": 3, "line-dasharray": [2, 2] }} />
         </GeoJSONSource>
-        <GeoJSONSource id={PLACE_SOURCE} data={pinsToGeoJSON(places ?? [])}
+        <GeoJSONSource id={PLACE_SOURCE} data={placesGeoJSON}
           onPress={(event) => {
             event.stopPropagation();
             const id = event.nativeEvent.features[0]?.properties?.pin_id;
