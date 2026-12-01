@@ -152,6 +152,7 @@ export default function CampusMapScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        <MapFilterList />
         <View style={styles.mapCard}>
           <View style={styles.map}>
             <MapView frame={mapSession.frame} route={null} destinationFocus={null}
@@ -209,7 +210,7 @@ export default function CampusMapScreen() {
               </View>)}
             </View> : !places.loading && places.failed.length < Object.keys(LOAD_LABELS).length
               ? <Text style={styles.mapStatus} testID="no-places">
-              {nothingSelected ? "No categories selected. Choose one under Explore campus to show places."
+              {nothingSelected ? "No categories selected. Choose one above the map to show places."
                 : "No places match these filters."}
             </Text> : null}
             <Text style={styles.mapStatus} testID="map-session-status">
@@ -246,8 +247,6 @@ export default function CampusMapScreen() {
               </View> : null}
           </View>
         </View>
-
-        <MapFilterList />
       </ScrollView>
     </View>
   );
