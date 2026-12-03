@@ -11,6 +11,8 @@ export type ApiBuilding = {
   latitude: number | null;
   longitude: number | null;
   number_of_floors: number | null;
+  /** Category external IDs, for example "CAT_BUILDING_ACADEMIC". */
+  categories: string[];
 };
 
 export type ApiDiningLocation = {

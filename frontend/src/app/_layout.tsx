@@ -2,6 +2,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+import { MapFiltersProvider } from "@/state/map-filters";
 import { SessionProvider, useSession } from "@/state/session";
 
 // Keep the splash screen up until we know if there's a saved session.
@@ -34,7 +35,9 @@ function RootStack() {
 export default function RootLayout() {
   return (
     <SessionProvider>
-      <RootStack />
+      <MapFiltersProvider>
+        <RootStack />
+      </MapFiltersProvider>
     </SessionProvider>
   );
 }
