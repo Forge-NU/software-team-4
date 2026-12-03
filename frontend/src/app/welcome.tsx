@@ -5,6 +5,8 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 import { colors } from "@/constants/colors";
 import { useSession } from "@/state/session";
 
+import Logo from "../components/Logo";
+
 export default function Welcome() {
   const { continueAsGuest } = useSession();
   const [loading, setLoading] = useState(false);
@@ -25,6 +27,7 @@ export default function Welcome() {
     <View style={styles.screen}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={styles.card}>
+        <Logo />
         <Text style={styles.title}>Welcome</Text>
 
         <Pressable
