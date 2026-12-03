@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from geoalchemy2.shape import to_shape
 from sqlalchemy import Select, or_, select
 from sqlalchemy.orm import selectinload
 
@@ -26,11 +27,18 @@ def restrooms_query() -> Select[tuple[Place]]:
     return (
         select(Place)
         .where(Place.place_id.in_(restroom_places))
-        .options(selectinload(Place.categories))
+        .options(selectinload(Place.categories), selectinload(Place.building))
     )
 
 
 def to_bathroom(place: Place) -> Bathroom:
+    # Most restrooms have no point of their own yet, so the map falls back to the building's.
+    location = (
+        place.location
+        if place.location is not None
+        else (place.building.location if place.building is not None else None)
+    )
+    point = to_shape(location) if location is not None else None
     return Bathroom(
         id=place.place_id,
         building_id=place.building_id,
@@ -43,6 +51,8 @@ def to_bathroom(place: Place) -> Bathroom:
         is_gender_neutral=any(
             c.external_id == GENDER_NEUTRAL for c in place.categories
         ),
+        latitude=point.y if point is not None else None,
+        longitude=point.x if point is not None else None,
     )
 
 

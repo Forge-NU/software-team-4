@@ -1,35 +1,4 @@
-import Constants from "expo-constants";
-import * as Device from "expo-device";
-import { Platform } from "react-native";
-
-const API_PORT = 8000;
-
-// localhost is the development machine only for web and the iOS simulator.
-// An Android emulator reaches it through 10.0.2.2, and a phone reaches it
-// through the same host Metro is using. EXPO_PUBLIC_API_URL overrides this.
-function defaultApiUrl() {
-  const configured = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "");
-  if (configured) return configured;
-
-  if (Platform.OS === "web") {
-    if (typeof window !== "undefined") {
-      return `${window.location.protocol}//${window.location.hostname}:${API_PORT}`;
-    }
-    return `http://localhost:${API_PORT}`;
-  }
-
-  if (Platform.OS === "android" && !Device.isDevice) {
-    return `http://10.0.2.2:${API_PORT}`;
-  }
-
-  const host = Constants.expoConfig?.hostUri?.split(":")[0];
-  if (host && host !== "localhost" && host !== "127.0.0.1") {
-    return `http://${host}:${API_PORT}`;
-  }
-  return `http://localhost:${API_PORT}`;
-}
-
-const API_URL = defaultApiUrl();
+import { API_URL } from "./client";
 
 export type User = {
   id: string;

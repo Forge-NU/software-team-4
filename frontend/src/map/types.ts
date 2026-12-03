@@ -1,4 +1,5 @@
 import type { Feature, FeatureCollection, Geometry, LineString, Point } from "geojson";
+import type { PlacePin } from "./place-pins";
 import type { UserPosition } from "./user-location";
 import type { WalkingRoute } from "./walking-route";
 import campusBaseStyle from "./campus-base-style.json";
@@ -55,6 +56,10 @@ export type CampusMapProps = {
   userLocation: UserPosition | null;
   /** Incremented by the locate button; the map recenters once a fix is available. */
   recenterRequest: number;
+  /** Building, dining, restroom and event pins from the backend. */
+  places?: PlacePin[];
+  selectedPlaceId?: string | null;
+  onSelectPlace?: (pin: PlacePin) => void;
   active: boolean;
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;

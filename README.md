@@ -152,7 +152,18 @@ node scripts/map-cli.mjs /enterances Hayden_Hall
 
 ### 5. Connect the frontend to the backend
 
-Set `EXPO_PUBLIC_API_URL` in `frontend/.env` based on how you're testing:
+The app reads all campus data from the backend. Nothing in `frontend/` calls Airtable. Airtable is only a source for the import tooling in `tools/campus-inventory/`, which loads the database. The Map tab's pins come from these endpoints:
+
+| Pins       | Endpoint     | Where the pin goes                                       |
+| ---------- | ------------ | -------------------------------------------------------- |
+| Buildings  | `/buildings` | the building's latitude/longitude                        |
+| Dining     | `/dining`    | the dining location's latitude/longitude                 |
+| Restrooms  | `/bathrooms` | the restroom's own point, or its building's if it has none |
+| Events     | `/events`    | the event's building (events without a building aren't shown) |
+
+Requests go through `frontend/src/api/client.ts`. `frontend/src/map/place-pins.ts` is the only file that turns responses into map pins. If one endpoint fails, the other categories still show, and the map offers a Retry.
+
+You usually don't need to set anything: the app picks a backend address that works for web, the iOS simulator and the Android emulator. To override it, set `EXPO_PUBLIC_API_URL` in `frontend/.env`:
 
 | Testing on       | Value                                    |
 | ---------------- | ---------------------------------------- |

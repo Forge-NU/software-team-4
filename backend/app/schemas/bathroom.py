@@ -14,3 +14,6 @@ class Bathroom(BaseModel):
     is_accessible: bool | None  # null = nobody has checked yet
     # True when the place is linked to the Gender-neutral restrooms category.
     is_gender_neutral: bool
+    # The restroom's own point, or its building's when it has none. Null when neither is known.
+    latitude: float | None = None
+    longitude: float | None = None

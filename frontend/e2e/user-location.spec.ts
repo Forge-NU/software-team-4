@@ -1,9 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
+import { GUEST_SESSION, mockApi } from "./mock-api";
+
 // A point on Centennial Common, inside the campus basemap.
 const CENTENNIAL_COMMON = { latitude: 42.33735, longitude: -71.08920, accuracy: 12 };
 
 async function openMap(page: Page) {
+  // Guest sign-in goes through Supabase, so it is faked like in onboarding.spec.ts.
+  await mockApi(page, "/auth/guest", 200, GUEST_SESSION);
   await page.goto("/welcome");
   await expect(async () => {
     await page.getByTestId("guest-button").click();

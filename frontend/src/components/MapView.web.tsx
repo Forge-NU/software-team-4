@@ -9,6 +9,7 @@ import {
   LOCATE_ZOOM, RING_SCALE_AT_ZOOM_22, USER_ACCURACY_LAYER, USER_DOT_LAYER, USER_LOCATION_COLOR,
   USER_LOCATION_SOURCE, userLocationOverlay, type UserPosition,
 } from "@/map/user-location";
+import { pinColorExpression, pinsToGeoJSON, PLACE_LAYER, PLACE_SELECTED_LAYER, PLACE_SOURCE, type PlacePin } from "@/map/place-pins";
 
 import {
   ARRIVAL_CAMERA_PADDING, ARRIVAL_MAX_ZOOM, ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
@@ -54,6 +55,8 @@ export function MapView(props: CampusMapProps) {
       let fittedRoute: WalkingRoute | null = null;
       let overlayRoute: WalkingRoute | null | undefined;
       let overlayUser: UserPosition | null | undefined;
+      let overlayPlaces: PlacePin[] | undefined;
+      let highlightedPlace: string | null | undefined;
       let startMarker: Marker | null = null;
       let displayedStart: CampusMapProps["routeStart"] = null;
       let indoor = false;
@@ -72,6 +75,8 @@ export function MapView(props: CampusMapProps) {
         fittedRoute = null;
         overlayRoute = undefined;
         overlayUser = undefined;
+        overlayPlaces = undefined;
+        highlightedPlace = undefined;
         indoor = !latest.current.indoorRouting;
         highlightedId = undefined;
         latest.current.onInvalidated();
@@ -84,7 +89,7 @@ export function MapView(props: CampusMapProps) {
       const update = () => {
         if (!ready || disposed) return;
         const { frame, route, destinationFocus, arrivalEntranceId, routeStart, walkingPaths, routeStartDraggable,
-          indoorRouting, userLocation, recenterRequest, active } = latest.current;
+          indoorRouting, userLocation, recenterRequest, places, selectedPlaceId, active } = latest.current;
         if (indoorRouting !== indoor) {
           const style = indoorRouting ? GRAY_CAMPUS_STYLE : CAMPUS_STYLE;
           for (const layer of style.layers) {
@@ -139,6 +144,14 @@ export function MapView(props: CampusMapProps) {
         if (route !== overlayRoute) {
           (instance.getSource("campus-route") as GeoJSONSource).setData(routeOverlay(route));
           overlayRoute = route;
+        }
+        if (places !== overlayPlaces) {
+          (instance.getSource(PLACE_SOURCE) as GeoJSONSource).setData(pinsToGeoJSON(places ?? []));
+          overlayPlaces = places;
+        }
+        if ((selectedPlaceId ?? null) !== highlightedPlace) {
+          instance.setFilter(PLACE_SELECTED_LAYER, ["==", ["get", "pin_id"], selectedPlaceId ?? ""]);
+          highlightedPlace = selectedPlaceId ?? null;
         }
         if (userLocation !== overlayUser) {
           (instance.getSource(USER_LOCATION_SOURCE) as GeoJSONSource).setData(userLocationOverlay(userLocation));
@@ -195,7 +208,7 @@ export function MapView(props: CampusMapProps) {
             instance.addImage(id, loaded.data);
           }
           if (disposed) return;
-          for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", "campus-entrances", "campus-route", USER_LOCATION_SOURCE]) {
+          for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", PLACE_SOURCE, "campus-entrances", "campus-route", USER_LOCATION_SOURCE]) {
             instance.addSource(id, { type: "geojson", data: EMPTY_LINES });
           }
           instance.addLayer({ id: "campus-surface-lines", source: "campus-surface", type: "line",
@@ -204,6 +217,12 @@ export function MapView(props: CampusMapProps) {
             paint: { "line-color": "#ad398f", "line-width": 3 } });
           instance.addLayer({ id: "campus-illustration-lines", source: "campus-illustrations", type: "line",
             paint: { "line-color": "#0877bb", "line-width": 3, "line-dasharray": [2, 2] } });
+          instance.addLayer({ id: PLACE_SELECTED_LAYER, source: PLACE_SOURCE, type: "circle",
+            filter: ["==", ["get", "pin_id"], ""],
+            paint: { "circle-radius": 12, "circle-color": "#ffffff", "circle-stroke-color": "#292D38", "circle-stroke-width": 2 } });
+          instance.addLayer({ id: PLACE_LAYER, source: PLACE_SOURCE, type: "circle",
+            paint: { "circle-radius": 7, "circle-color": pinColorExpression(),
+              "circle-stroke-color": "#ffffff", "circle-stroke-width": 2 } });
           instance.addLayer({ id: ARRIVAL_HIGHLIGHT_LAYER, source: "campus-entrances", type: "circle",
             filter: ["==", ["get", "entrance_id"], ""], paint: ARRIVAL_HIGHLIGHT_PAINT });
           instance.addLayer({ id: UNKNOWN_ENTRANCE_LAYER, source: "campus-entrances", type: "circle",
@@ -238,8 +257,9 @@ export function MapView(props: CampusMapProps) {
             paint: { "circle-radius": 7, "circle-color": USER_LOCATION_COLOR,
               "circle-stroke-color": "#ffffff", "circle-stroke-width": 2.5 } });
           const entranceLayers = [ENTRANCE_LAYER, UNKNOWN_ENTRANCE_LAYER];
-          instance.on("mouseenter", entranceLayers, () => { instance.getCanvas().style.cursor = "pointer"; });
-          instance.on("mouseleave", entranceLayers, () => { instance.getCanvas().style.cursor = ""; });
+          const tappableLayers = [...entranceLayers, PLACE_LAYER];
+          instance.on("mouseenter", tappableLayers, () => { instance.getCanvas().style.cursor = "pointer"; });
+          instance.on("mouseleave", tappableLayers, () => { instance.getCanvas().style.cursor = ""; });
           instance.on("click", (event) => {
             const { destinationFocus, frame, onSelect } = latest.current;
             const { x, y } = event.point;
@@ -248,7 +268,10 @@ export function MapView(props: CampusMapProps) {
               ? instance.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], layers)
               : instance.queryRenderedFeatures(event.point, layers);
             const entrance = closestEntrance(destinationFocus ?? frame?.selection, hits, [event.lngLat.lng, event.lngLat.lat]);
-            if (entrance) onSelect(entrance);
+            if (entrance) { onSelect(entrance); return; }
+            const [place] = instance.queryRenderedFeatures([[x - 6, y - 6], [x + 6, y + 6]], { layers: [PLACE_LAYER] });
+            const pin = latest.current.places?.find((candidate) => candidate.id === place?.properties.pin_id);
+            if (pin) latest.current.onSelectPlace?.(pin);
           });
           ready = true;
           latest.current.onError(null);
