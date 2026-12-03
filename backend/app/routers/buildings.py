@@ -5,6 +5,7 @@ from sqlalchemy.dialects.postgresql import aggregate_order_by
 from app import models
 from app.core.db import DbSession
 from app.models.associations import building_categories, entrance_buildings
+from app.models.opening_hours import opening_hours_column
 from app.schemas.building import Building, BuildingEntrance
 
 router = APIRouter(prefix="/buildings", tags=["buildings"])
@@ -19,6 +20,7 @@ BUILDING_COLUMNS = (
     func.ST_Y(models.Building.location).label("latitude"),
     func.ST_X(models.Building.location).label("longitude"),
     models.Building.number_of_floors,
+    opening_hours_column(models.OpeningHours.building_id, models.Building.building_id),
 )
 
 
