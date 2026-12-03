@@ -268,10 +268,14 @@ export function MapView(props: CampusMapProps) {
               ? instance.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], layers)
               : instance.queryRenderedFeatures(event.point, layers);
             const entrance = closestEntrance(destinationFocus ?? frame?.selection, hits, [event.lngLat.lng, event.lngLat.lat]);
-            if (entrance) { onSelect(entrance); return; }
+            if (entrance) {
+              latest.current.onSelectPlace?.(null);
+              onSelect(entrance);
+              return;
+            }
             const [place] = instance.queryRenderedFeatures([[x - 6, y - 6], [x + 6, y + 6]], { layers: [PLACE_LAYER] });
             const pin = latest.current.places?.find((candidate) => candidate.id === place?.properties.pin_id);
-            if (pin) latest.current.onSelectPlace?.(pin);
+            latest.current.onSelectPlace?.(pin ?? null);
           });
           ready = true;
           latest.current.onError(null);
