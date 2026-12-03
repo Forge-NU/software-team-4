@@ -4,6 +4,7 @@ import {
   ActivityIndicator,
   Image,
   Linking,
+  PanResponder,
   Platform,
   Pressable,
   ScrollView,
@@ -70,9 +71,15 @@ function listLabels(categories: PinCategory[]) {
 
 function PlaceDetail({ pin, onClose }: { pin: PlacePin; onClose: () => void }) {
   const category = filterFor(pin) ?? { label: "Building", color: "#5B6475" };
+  const swipe = PanResponder.create({
+    onMoveShouldSetPanResponder: (_, { dx, dy }) => dy > 8 && dy > Math.abs(dx),
+    onPanResponderRelease: (_, { dy }) => {
+      if (dy > 40) onClose();
+    },
+  });
   return (
     <View style={styles.placeDetail} testID="place-detail">
-      <View style={styles.placeDetailHeader}>
+      <View style={styles.placeDetailHeader} {...swipe.panHandlers}>
         <View style={{ flex: 1 }}>
           <Text style={[styles.placeDetailCategory, { color: category.color }]}>{category.label}</Text>
           <Text style={styles.placeDetailName}>{pin.name}</Text>
@@ -81,7 +88,11 @@ function PlaceDetail({ pin, onClose }: { pin: PlacePin; onClose: () => void }) {
           <Text style={styles.locationBannerDismiss}>✕</Text>
         </Pressable>
       </View>
-      {pin.details.map((line) => <Text key={line} style={styles.mapSource}>{line}</Text>)}
+      {pin.details.length ? (
+        <ScrollView key={pin.id} style={styles.placeDetailBody} nestedScrollEnabled>
+          {pin.details.map((line, index) => <Text key={index} style={styles.mapSource}>{line}</Text>)}
+        </ScrollView>
+      ) : null}
     </View>
   );
 }
@@ -288,6 +299,7 @@ const styles = StyleSheet.create({
   placesStatus: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10 },
   placesStatusText: { color: "#6D7484", fontSize: 12 },
   placeDetail: { backgroundColor: "#F3F4F7", marginHorizontal: 12, marginTop: 10, padding: 12, borderRadius: 10 },
+  placeDetailBody: { maxHeight: 160 },
   placeDetailHeader: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginBottom: 2 },
   placeDetailCategory: { fontSize: 11, fontWeight: "700", textTransform: "uppercase" },
   placeDetailName: { color: "#292D38", fontSize: 15, fontWeight: "700", marginTop: 2 },
