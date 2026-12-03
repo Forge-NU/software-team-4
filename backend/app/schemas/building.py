@@ -5,6 +5,12 @@ from pydantic import BaseModel
 ApproachType = Literal["unknown", "level", "ramp", "steps", "mixed"]
 
 
+class OpeningWindow(BaseModel):
+    day_of_week: int
+    opens_at: int
+    closes_at: int
+
+
 class Building(BaseModel):
     """Matches the BUILDINGS table."""
 
@@ -16,6 +22,7 @@ class Building(BaseModel):
     latitude: float | None = None
     longitude: float | None = None
     number_of_floors: int | None = None
+    opening_hours: list[OpeningWindow] | None = None
     # External IDs of the building's categories, for example CAT_BUILDING_ACADEMIC.
     categories: list[str] = []
 
