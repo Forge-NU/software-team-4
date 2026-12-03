@@ -3,7 +3,7 @@
 import type { FeatureCollection, Point } from "geojson";
 
 import type { CampusEvent } from "@/api/events";
-import type { ApiBathroom, ApiBuilding, ApiDiningLocation } from "@/api/places";
+import type { ApiBathroom, ApiBuilding, ApiDiningLocation, OpeningWindow } from "@/api/places";
 import { pinColor } from "./map-filters";
 
 export type PinCategory = "building" | "dining" | "resource" | "event";
@@ -67,6 +67,25 @@ export function indexBuildings(buildings: ApiBuilding[]): BuildingIndex {
   return new Map(buildings.map((building) => [building.building_id, building]));
 }
 
+const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const SECONDS_PER_DAY = 86_400;
+
+function clockTime(seconds: number) {
+  const hours = Math.floor(seconds / 3600) % 24;
+  const minutes = Math.floor(seconds / 60) % 60;
+  return `${hours % 12 || 12}:${String(minutes).padStart(2, "0")} ${hours < 12 ? "AM" : "PM"}`;
+}
+
+function hoursRows(windows?: OpeningWindow[] | null) {
+  if (!windows?.length) return [];
+  return ["Hours (Boston time)", ...windows.map(({ day_of_week, opens_at, closes_at }) => {
+    const day = WEEKDAYS[day_of_week];
+    if (opens_at === 0 && closes_at === SECONDS_PER_DAY) return `${day}: Open 24 hours`;
+    const nextDay = closes_at >= SECONDS_PER_DAY ? " (next day)" : "";
+    return `${day}: ${clockTime(opens_at)} to ${clockTime(closes_at)}${nextDay}`;
+  })];
+}
+
 // Detail rows use the loaded records, ordered by place category.
 const PIN_DETAIL_ROWS = {
   building: (building: ApiBuilding) => compact([
@@ -75,12 +94,14 @@ const PIN_DETAIL_ROWS = {
     building.number_of_floors == null ? null
       : building.number_of_floors === 1 ? "1 floor" : `${building.number_of_floors} floors`,
     building.description,
+    ...hoursRows(building.opening_hours),
   ]),
   dining: (place: ApiDiningLocation) => compact([
-    place.accepts_dining_dollars === true ? "Accepts Dining Dollars"
-      : place.accepts_dining_dollars === false ? "Does not accept Dining Dollars" : null,
-    place.accepts_husky_dollars === true ? "Accepts Husky Dollars"
-      : place.accepts_husky_dollars === false ? "Does not accept Husky Dollars" : null,
+    place.building_name,
+    place.address,
+    place.accepts_dining_dollars && "Accepts Dining Dollars",
+    place.accepts_husky_dollars && "Accepts Husky Dollars",
+    ...hoursRows(place.opening_hours),
   ]),
   resource: (bathroom: ApiBathroom, building?: ApiBuilding) => compact([
     building?.name,
@@ -118,7 +139,7 @@ export function diningPins(dining: ApiDiningLocation[]): PlacePin[] {
     return [{
       id: `dining-${place.dining_id}`, category: "dining",
       subtype: place.accepts_dining_dollars ? "dining_dollars" : "dining", name: place.name,
-      ...point, building_id: null,
+      ...point, building_id: place.building_id ?? null,
       details: PIN_DETAIL_ROWS.dining(place),
     }];
   });
