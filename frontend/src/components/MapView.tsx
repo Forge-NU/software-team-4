@@ -108,6 +108,7 @@ export function MapView({
       <Map
         ref={map} mapStyle={indoorRouting ? grayStyle : baseStyle} style={styles.map} testID="campus-map"
         attribution={false} logo={false}
+        onPress={() => onSelectPlace?.(null)}
         compass compassPosition={{ top: 6, right: 6 }} androidView="texture"
         onWillStartLoadingMap={() => { setLoaded(false); onInvalidated(); }}
         onDidFinishLoadingMap={() => { setLoaded(true); onError(null); }}
@@ -142,7 +143,10 @@ export function MapView({
             event.stopPropagation();
             const { features, lngLat } = event.nativeEvent;
             const entrance = closestEntrance(selection, features, lngLat);
-            if (entrance) onSelect(entrance);
+            if (entrance) {
+              onSelectPlace?.(null);
+              onSelect(entrance);
+            }
           }}>
           <Layer id={ARRIVAL_HIGHLIGHT_LAYER} type="circle"
             filter={["==", ["get", "entrance_id"], arrivalEntranceId]}
