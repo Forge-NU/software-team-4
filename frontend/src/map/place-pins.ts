@@ -67,6 +67,38 @@ export function indexBuildings(buildings: ApiBuilding[]): BuildingIndex {
   return new Map(buildings.map((building) => [building.building_id, building]));
 }
 
+// Detail rows use the loaded records, ordered by place category.
+const PIN_DETAIL_ROWS = {
+  building: (building: ApiBuilding) => compact([
+    building.abbreviation,
+    building.address,
+    building.number_of_floors == null ? null
+      : building.number_of_floors === 1 ? "1 floor" : `${building.number_of_floors} floors`,
+    building.description,
+  ]),
+  dining: (place: ApiDiningLocation) => compact([
+    place.accepts_dining_dollars === true ? "Accepts Dining Dollars"
+      : place.accepts_dining_dollars === false ? "Does not accept Dining Dollars" : null,
+    place.accepts_husky_dollars === true ? "Accepts Husky Dollars"
+      : place.accepts_husky_dollars === false ? "Does not accept Husky Dollars" : null,
+  ]),
+  resource: (bathroom: ApiBathroom, building?: ApiBuilding) => compact([
+    building?.name,
+    "Restroom",
+    floorLabel(bathroom.floor),
+    bathroom.room_number && `Room ${bathroom.room_number}`,
+    bathroom.description,
+    bathroom.is_gender_neutral && "Gender-neutral",
+    bathroom.is_accessible === true && "Accessible",
+    bathroom.availability_note,
+  ]),
+  event: (event: CampusEvent, building?: ApiBuilding) => compact([
+    building?.name,
+    eventTime(event.start_time),
+    event.location_name === building?.name ? null : event.location_name,
+  ]),
+};
+
 export function buildingPins(buildings: ApiBuilding[]): PlacePin[] {
   return buildings.flatMap((building) => {
     const point = validPoint(building.latitude, building.longitude);
@@ -74,8 +106,7 @@ export function buildingPins(buildings: ApiBuilding[]): PlacePin[] {
     return [{
       id: `building-${building.building_id}`, category: "building", subtype: buildingType(building), name: building.name,
       ...point, building_id: building.building_id,
-      details: compact([building.abbreviation, building.address,
-        building.number_of_floors ? `${building.number_of_floors} floors` : null]),
+      details: PIN_DETAIL_ROWS.building(building),
     }];
   });
 }
@@ -88,10 +119,7 @@ export function diningPins(dining: ApiDiningLocation[]): PlacePin[] {
       id: `dining-${place.dining_id}`, category: "dining",
       subtype: place.accepts_dining_dollars ? "dining_dollars" : "dining", name: place.name,
       ...point, building_id: null,
-      details: compact([
-        place.accepts_dining_dollars && "Accepts Dining Dollars",
-        place.accepts_husky_dollars && "Accepts Husky Dollars",
-      ]),
+      details: PIN_DETAIL_ROWS.dining(place),
     }];
   });
 }
@@ -108,13 +136,7 @@ export function bathroomPins(bathrooms: ApiBathroom[], buildings: BuildingIndex)
     return [{
       id: `resource-${bathroom.id}`, category: "resource", subtype: "restroom", name: bathroom.name,
       ...point, building_id: bathroom.building_id,
-      details: compact([
-        building?.name,
-        [floorLabel(bathroom.floor), bathroom.room_number && `Room ${bathroom.room_number}`].filter(Boolean).join(" · "),
-        bathroom.is_gender_neutral && "Gender-neutral",
-        bathroom.is_accessible === true && "Accessible",
-        bathroom.availability_note,
-      ]),
+      details: PIN_DETAIL_ROWS.resource(bathroom, building),
     }];
   });
 }
@@ -133,7 +155,7 @@ export function eventPins(events: CampusEvent[], buildings: BuildingIndex): Plac
     return [{
       id: `event-${event.id}`, category: "event", subtype: event.category, name: event.title,
       ...point, building_id: event.building_id,
-      details: compact([eventTime(event.start_time), event.location_name]),
+      details: PIN_DETAIL_ROWS.event(event, event.building_id === null ? undefined : buildings.get(event.building_id)),
     }];
   });
 }
