@@ -59,7 +59,7 @@ export type CampusMapProps = {
   /** Building, dining, restroom and event pins from the backend. */
   places?: PlacePin[];
   selectedPlaceId?: string | null;
-  onSelectPlace?: (pin: PlacePin) => void;
+  onSelectPlace?: (pin: PlacePin | null) => void;
   active: boolean;
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;
