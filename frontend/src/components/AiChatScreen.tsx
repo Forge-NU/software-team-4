@@ -159,7 +159,7 @@ export function AiChatView({
       >
         <View style={styles.panel}>
           <Text style={styles.title} accessibilityRole="header">
-            Ask AI
+            Ask
           </Text>
 
           <FlatList

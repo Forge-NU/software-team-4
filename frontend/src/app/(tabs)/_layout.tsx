@@ -67,10 +67,27 @@ export default function TabLayout() {
       <Tabs.Screen
         name="ai"
         options={{
-          title: "AI",
+          title: "Ask",
           tabBarIcon: ({ color, size }) => (
             <SymbolView
               name={{ ios: "sparkles", android: "auto_awesome", web: "auto_awesome" }}
+              size={size}
+              tintColor={color}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color, size }) => (
+            <SymbolView
+              name={{
+                ios: "person.crop.circle.fill",
+                android: "account_circle",
+                web: "account_circle",
+              }}
               size={size}
               tintColor={color}
             />

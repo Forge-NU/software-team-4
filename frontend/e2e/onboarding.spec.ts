@@ -1,10 +1,19 @@
 import { expect, test } from "@playwright/test";
 
+import { GUEST_SESSION, mockApi } from "./mock-api";
+
 test("welcome screen shows the three buttons", async ({ page }) => {
   await page.goto("/welcome", { waitUntil: "networkidle" });
   await expect(page.getByRole("button", { name: "Sign In" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Create Account" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Continue as Guest" })).toBeVisible();
+});
+
+test("HuskyNav logo shows on welcome, sign-in and create-account", async ({ page }) => {
+  for (const path of ["/welcome", "/sign-in", "/create-account"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await expect(page.getByRole("img", { name: "HuskyNav logo" })).toBeVisible();
+  }
 });
 
 test("empty submit shows errors on sign-in and create-account", async ({ page }) => {
@@ -36,6 +45,7 @@ test("opening / on a fresh load shows the welcome screen", async ({ page }) => {
 });
 
 test("Continue as Guest shows the map screen", async ({ page }) => {
+  await mockApi(page, "/auth/guest", 200, GUEST_SESSION);
   await page.goto("/welcome", { waitUntil: "networkidle" });
   await expect(async () => {
     await page.getByTestId("guest-button").click();

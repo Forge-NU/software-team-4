@@ -10,9 +10,11 @@ A Northeastern-specific campus navigation app for new and returning students. Be
 
 - **Frontend:** React Native (Expo, TypeScript, Expo Router)
 - **Backend:** Python, FastAPI
-  **Planned**
+- **Database:** PostgreSQL with PostGIS (local, via Docker), SQLAlchemy + Alembic
+
+**Planned**
+
 - **Hosting:** AWS
-- **Database:** PostgreSQL with PostGIS
 - **Routing:** GraphHopper (outdoor), with tunnel routing to be finalized
 - **Map display:** MapLibre
 
@@ -32,8 +34,9 @@ campus-nav/
 - Git
 - Node.js (current LTS)
 - Python 3.12
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (runs the local database)
 - Java 17 or newer and osmium-tool (for the GraphHopper routing server)
-- Expo Go on your phone, or an iOS Simulator / Android Emulator
+- A native development build on your phone/simulator, or a browser for the Expo web target
 
 ## Getting Started
 
@@ -51,12 +54,32 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env               # Windows: copy .env.example .env
+```
+
+Reactivate the virtual environment every time you open a new terminal.
+
+### 3. Database setup
+
+Make sure Docker Desktop is running, then from `backend/`:
+
+```bash
+docker compose up -d --wait        # start PostgreSQL + PostGIS on localhost:5432
+alembic upgrade head               # create the tables
+python -m app.initial_data         # load the seed data from data/seed/
+```
+
+The database keeps its data between restarts. Stop it with `docker compose stop` and start it again with `docker compose up -d`.
+
+### 4. Run the backend
+
+```bash
 fastapi dev app/main.py --host 0.0.0.0
 ```
 
 - API runs at `http://localhost:8000`
 - Interactive API docs: `http://localhost:8000/docs`
-- Reactivate the virtual environment every time you open a new terminal
+- Database check: `http://localhost:8000/health/db` should return the PostGIS version
 
 ### 3. GraphHopper setup (routing server)
 
@@ -110,15 +133,39 @@ In a separate terminal:
 ```bash
 cd frontend
 npm install
-cp .env.example .env
-npx expo start
+npx expo start --web
 ```
 
-Scan the QR code with Expo Go, or press `i` (iOS Simulator) or `a` (Android Emulator).
+For native maps, create a development build with `npx expo run:android` or
+`npx expo run:ios` (macOS). MapLibre includes native code and requires that build.
+
+### Terminal-controlled map
+
+The separate terminal can select Richards/Hayden entrances in the running Map
+tab. Follow [the setup and command guide](docs/map-cli.md) for the API, native
+device addresses, source snapshot, acknowledgement behavior and verification.
+
+```bash
+node scripts/map-cli.mjs /entrances Richards_Hall
+node scripts/map-cli.mjs /enterances Hayden_Hall
+```
 
 ### 5. Connect the frontend to the backend
 
-Set `EXPO_PUBLIC_API_URL` in `frontend/.env` based on how you're testing:
+The app reads all campus data from the backend. Nothing in `frontend/` calls Airtable. Airtable is only a source for the import tooling in `tools/campus-inventory/`, which loads the database. The Map tab's pins come from these endpoints:
+
+| Pins       | Endpoint     | Where the pin goes                                       |
+| ---------- | ------------ | -------------------------------------------------------- |
+| Buildings  | `/buildings` | the building's latitude/longitude                        |
+| Dining     | `/dining`    | the dining location's latitude/longitude                 |
+| Restrooms  | `/bathrooms` | the restroom's own point, or its building's if it has none |
+| Events     | `/events`    | the event's building (events without a building aren't shown) |
+
+The Explore campus checkboxes only choose which of the loaded pins are drawn; they don't refetch. `frontend/src/map/map-filters.ts` defines each filter and its pin color. Dormitories, Academic buildings and Study spaces come from each building's categories in `/buildings` (`CAT_BUILDING_RESIDENTIAL`, `CAT_BUILDING_ACADEMIC`, `CAT_STUDY_SPACE`, linked in `backend/data/seed/building_categories.csv`). A building with none of these doesn't get a pin.
+
+Requests go through `frontend/src/api/client.ts`. `frontend/src/map/place-pins.ts` is the only file that turns responses into map pins. If one endpoint fails, the other categories still show, and the map offers a Retry.
+
+You usually don't need to set anything: the app picks a backend address that works for web, the iOS simulator and the Android emulator. To override it, set `EXPO_PUBLIC_API_URL` in `frontend/.env`:
 
 | Testing on       | Value                                    |
 | ---------------- | ---------------------------------------- |
@@ -129,6 +176,36 @@ Set `EXPO_PUBLIC_API_URL` in `frontend/.env` based on how you're testing:
 Restart `npx expo start` after changing `.env`.
 
 **Campus Wi-Fi note:** university networks often block devices from reaching each other. If your phone can't reach the backend, use a simulator or connect both devices to a phone hotspot.
+
+## Working with the Database
+
+All commands run from `backend/` with the virtual environment active.
+
+| Task | Command |
+| --- | --- |
+| Open a SQL shell | `docker compose exec db psql -U campus -d campus_nav` |
+| Reload seed data after editing the CSVs | `python -m app.initial_data` |
+| Reset everything (deletes all data) | `docker compose down -v`, then rerun the three commands in [Database setup](#3-database-setup) |
+| See the current migration | `alembic current` |
+
+**Schema diagram:** see [docs/database-schema.md](docs/database-schema.md) for every table, its columns and how the tables link.
+
+**Seed data** lives in `backend/data/seed/`, one CSV per table. Keep the header row as is: columns match the database, except locations are written as separate `latitude` and `longitude` columns. Every row needs its ID, since other files refer to rows by ID. `entrance_buildings.csv` links each entrance to the buildings it serves, one row per pair. Opening hours in `opening_hours.csv` are seconds after midnight, Boston time, with 0 for Monday. Seeding replaces everything in those tables, so anything added to the database by hand is removed. It only runs against a database on your own machine.
+
+**Changing the schema:**
+
+1. Edit or add a model in `app/models/` (new models must also be imported in `app/models/__init__.py`)
+2. Generate a migration: `alembic revision --autogenerate -m "short description"`
+3. Read the new file in `app/alembic/versions/` and check it does what you expect
+4. Apply it: `alembic upgrade head`
+5. Update the seed CSVs if columns changed
+
+### Troubleshooting
+
+- **`docker: command not found`:** Docker Desktop's command-line tools aren't on your PATH. In Docker Desktop, open Settings → Advanced and choose to install them, or on macOS run `sudo ln -sf /Applications/Docker.app/Contents/Resources/bin/docker /usr/local/bin/docker`.
+- **`role "campus" does not exist` or `password authentication failed`:** another PostgreSQL install on your computer is using port 5432, so you're connecting to it instead of Docker. Check with `lsof -iTCP:5432 -sTCP:LISTEN` (macOS/Linux). Either stop it (for Homebrew: `brew services stop postgresql@14`, using your version), or set `DB_PORT=5433` in `backend/.env`, change the port in `DATABASE_URL` to `5433`, and run `docker compose up -d` again.
+- **`/health/db` returns 503:** the database isn't running. Start Docker Desktop, then `docker compose up -d --wait`.
+- **Apple Silicon Macs:** the PostGIS image is Intel-only and runs through emulation. It works, just a little slower to start.
 
 ## Tests and Linting
 

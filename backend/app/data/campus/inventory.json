@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "service": "airtable",
+    "baseId": "applLK74FDRZecuGt",
+    "transport": "codex-connector",
+    "fetchStartedAt": "2026-10-28T21:46:02.607Z",
+    "fetchCompletedAt": "2026-10-28T21:46:03.554Z",
+    "atomic": false
+  },
+  "inventoryVersion": "sha256:c6df93c133d5df919709d265f512da767f17689a2fe5b4c5b791b7f4e6983349",
+  "buildings": [
+    {
+      "building_id": "BLDG_HAYDEN",
+      "name": "Hayden Hall",
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.088547,
+      "latitude": 42.339264
+    },
+    {
+      "building_id": "BLDG_IV",
+      "name": "International Village",
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.08924016,
+      "latitude": 42.33510233
+    },
+    {
+      "building_id": "BLDG_RICHARDS",
+      "name": "Richards Hall",
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.088767,
+      "latitude": 42.339922
+    },
+    {
+      "building_id": "BLDG_SNELL",
+      "name": "Snell Library",
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.08798018,
+      "latitude": 42.33837667
+    }
+  ],
+  "entrances": [
+    {
+      "entrance_id": "ENT_HAYDEN_01",
+      "name": "Hayden_Hall_Enterance_1",
+      "approach_type": "steps",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "ready",
+      "verification_status": "user_reported",
+      "longitude": -71.0884307295,
+      "latitude": 42.3395833821
+    },
+    {
+      "entrance_id": "ENT_HAYDEN_02",
+      "name": "Hayden_Hall_Enterance_2",
+      "approach_type": "steps",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "ready",
+      "verification_status": "user_reported",
+      "longitude": -71.0881445975,
+      "latitude": 42.339205098
+    },
+    {
+      "entrance_id": "ENT_HAYDEN_03",
+      "name": "Hayden_Hall_Enterance_3",
+      "approach_type": "steps",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.0886473,
+      "latitude": 42.3392227
+    },
+    {
+      "entrance_id": "ENT_HAYDEN_RICHARDS_02",
+      "name": "Hayden_Richards_Hall_Enterance_2",
+      "approach_type": "ramp",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "ready",
+      "verification_status": "user_reported",
+      "longitude": -71.0884345932,
+      "latitude": 42.3398034077
+    },
+    {
+      "entrance_id": "ENT_IV_REG_01",
+      "name": "Regular entrance 1",
+      "approach_type": null,
+      "step_free_status": null,
+      "entry_use": "general",
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.08895556,
+      "latitude": 42.3355
+    },
+    {
+      "entrance_id": "ENT_IV_REG_02",
+      "name": "Regular entrance 2",
+      "approach_type": null,
+      "step_free_status": null,
+      "entry_use": "general",
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.08978333,
+      "latitude": 42.33511667
+    },
+    {
+      "entrance_id": "ENT_RICHARDS_01",
+      "name": "Richards_Hall_Enterance_1",
+      "approach_type": "steps",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "ready",
+      "verification_status": "user_reported",
+      "longitude": -71.0886507,
+      "latitude": 42.3399576
+    },
+    {
+      "entrance_id": "ENT_RICHARDS_02",
+      "name": "Richards_Hall_Enterance_2",
+      "approach_type": "steps",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "ready",
+      "verification_status": "user_reported",
+      "longitude": -71.0891668983,
+      "latitude": 42.3399576497
+    },
+    {
+      "entrance_id": "ENT_RICHARDS_03",
+      "name": "Richards_Hall_Enterance_3",
+      "approach_type": "steps",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "ready",
+      "verification_status": "user_reported",
+      "longitude": -71.0889150559,
+      "latitude": 42.3396284927
+    },
+    {
+      "entrance_id": "ENT_RICHARDS_HAYDEN_ACCESS_01",
+      "name": "Hayden_Richards_Hall_Enterance_1",
+      "approach_type": "steps",
+      "step_free_status": null,
+      "entry_use": null,
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.0884725,
+      "latitude": 42.3396433
+    },
+    {
+      "entrance_id": "ENT_SNELL_ACCESS_01",
+      "name": "Accessibility entrance",
+      "approach_type": null,
+      "step_free_status": null,
+      "entry_use": "general",
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.08804167,
+      "latitude": 42.33879722
+    },
+    {
+      "entrance_id": "ENT_SNELL_REG_01",
+      "name": "Regular entrance 1",
+      "approach_type": null,
+      "step_free_status": null,
+      "entry_use": "general",
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.08829167,
+      "latitude": 42.33865833
+    },
+    {
+      "entrance_id": "ENT_SNELL_REG_02",
+      "name": "Regular entrance 2",
+      "approach_type": null,
+      "step_free_status": null,
+      "entry_use": "general",
+      "access_rule": null,
+      "operational_status": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "longitude": -71.08833889,
+      "latitude": 42.33823889
+    }
+  ],
+  "entrance_building_access": [
+    {
+      "entrance_building_access_id": "EBA_HAYDEN_01_HAYDEN",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_HAYDEN",
+      "entrance_id": "ENT_HAYDEN_01"
+    },
+    {
+      "entrance_building_access_id": "EBA_HAYDEN_02_HAYDEN",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_HAYDEN",
+      "entrance_id": "ENT_HAYDEN_02"
+    },
+    {
+      "entrance_building_access_id": "EBA_HAYDEN_03_HAYDEN",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_HAYDEN",
+      "entrance_id": "ENT_HAYDEN_03"
+    },
+    {
+      "entrance_building_access_id": "EBA_HAYDEN_RICHARDS_02_HAYDEN",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_HAYDEN",
+      "entrance_id": "ENT_HAYDEN_RICHARDS_02"
+    },
+    {
+      "entrance_building_access_id": "EBA_HAYDEN_RICHARDS_02_RICHARDS",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_RICHARDS",
+      "entrance_id": "ENT_HAYDEN_RICHARDS_02"
+    },
+    {
+      "entrance_building_access_id": "EBA_IV_REG_01_IV",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_IV",
+      "entrance_id": "ENT_IV_REG_01"
+    },
+    {
+      "entrance_building_access_id": "EBA_IV_REG_02_IV",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_IV",
+      "entrance_id": "ENT_IV_REG_02"
+    },
+    {
+      "entrance_building_access_id": "EBA_RICHARDS_01_RICHARDS",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_RICHARDS",
+      "entrance_id": "ENT_RICHARDS_01"
+    },
+    {
+      "entrance_building_access_id": "EBA_RICHARDS_02_RICHARDS",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_RICHARDS",
+      "entrance_id": "ENT_RICHARDS_02"
+    },
+    {
+      "entrance_building_access_id": "EBA_RICHARDS_03_RICHARDS",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_RICHARDS",
+      "entrance_id": "ENT_RICHARDS_03"
+    },
+    {
+      "entrance_building_access_id": "EBA_RICHARDS_HAYDEN_ACCESS_01_HAYDEN",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_HAYDEN",
+      "entrance_id": "ENT_RICHARDS_HAYDEN_ACCESS_01"
+    },
+    {
+      "entrance_building_access_id": "EBA_RICHARDS_HAYDEN_ACCESS_01_RICHARDS",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_RICHARDS",
+      "entrance_id": "ENT_RICHARDS_HAYDEN_ACCESS_01"
+    },
+    {
+      "entrance_building_access_id": "EBA_SNELL_ACCESS_01_SNELL",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_SNELL",
+      "entrance_id": "ENT_SNELL_ACCESS_01"
+    },
+    {
+      "entrance_building_access_id": "EBA_SNELL_REG_01_SNELL",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_SNELL",
+      "entrance_id": "ENT_SNELL_REG_01"
+    },
+    {
+      "entrance_building_access_id": "EBA_SNELL_REG_02_SNELL",
+      "access_rule": null,
+      "availability_note": null,
+      "record_state": "draft",
+      "verification_status": "user_reported",
+      "building_id": "BLDG_SNELL",
+      "entrance_id": "ENT_SNELL_REG_02"
+    }
+  ],
+  "omitted": [],
+  "warnings": [],
+  "counts": {
+    "buildings": 4,
+    "entrances": 13,
+    "entrance_building_access": 15,
+    "located_entrances": 13,
+    "omitted_entrances": 0
+  }
+}

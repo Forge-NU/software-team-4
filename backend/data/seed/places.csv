@@ -1,0 +1,9 @@
+place_id,external_id,record_state,building_id,name,description,floor,room_number,availability_note,is_accessible,latitude,longitude,source,last_verified_at
+1,,,1,Snell Library Lower Level Restroom,Down the hall from the Digital Media Commons,-1,B12,,true,,,placeholder,
+2,,,1,Snell Library First Floor Restroom,Past the circulation desk on the left,1,104,,true,,,placeholder,
+3,,,1,Snell Library Second Floor Restroom,Near the east stairwell,2,214,,false,,,placeholder,
+4,,,2,Curry Student Center First Floor Restroom,Next to the dining area,1,120,,true,,,placeholder,
+5,,,2,Curry Student Center Second Floor Restroom,Across from the student organization offices,2,230,,true,,,placeholder,
+6,,,3,Richards Hall First Floor Restroom,Just inside the Quad entrance,1,105,,false,,,placeholder,
+7,,,4,ISEC Third Floor Restroom,Near the main elevators,3,310,,true,,,placeholder,
+8,,,1,Snell Library First Floor Family Restroom,Beside the first floor elevators,1,108,,true,,,placeholder,
