@@ -206,6 +206,33 @@ test("place details show stored dining hours and close on a map background tap",
   await expect(detail).toHaveCount(0);
 });
 
+test("place details open the route page with that place filled in", async ({ page }) => {
+  for (const path of ["/buildings", "/bathrooms", "/events"]) await mockApi(page, path, 200, []);
+  await mockApi(page, "/dining", 200, [{
+    dining_id: 1,
+    name: "Test Cafe",
+    building_id: 42,
+    building_name: "Test Hall",
+    address: "100 Test Avenue",
+    latitude: CAMPUS_CENTER.latitude,
+    longitude: CAMPUS_CENTER.longitude,
+    accepts_husky_dollars: true,
+    accepts_dining_dollars: false,
+    opening_hours: [],
+  }]);
+  await openLoadedMap(page);
+
+  const detail = page.getByTestId("place-detail");
+  await expect(async () => {
+    const { x, y } = await pixelFor(page, CAMPUS_CENTER.longitude, CAMPUS_CENTER.latitude);
+    await page.mouse.click(x, y);
+    await expect(detail).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+
+  await detail.getByRole("button", { name: "Get directions to Test Hall" }).click();
+  await expect(page.getByRole("textbox", { name: "To" })).toHaveValue("Test Hall");
+});
+
 test("one failing endpoint leaves the other categories on the map", async ({ page }) => {
   await mockApi(page, "/dining", 500, { detail: "boom" });
   await openMap(page);

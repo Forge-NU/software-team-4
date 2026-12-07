@@ -23,6 +23,8 @@ export type PlacePin = {
   building_id: number | null;
   /** Short lines shown when the pin is tapped. Empty values are left out. */
   details: string[];
+  /** Building or place name the Route screen should fill in as the destination. */
+  routeTo: string;
 };
 
 export const PLACE_SOURCE = "campus-places";
@@ -128,6 +130,7 @@ export function buildingPins(buildings: ApiBuilding[]): PlacePin[] {
       id: `building-${building.building_id}`, category: "building", subtype: buildingType(building), name: building.name,
       ...point, building_id: building.building_id,
       details: PIN_DETAIL_ROWS.building(building),
+      routeTo: building.name,
     }];
   });
 }
@@ -141,6 +144,7 @@ export function diningPins(dining: ApiDiningLocation[]): PlacePin[] {
       subtype: place.accepts_dining_dollars ? "dining_dollars" : "dining", name: place.name,
       ...point, building_id: place.building_id ?? null,
       details: PIN_DETAIL_ROWS.dining(place),
+      routeTo: place.building_name?.trim() || place.name,
     }];
   });
 }
@@ -158,6 +162,7 @@ export function bathroomPins(bathrooms: ApiBathroom[], buildings: BuildingIndex)
       id: `resource-${bathroom.id}`, category: "resource", subtype: "restroom", name: bathroom.name,
       ...point, building_id: bathroom.building_id,
       details: PIN_DETAIL_ROWS.resource(bathroom, building),
+      routeTo: building?.name ?? bathroom.name,
     }];
   });
 }
@@ -173,10 +178,12 @@ export function eventPins(events: CampusEvent[], buildings: BuildingIndex): Plac
   return events.flatMap((event) => {
     const point = buildingPoint(buildings, event.building_id);
     if (!point) return [];
+    const building = event.building_id === null ? undefined : buildings.get(event.building_id);
     return [{
       id: `event-${event.id}`, category: "event", subtype: event.category, name: event.title,
       ...point, building_id: event.building_id,
-      details: PIN_DETAIL_ROWS.event(event, event.building_id === null ? undefined : buildings.get(event.building_id)),
+      details: PIN_DETAIL_ROWS.event(event, building),
+      routeTo: building?.name ?? event.location_name ?? event.title,
     }];
   });
 }

@@ -50,6 +50,8 @@ export type CampusMapProps = {
   arrivalEntranceId: string;
   routeStart: [number, number] | null;
   walkingPaths: FeatureCollection<LineString> | null;
+  /** The Map tab leaves this off. Walking geometry belongs on the Route screen. */
+  showWalkingNetwork?: boolean;
   routeStartDraggable: boolean;
   indoorRouting: boolean;
   onMoveRouteStart: (coordinate: [number, number]) => void;
