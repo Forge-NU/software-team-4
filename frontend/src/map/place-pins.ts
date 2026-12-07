@@ -21,6 +21,8 @@ export type PlacePin = {
   latitude: number;
   longitude: number;
   building_id: number | null;
+  /** Name filled into the Route screen. A building name when the place has one. */
+  routeTo: string;
   /** Short lines shown when the pin is tapped. Empty values are left out. */
   details: string[];
 };
@@ -73,7 +75,7 @@ export function buildingPins(buildings: ApiBuilding[]): PlacePin[] {
     if (!point) return [];
     return [{
       id: `building-${building.building_id}`, category: "building", subtype: buildingType(building), name: building.name,
-      ...point, building_id: building.building_id,
+      ...point, building_id: building.building_id, routeTo: building.name,
       details: compact([building.abbreviation, building.address,
         building.number_of_floors ? `${building.number_of_floors} floors` : null]),
     }];
@@ -87,7 +89,7 @@ export function diningPins(dining: ApiDiningLocation[]): PlacePin[] {
     return [{
       id: `dining-${place.dining_id}`, category: "dining",
       subtype: place.accepts_dining_dollars ? "dining_dollars" : "dining", name: place.name,
-      ...point, building_id: null,
+      ...point, building_id: null, routeTo: place.name,
       details: compact([
         place.accepts_dining_dollars && "Accepts Dining Dollars",
         place.accepts_husky_dollars && "Accepts Husky Dollars",
@@ -107,7 +109,7 @@ export function bathroomPins(bathrooms: ApiBathroom[], buildings: BuildingIndex)
     const building = bathroom.building_id === null ? undefined : buildings.get(bathroom.building_id);
     return [{
       id: `resource-${bathroom.id}`, category: "resource", subtype: "restroom", name: bathroom.name,
-      ...point, building_id: bathroom.building_id,
+      ...point, building_id: bathroom.building_id, routeTo: building?.name ?? bathroom.name,
       details: compact([
         building?.name,
         [floorLabel(bathroom.floor), bathroom.room_number && `Room ${bathroom.room_number}`].filter(Boolean).join(" · "),
@@ -130,9 +132,11 @@ export function eventPins(events: CampusEvent[], buildings: BuildingIndex): Plac
   return events.flatMap((event) => {
     const point = buildingPoint(buildings, event.building_id);
     if (!point) return [];
+    const building = event.building_id === null ? undefined : buildings.get(event.building_id);
     return [{
       id: `event-${event.id}`, category: "event", subtype: event.category, name: event.title,
       ...point, building_id: event.building_id,
+      routeTo: building?.name ?? event.location_name ?? event.title,
       details: compact([eventTime(event.start_time), event.location_name]),
     }];
   });

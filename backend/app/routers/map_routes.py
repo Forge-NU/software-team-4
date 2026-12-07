@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from psycopg.rows import dict_row
 
 from app.campus_inventory import building_selection, campus_data
+from app.core.config import settings
 from app.campus_routing import (
     ENTRANCE_POINT_JOIN,
     PilotError,
@@ -23,7 +24,7 @@ router = APIRouter(prefix="/map/pilot-route", tags=["map routing pilot"])
 
 
 def pilot_db() -> Iterator[psycopg.Connection]:
-    dsn = os.environ.get("FORGE_ROUTING_DSN")
+    dsn = os.environ.get("FORGE_ROUTING_DSN") or settings.forge_routing_dsn
     if not dsn:
         raise HTTPException(503, "Walking routes are unavailable.")
     try:
@@ -69,6 +70,47 @@ def list_entrances(db: PilotDb):
     return [{"id": door["id"], "name": door["name"]} for door in routable_entrances(db)]
 
 
+def saved_destinations(db: psycopg.Connection, doors_by_building: dict[str, set[str]]):
+    """Destinations loaded with the walking graph, when that table exists."""
+    table = db.execute(
+        "SELECT to_regclass('forge_routing_pilot.destinations') AS name"
+    ).fetchone()
+    if not table["name"] or not doors_by_building:
+        return None
+    rows = db.execute(
+        """SELECT id, building_id, name, kind, longitude, latitude
+           FROM forge_routing_pilot.destinations
+           WHERE building_id = ANY(%s)
+           ORDER BY name, id""",
+        (list(doors_by_building),),
+    ).fetchall()
+    if not rows:
+        return None
+    buildings = []
+    places = []
+    for row in rows:
+        if row["kind"] == "place":
+            places.append(
+                {
+                    "id": row["id"],
+                    "name": row["name"],
+                    "building_id": row["building_id"],
+                    "kind": "place",
+                }
+            )
+        else:
+            buildings.append(
+                {
+                    "id": row["id"],
+                    "name": row["name"],
+                    "building_id": row["building_id"],
+                    "center": [row["longitude"], row["latitude"]],
+                    "kind": "building",
+                }
+            )
+    return buildings, places
+
+
 @router.get("/options")
 def route_options(db: PilotDb):
     db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
@@ -97,29 +139,33 @@ def route_options(db: PilotDb):
     }
     portals = tunnel_options(db)
     tunnel_buildings = {portal["building_id"] for portal in portals}
-    buildings = [
-        {
-            "id": building["building_id"],
-            "name": building["name"],
-            "building_id": building["building_id"],
-            "center": [building["longitude"], building["latitude"]],
-            "kind": "building",
-        }
-        for building in inventory["buildings"]
-        if building["building_id"] in building_maps
-        or building["building_id"] in tunnel_buildings
-    ]
-    places = [
-        {
-            "id": place["place_id"],
-            "name": place["name"],
-            "building_id": place["building_id"],
-            "kind": "place",
-        }
-        for place in data["places"]
-        if place["building_id"] in building_maps
-        or place["building_id"] in tunnel_buildings
-    ]
+    listed = saved_destinations(db, doors_by_building)
+    if listed is None:
+        buildings = [
+            {
+                "id": building["building_id"],
+                "name": building["name"],
+                "building_id": building["building_id"],
+                "center": [building["longitude"], building["latitude"]],
+                "kind": "building",
+            }
+            for building in inventory["buildings"]
+            if building["building_id"] in building_maps
+            or building["building_id"] in tunnel_buildings
+        ]
+        places = [
+            {
+                "id": place["place_id"],
+                "name": place["name"],
+                "building_id": place["building_id"],
+                "kind": "place",
+            }
+            for place in data["places"]
+            if place["building_id"] in building_maps
+            or place["building_id"] in tunnel_buildings
+        ]
+    else:
+        buildings, places = listed
     return {
         "entrances": entrances,
         "building_maps": building_maps,

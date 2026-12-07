@@ -67,7 +67,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="ai"
         options={{
-          title: "AI",
+          title: "Ask",
           tabBarIcon: ({ color, size }) => (
             <SymbolView
               name={{ ios: "sparkles", android: "auto_awesome", web: "auto_awesome" }}

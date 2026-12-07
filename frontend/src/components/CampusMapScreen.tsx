@@ -1,5 +1,6 @@
+import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import {
   ActivityIndicator,
   Image,
@@ -22,10 +23,10 @@ import type { PinCategory, PlacePin } from "@/map/place-pins";
 import { usePlacePins } from "@/map/usePlacePins";
 import type { Entrance } from "@/map/types";
 import { entranceLabel } from "@/map/walking-route";
-import { getRouteData, pointParams, type RouteStartState, type StartPoint } from "@/map/walking-route-data";
 import MapFilterList from "@/components/MapFilterList";
-import WalkingRouteControls from "@/components/WalkingRouteControls";
 import { useMapFilters } from "@/state/map-filters";
+
+const noop = () => {};
 
 function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
   status: LocationStatus;
@@ -82,6 +83,14 @@ function PlaceDetail({ pin, onClose }: { pin: PlacePin; onClose: () => void }) {
         </Pressable>
       </View>
       {pin.details.map((line) => <Text key={line} style={styles.mapSource}>{line}</Text>)}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Get directions to ${pin.routeTo}`}
+        onPress={() => router.push({ pathname: "/route", params: { to: pin.routeTo } })}
+        style={styles.directionsButton}
+      >
+        <Text style={styles.directionsButtonText}>Get directions</Text>
+      </Pressable>
     </View>
   );
 }
@@ -117,33 +126,8 @@ export default function CampusMapScreen() {
       setRequestingLocation(false);
     }
   };
-  const [origin, setOrigin] = useState<RouteStartState>({
-    start: null, walkingPaths: null, snapping: false,
-  });
-  const [startError, setStartError] = useState<string | null>(null);
-  const pendingSnap = useRef(false);
   const [mapError, setMapError] = useState<string | null>(null);
   const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
-  const moveStart = async (coordinate: StartPoint) => {
-    if (!mapSession.apiBase || !origin.start || pendingSnap.current) return;
-    pendingSnap.current = true;
-    const previous = origin.start;
-    setStartError(null);
-    setOrigin((current) => ({ ...current, start: coordinate, snapping: true }));
-    const params = new URLSearchParams(pointParams(coordinate));
-    try {
-      const point = await getRouteData<{ coordinates: StartPoint }>(
-        mapSession.apiBase + "/map/pilot-route/snap?" + params, new AbortController(),
-      );
-      setOrigin((current) => ({ ...current, start: point.coordinates, snapping: false }));
-    } catch (failure) {
-      setStartError(failure instanceof Error && failure.name !== "AbortError"
-        ? failure.message : "Could not place the start pin.");
-      setOrigin((current) => ({ ...current, start: [...previous], snapping: false }));
-    } finally {
-      pendingSnap.current = false;
-    }
-  };
   const selection = mapSession.frame?.selection;
   const currentEntrance = selection?.entrances.features.find((entrance) => entrance.id === selectedEntrance?.id);
   return (
@@ -156,9 +140,9 @@ export default function CampusMapScreen() {
         <View style={styles.mapCard}>
           <View style={styles.map}>
             <MapView frame={mapSession.frame} route={null} destinationFocus={null}
-              arrivalEntranceId="" routeStart={origin.start}
-              walkingPaths={origin.walkingPaths} routeStartDraggable={!origin.snapping} indoorRouting={false}
-              onMoveRouteStart={(coordinate) => void moveStart(coordinate)}
+              arrivalEntranceId="" routeStart={null}
+              walkingPaths={null} showWalkingNetwork={false} routeStartDraggable={false} indoorRouting={false}
+              onMoveRouteStart={noop}
               userLocation={userLocation.location} recenterRequest={recenterRequest} active={mapSession.active}
               places={shown} selectedPlaceId={selectedPlace?.id ?? null} onSelectPlace={setSelectedPlace}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
@@ -188,7 +172,6 @@ export default function CampusMapScreen() {
             </Pressable>
           </View> : null}
           {selectedPlace ? <PlaceDetail pin={selectedPlace} onClose={() => setSelectedPlace(null)} /> : null}
-          <WalkingRouteControls apiBase={mapSession.apiBase} origin={origin} setOrigin={setOrigin} startError={startError} />
           <View style={styles.legend}>
             <Text style={styles.legendTitle} testID="map-selection-title">
               {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}
@@ -290,6 +273,15 @@ const styles = StyleSheet.create({
   placeDetailHeader: { flexDirection: "row", alignItems: "flex-start", gap: 10, marginBottom: 2 },
   placeDetailCategory: { fontSize: 11, fontWeight: "700", textTransform: "uppercase" },
   placeDetailName: { color: "#292D38", fontSize: 15, fontWeight: "700", marginTop: 2 },
+  directionsButton: {
+    alignSelf: "flex-start",
+    backgroundColor: colors.red,
+    borderRadius: 8,
+    marginTop: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  directionsButtonText: { color: colors.white, fontSize: 13, fontWeight: "700" },
   pinLegend: { flexWrap: "wrap", rowGap: 6, columnGap: 14, marginTop: 10 },
   pinSwatch: { width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: "#ffffff",
     boxShadow: "0px 0px 0px 1px rgba(0, 0, 0, 0.15)" },

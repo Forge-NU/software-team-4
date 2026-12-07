@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class Credentials(BaseModel):
@@ -12,6 +12,15 @@ class UserProfile(BaseModel):
     id: str
     email: EmailStr | None = None
     is_anonymous: bool = False
+
+    @field_validator("email", mode="before")
+    @classmethod
+    def blank_email_is_missing(cls, value: object) -> object:
+        # Anonymous Supabase users come back with an empty email string.
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
     user_metadata: dict[str, object] = Field(default_factory=dict)
 
 
