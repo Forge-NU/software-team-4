@@ -16,8 +16,8 @@ export type PlacePinsState = {
 
 /**
  * Loads every map category from the backend once, each request on its own, so
- * one failing endpoint never hides the others. Restrooms and events are placed
- * on their building, so they also count as failed when buildings fail to load.
+ * one failing endpoint never hides the others. Events are placed on their
+ * building, so they also count as failed when buildings fail to load.
  */
 export function usePlacePins(): PlacePinsState {
   const [attempt, setAttempt] = useState(0);
@@ -37,10 +37,9 @@ export function usePlacePins(): PlacePinsState {
       else failed.push("building");
       if (dining.status === "fulfilled") pins.push(...diningPins(dining.value));
       else failed.push("dining");
-      // Restrooms with their own point can still show without buildings.
+      // /bathrooms returns its own coordinates; without buildings the pins just lack the building name.
       if (bathrooms.status === "fulfilled") pins.push(...bathroomPins(bathrooms.value, index));
-      if (bathrooms.status === "rejected" || (buildings.status === "rejected" &&
-        bathrooms.value.some((bathroom) => bathroom.latitude === null))) failed.push("resource");
+      else failed.push("resource");
       if (events.status === "fulfilled" && buildings.status === "fulfilled") pins.push(...eventPins(events.value, index));
       else failed.push("event");
       setResult({ attempt, pins, failed });

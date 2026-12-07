@@ -96,10 +96,13 @@ export function diningPins(dining: ApiDiningLocation[]): PlacePin[] {
   });
 }
 
-/** Restrooms without their own point use their building's; ones with neither are skipped. */
+/**
+ * /bathrooms already falls back to the building's point, so a restroom without
+ * one has no building and is skipped. `buildings` only adds the building name.
+ */
 export function bathroomPins(bathrooms: ApiBathroom[], buildings: BuildingIndex): PlacePin[] {
   return bathrooms.flatMap((bathroom) => {
-    const point = validPoint(bathroom.latitude, bathroom.longitude) ?? buildingPoint(buildings, bathroom.building_id);
+    const point = validPoint(bathroom.latitude, bathroom.longitude);
     if (!point) return [];
     const building = bathroom.building_id === null ? undefined : buildings.get(bathroom.building_id);
     return [{

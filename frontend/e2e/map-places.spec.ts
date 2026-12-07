@@ -60,7 +60,8 @@ async function expectedCounts(request: APIRequestContext) {
     dining: dining.length,
     diningDollars: dining.filter((d) => d.accepts_dining_dollars).length,
     study: placed.filter((b) => typeOf(b) === "CAT_STUDY_SPACE").length,
-    restrooms: bathrooms.filter((b) => b.latitude !== null || placedIds.has(b.building_id ?? -1)).length,
+    // /bathrooms already falls back to the building's point.
+    restrooms: bathrooms.filter((b) => b.latitude !== null).length,
   };
 }
 
@@ -184,6 +185,17 @@ test("one failing endpoint leaves the other categories on the map", async ({ pag
   await error.getByRole("button", { name: "Retry" }).click();
   await expect(error).toHaveCount(0, { timeout: 15_000 });
   await expect(page.getByTestId("pin-count-dining")).toBeVisible();
+});
+
+test("restrooms still show when buildings fail to load", async ({ page }) => {
+  await mockApi(page, "/buildings", 500, { detail: "boom" });
+  await openMap(page);
+
+  const error = page.getByTestId("places-error");
+  // Events need their building, so they fail too; restrooms come with their own coordinates.
+  await expect(error).toContainText("Couldn't load buildings and events", { timeout: 15_000 });
+  await expect(error).not.toContainText("restrooms");
+  await expect(page.getByTestId("pin-count-restrooms")).toBeVisible();
 });
 
 test("every endpoint failing shows one error with retry", async ({ page }) => {
