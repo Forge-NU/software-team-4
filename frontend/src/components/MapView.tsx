@@ -27,7 +27,7 @@ const grayStyle = GRAY_CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 
 export function MapView({
   frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active,
-  routeStart, walkingPaths, routeStartDraggable, indoorRouting, places, selectedPlaceId, onSelectPlace,
+  routeStart, walkingPaths, showWalkingNetwork = true, routeStartDraggable, indoorRouting, places, selectedPlaceId, onSelectPlace,
   onMoveRouteStart, onApplied, onInvalidated, onSelect, onError,
 }: CampusMapProps) {
   const map = useRef<MapRef>(null);
@@ -108,6 +108,7 @@ export function MapView({
       <Map
         ref={map} mapStyle={indoorRouting ? grayStyle : baseStyle} style={styles.map} testID="campus-map"
         attribution={false} logo={false}
+        onPress={() => onSelectPlace?.(null)}
         compass compassPosition={{ top: 6, right: 6 }} androidView="texture"
         onWillStartLoadingMap={() => { setLoaded(false); onInvalidated(); }}
         onDidFinishLoadingMap={() => { setLoaded(true); onError(null); }}
@@ -116,10 +117,10 @@ export function MapView({
       >
         <Camera ref={camera} initialViewState={{ center: CAMPUS_CENTER, zoom: 16 }} maxZoom={21} />
         <Images images={images} />
-        <GeoJSONSource id="campus-surface" data={walkingPaths ?? frame?.overlays.surface_ways ?? EMPTY_LINES}>
+        <GeoJSONSource id="campus-surface" data={showWalkingNetwork ? walkingPaths ?? frame?.overlays.surface_ways ?? EMPTY_LINES : EMPTY_LINES}>
           <Layer id="campus-surface-lines" type="line" paint={{ "line-color": indoorRouting ? "#777777" : "#ad398f", "line-width": 2, "line-opacity": 0.55 }} />
         </GeoJSONSource>
-        <GeoJSONSource id="campus-approaches" data={walkingPaths ? EMPTY_LINES : frame?.overlays.approaches ?? EMPTY_LINES}>
+        <GeoJSONSource id="campus-approaches" data={!showWalkingNetwork || walkingPaths ? EMPTY_LINES : frame?.overlays.approaches ?? EMPTY_LINES}>
           <Layer id="campus-approach-lines" type="line" paint={{ "line-color": indoorRouting ? "#777777" : "#ad398f", "line-width": 3 }} />
         </GeoJSONSource>
         <GeoJSONSource id="campus-illustrations" data={frame?.overlays.illustrations ?? EMPTY_LINES}>
@@ -142,7 +143,10 @@ export function MapView({
             event.stopPropagation();
             const { features, lngLat } = event.nativeEvent;
             const entrance = closestEntrance(selection, features, lngLat);
-            if (entrance) onSelect(entrance);
+            if (entrance) {
+              onSelectPlace?.(null);
+              onSelect(entrance);
+            }
           }}>
           <Layer id={ARRIVAL_HIGHLIGHT_LAYER} type="circle"
             filter={["==", ["get", "entrance_id"], arrivalEntranceId]}

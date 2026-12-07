@@ -2,6 +2,12 @@ import { getJson } from "./client";
 
 // Each type matches a schema in backend/app/schemas/.
 
+export type OpeningWindow = {
+  day_of_week: number;
+  opens_at: number;
+  closes_at: number;
+};
+
 export type ApiBuilding = {
   building_id: number;
   name: string;
@@ -11,12 +17,17 @@ export type ApiBuilding = {
   latitude: number | null;
   longitude: number | null;
   number_of_floors: number | null;
+  opening_hours?: OpeningWindow[] | null;
   /** Category external IDs, for example "CAT_BUILDING_ACADEMIC". */
   categories: string[];
 };
 
 export type ApiDiningLocation = {
   dining_id: number;
+  building_id?: number | null;
+  building_name?: string | null;
+  address?: string | null;
+  opening_hours?: OpeningWindow[] | null;
   name: string;
   latitude: number;
   longitude: number;

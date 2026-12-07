@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { SymbolView } from "expo-symbols";
+import { useEffect, useRef, useState } from "react";
 import {
   Animated,
   FlatList,
@@ -9,8 +10,9 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+
+import { colors } from "@/constants/colors";
 
 export type Suggestion = {
   name: string;
@@ -152,57 +154,56 @@ export function AiChatView({
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-      <KeyboardAvoidingView
+    <KeyboardAvoidingView
+      style={styles.screen}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
+      <FlatList
+        ref={listRef}
         style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <View style={styles.panel}>
-          <Text style={styles.title} accessibilityRole="header">
-            Ask AI
-          </Text>
-
-          <FlatList
-            ref={listRef}
-            style={styles.flex}
-            contentContainerStyle={styles.listContent}
-            data={data}
-            keyExtractor={(m) => m.id}
-            renderItem={renderItem}
-            onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
-            keyboardShouldPersistTaps="handled"
-            ListEmptyComponent={
-              <Text style={styles.emptyText}>
-                Ask where to find things on campus and get quick, ranked picks.
-              </Text>
-            }
-          />
-
-          <View style={styles.composer}>
-            <TextInput
-              style={styles.input}
-              value={input}
-              onChangeText={setInput}
-              placeholder="Ask a follow-up…"
-              placeholderTextColor="#8a8a8a"
-              returnKeyType="send"
-              onSubmitEditing={submit}
-              blurOnSubmit={false}
-              accessibilityLabel="Message"
-            />
-            <Pressable
-              style={[styles.sendBtn, !canSend && styles.sendBtnDisabled]}
-              onPress={submit}
-              disabled={!canSend}
-              accessibilityRole="button"
-              accessibilityLabel="Send message"
-            >
-              <View style={styles.sendIcon} />
-            </Pressable>
+        contentContainerStyle={styles.listContent}
+        data={data}
+        keyExtractor={(m) => m.id}
+        renderItem={renderItem}
+        onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+        keyboardShouldPersistTaps="handled"
+        ListEmptyComponent={
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyTitle}>Ask about campus</Text>
+            <Text style={styles.emptyText}>
+              Ask where to find things on campus and get quick, ranked picks.
+            </Text>
           </View>
-        </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        }
+      />
+
+      <View style={styles.composer}>
+        <TextInput
+          style={styles.input}
+          value={input}
+          onChangeText={setInput}
+          placeholder="Ask a question"
+          placeholderTextColor={colors.gray}
+          returnKeyType="send"
+          onSubmitEditing={submit}
+          blurOnSubmit={false}
+          accessibilityLabel="Message"
+        />
+        <Pressable
+          style={[styles.sendBtn, !canSend && styles.sendBtnDisabled]}
+          onPress={submit}
+          disabled={!canSend}
+          accessibilityRole="button"
+          accessibilityLabel="Send message"
+        >
+          <SymbolView
+            name={{ ios: "arrow.up", android: "arrow_upward", web: "arrow_upward" }}
+            size={18}
+            tintColor={colors.white}
+          />
+        </Pressable>
+      </View>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -229,124 +230,96 @@ export default function AiChatScreen() {
   return <AiChatView messages={messages} pending={pending} onSend={handleSend} onRoute={handleRoute} />;
 }
 
-const INK = '#111111';
-const PAPER = '#ffffff';
-const MUTED = '#6b6b6b';
+const TEXT = "#1E2028";
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  safe: { flex: 1, backgroundColor: '#f4f4f4' },
-
-  panel: {
-    flex: 1,
-    margin: 12,
-    backgroundColor: PAPER,
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 18,
-    overflow: 'hidden',
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: '700',
-    color: INK,
-    paddingHorizontal: 22,
-    paddingTop: 20,
-    paddingBottom: 8,
-  },
+  screen: { flex: 1, backgroundColor: colors.background },
 
   listContent: {
     flexGrow: 1,
-    paddingHorizontal: 22,
-    paddingTop: 12,
+    paddingHorizontal: 16,
+    paddingTop: 16,
     paddingBottom: 16,
-    gap: 14,
+    gap: 12,
   },
-  emptyText: { fontSize: 16, lineHeight: 23, color: MUTED, maxWidth: 280, marginTop: 'auto', marginBottom: 'auto' },
+  emptyCard: {
+    backgroundColor: colors.white,
+    borderRadius: 16,
+    padding: 20,
+    gap: 6,
+  },
+  emptyTitle: { color: colors.red, fontSize: 18, fontWeight: "700" },
+  emptyText: { fontSize: 15, lineHeight: 22, color: colors.gray },
 
-  userRow: { alignItems: 'flex-end' },
+  userRow: { alignItems: "flex-end" },
   bubble: {
-    backgroundColor: INK,
+    backgroundColor: colors.red,
     borderRadius: 16,
     paddingVertical: 12,
     paddingHorizontal: 16,
-    maxWidth: '82%',
+    maxWidth: "82%",
   },
-  bubbleText: { color: PAPER, fontSize: 16, lineHeight: 22 },
+  bubbleText: { color: colors.white, fontSize: 16, lineHeight: 22 },
 
   aiRow: { gap: 10 },
-  replyText: { fontSize: 16, lineHeight: 23, color: INK, maxWidth: 300 },
+  replyText: { fontSize: 16, lineHeight: 23, color: TEXT },
 
-  typing: { flexDirection: 'row', gap: 5, paddingVertical: 8 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: MUTED },
+  typing: { flexDirection: "row", gap: 5, paddingVertical: 8 },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.gray },
 
   card: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 12,
-    borderWidth: 2,
-    borderColor: INK,
     borderRadius: 16,
     padding: 14,
-    backgroundColor: PAPER,
+    backgroundColor: colors.white,
   },
   rank: {
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: INK,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: colors.red,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  rankText: { color: PAPER, fontSize: 13, fontWeight: '700' },
+  rankText: { color: colors.white, fontSize: 13, fontWeight: "700" },
   place: { flex: 1, minWidth: 0 },
-  placeName: { fontSize: 18, fontWeight: '700', color: INK },
-  placeDetail: { fontSize: 14, color: MUTED, marginTop: 2 },
+  placeName: { fontSize: 16, fontWeight: "700", color: TEXT },
+  placeDetail: { fontSize: 13, color: colors.gray, marginTop: 2 },
   routeBtn: {
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 12,
-    paddingVertical: 9,
-    paddingHorizontal: 16,
-    backgroundColor: PAPER,
+    backgroundColor: colors.red,
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
   },
-  routeBtnPressed: { backgroundColor: INK },
-  routeText: { fontSize: 15, fontWeight: '700', color: INK },
-  routeTextPressed: { color: PAPER },
+  routeBtnPressed: { opacity: 0.85 },
+  routeText: { fontSize: 13, fontWeight: "700", color: colors.white },
+  routeTextPressed: { color: colors.white },
 
   composer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginHorizontal: 16,
     marginBottom: 16,
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 999,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.lightGray,
     paddingVertical: 6,
-    paddingLeft: 18,
+    paddingLeft: 14,
     paddingRight: 6,
-    backgroundColor: PAPER,
+    backgroundColor: colors.white,
   },
-  input: { flex: 1, fontSize: 16, color: INK, paddingVertical: 8 },
+  input: { flex: 1, fontSize: 16, color: TEXT, paddingVertical: 8 },
   sendBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: INK,
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.red,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  sendBtnDisabled: { opacity: 0.3 },
-  sendIcon: {
-    marginLeft: 3,
-    width: 0,
-    height: 0,
-    borderTopWidth: 7,
-    borderBottomWidth: 7,
-    borderLeftWidth: 12,
-    borderTopColor: 'transparent',
-    borderBottomColor: 'transparent',
-    borderLeftColor: PAPER,
-  },
+  sendBtnDisabled: { opacity: 0.35 },
 });

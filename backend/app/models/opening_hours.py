@@ -1,6 +1,7 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import CheckConstraint, ForeignKey, Integer, SmallInteger
+from sqlalchemy import CheckConstraint, ForeignKey, Integer, SmallInteger, func, select
+from sqlalchemy.dialects.postgresql import aggregate_order_by
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
@@ -61,4 +62,20 @@ class OpeningHours(Base):
     place: Mapped["Place | None"] = relationship(back_populates="opening_hours")
     dining_location: Mapped["DiningLocation | None"] = relationship(
         back_populates="opening_hours"
+    )
+
+
+def opening_hours_column(owner_column, owner_id):
+    """Return a sorted opening schedule per owner without multiplying result rows."""
+    hours = OpeningHours
+    window = func.json_build_object(
+        "day_of_week", hours.day_of_week,
+        "opens_at", hours.opens_at,
+        "closes_at", hours.closes_at,
+    )
+    return (
+        select(func.json_agg(aggregate_order_by(window, hours.day_of_week, hours.opens_at, hours.closes_at)))
+        .where(owner_column == owner_id)
+        .scalar_subquery()
+        .label("opening_hours")
     )

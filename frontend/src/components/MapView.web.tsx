@@ -88,7 +88,7 @@ export function MapView(props: CampusMapProps) {
       });
       const update = () => {
         if (!ready || disposed) return;
-        const { frame, route, destinationFocus, arrivalEntranceId, routeStart, walkingPaths, routeStartDraggable,
+        const { frame, route, destinationFocus, arrivalEntranceId, routeStart, walkingPaths, showWalkingNetwork = true, routeStartDraggable,
           indoorRouting, userLocation, recenterRequest, places, selectedPlaceId, active } = latest.current;
         if (indoorRouting !== indoor) {
           const style = indoorRouting ? GRAY_CAMPUS_STYLE : CAMPUS_STYLE;
@@ -138,9 +138,9 @@ export function MapView(props: CampusMapProps) {
           instance.setFilter(ARRIVAL_HIGHLIGHT_LAYER, ["==", ["get", "entrance_id"], arrivalEntranceId]);
           highlightedId = arrivalEntranceId;
         }
-        (instance.getSource("campus-approaches") as GeoJSONSource).setData(walkingPaths ? EMPTY_LINES : frame?.overlays.approaches ?? EMPTY_LINES);
+        (instance.getSource("campus-approaches") as GeoJSONSource).setData(!showWalkingNetwork || walkingPaths ? EMPTY_LINES : frame?.overlays.approaches ?? EMPTY_LINES);
         (instance.getSource("campus-illustrations") as GeoJSONSource).setData(frame?.overlays.illustrations ?? EMPTY_LINES);
-        (instance.getSource("campus-surface") as GeoJSONSource).setData(walkingPaths ?? frame?.overlays.surface_ways ?? EMPTY_LINES);
+        (instance.getSource("campus-surface") as GeoJSONSource).setData(showWalkingNetwork ? walkingPaths ?? frame?.overlays.surface_ways ?? EMPTY_LINES : EMPTY_LINES);
         if (route !== overlayRoute) {
           (instance.getSource("campus-route") as GeoJSONSource).setData(routeOverlay(route));
           overlayRoute = route;
@@ -268,10 +268,14 @@ export function MapView(props: CampusMapProps) {
               ? instance.queryRenderedFeatures([[x - 12, y - 12], [x + 12, y + 12]], layers)
               : instance.queryRenderedFeatures(event.point, layers);
             const entrance = closestEntrance(destinationFocus ?? frame?.selection, hits, [event.lngLat.lng, event.lngLat.lat]);
-            if (entrance) { onSelect(entrance); return; }
+            if (entrance) {
+              latest.current.onSelectPlace?.(null);
+              onSelect(entrance);
+              return;
+            }
             const [place] = instance.queryRenderedFeatures([[x - 6, y - 6], [x + 6, y + 6]], { layers: [PLACE_LAYER] });
             const pin = latest.current.places?.find((candidate) => candidate.id === place?.properties.pin_id);
-            if (pin) latest.current.onSelectPlace?.(pin);
+            latest.current.onSelectPlace?.(pin ?? null);
           });
           ready = true;
           latest.current.onError(null);

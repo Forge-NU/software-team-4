@@ -50,6 +50,8 @@ export type CampusMapProps = {
   arrivalEntranceId: string;
   routeStart: [number, number] | null;
   walkingPaths: FeatureCollection<LineString> | null;
+  /** The Map tab leaves this off. Walking geometry belongs on the Route screen. */
+  showWalkingNetwork?: boolean;
   routeStartDraggable: boolean;
   indoorRouting: boolean;
   onMoveRouteStart: (coordinate: [number, number]) => void;
@@ -59,7 +61,7 @@ export type CampusMapProps = {
   /** Building, dining, restroom and event pins from the backend. */
   places?: PlacePin[];
   selectedPlaceId?: string | null;
-  onSelectPlace?: (pin: PlacePin) => void;
+  onSelectPlace?: (pin: PlacePin | null) => void;
   active: boolean;
   onApplied: (proof: RenderProof) => void;
   onInvalidated: () => void;
