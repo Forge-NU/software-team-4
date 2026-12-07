@@ -4,7 +4,7 @@ from sqlalchemy.dialects.postgresql import aggregate_order_by
 
 from app import models
 from app.core.db import DbSession
-from app.models.associations import entrance_buildings
+from app.models.associations import building_categories, entrance_buildings
 from app.schemas.building import Building, BuildingEntrance
 
 router = APIRouter(prefix="/buildings", tags=["buildings"])
@@ -22,6 +22,30 @@ BUILDING_COLUMNS = (
 )
 
 
+def with_categories(db: DbSession, rows) -> list[dict]:
+    """Adds each building's category external IDs (stable across databases, unlike category_id)."""
+    buildings = [row._asdict() for row in rows]
+    ids = [building["building_id"] for building in buildings]
+    links = db.execute(
+        select(building_categories.c.building_id, models.Category.external_id)
+        .join(
+            models.Category,
+            models.Category.category_id == building_categories.c.category_id,
+        )
+        .where(
+            building_categories.c.building_id.in_(ids),
+            models.Category.external_id.is_not(None),
+        )
+        .order_by(models.Category.external_id)
+    )
+    categories: dict[int, list[str]] = {}
+    for building_id, external_id in links:
+        categories.setdefault(building_id, []).append(external_id)
+    for building in buildings:
+        building["categories"] = categories.get(building["building_id"], [])
+    return buildings
+
+
 def ensure_building_exists(db: DbSession, building_id: int) -> None:
     if not db.scalar(select(exists().where(models.Building.building_id == building_id))):
         raise HTTPException(status_code=404, detail="Building not found")
@@ -30,7 +54,7 @@ def ensure_building_exists(db: DbSession, building_id: int) -> None:
 @router.get("", response_model=list[Building])
 def list_buildings(db: DbSession):
     rows = db.execute(select(*BUILDING_COLUMNS).order_by(models.Building.building_id))
-    return [row._asdict() for row in rows]
+    return with_categories(db, rows)
 
 
 @router.get("/{building_id}", response_model=Building)
@@ -40,7 +64,7 @@ def get_building(building_id: int, db: DbSession):
     ).one_or_none()
     if row is None:
         raise HTTPException(status_code=404, detail="Building not found")
-    return row._asdict()
+    return with_categories(db, [row])[0]
 
 
 @router.get("/{building_id}/entrances", response_model=list[BuildingEntrance])

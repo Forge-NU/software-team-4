@@ -161,6 +161,8 @@ The app reads all campus data from the backend. Nothing in `frontend/` calls Air
 | Restrooms  | `/bathrooms` | the restroom's own point, or its building's if it has none |
 | Events     | `/events`    | the event's building (events without a building aren't shown) |
 
+The Explore campus checkboxes only choose which of the loaded pins are drawn; they don't refetch. `frontend/src/map/map-filters.ts` defines each filter and its pin color. Dormitories, Academic buildings and Study spaces come from each building's categories in `/buildings` (`CAT_BUILDING_RESIDENTIAL`, `CAT_BUILDING_ACADEMIC`, `CAT_STUDY_SPACE`, linked in `backend/data/seed/building_categories.csv`). A building with none of these doesn't get a pin.
+
 Requests go through `frontend/src/api/client.ts`. `frontend/src/map/place-pins.ts` is the only file that turns responses into map pins. If one endpoint fails, the other categories still show, and the map offers a Retry.
 
 You usually don't need to set anything: the app picks a backend address that works for web, the iOS simulator and the Android emulator. To override it, set `EXPO_PUBLIC_API_URL` in `frontend/.env`:

@@ -17,55 +17,15 @@ import { MapView } from "@/components/MapView";
 import { useMapSession } from "@/map/useMapSession";
 import { USER_LOCATION_COLOR } from "@/map/user-location";
 import { useUserLocation, type LocationStatus } from "@/map/useUserLocation";
-import { PIN_CATEGORIES, type PinCategory, type PlacePin } from "@/map/place-pins";
+import { filterFor, MAP_FILTERS, isPinShown, shownPins } from "@/map/map-filters";
+import type { PinCategory, PlacePin } from "@/map/place-pins";
 import { usePlacePins } from "@/map/usePlacePins";
 import type { Entrance } from "@/map/types";
 import { entranceLabel } from "@/map/walking-route";
 import { getRouteData, pointParams, type RouteStartState, type StartPoint } from "@/map/walking-route-data";
+import MapFilterList from "@/components/MapFilterList";
 import WalkingRouteControls from "@/components/WalkingRouteControls";
-
-type FilterKey = "dining" | "dorms" | "study" | "libraries" | "recreation";
-
-const filterOptions: { key: FilterKey; label: string; icon: string }[] = [
-  { key: "dining", label: "Dining", icon: "🍽" },
-  { key: "dorms", label: "Dorms", icon: "⌂" },
-  { key: "study", label: "Study spaces", icon: "▤" },
-  { key: "libraries", label: "Libraries", icon: "▥" },
-  { key: "recreation", label: "Recreation", icon: "⚽" },
-];
-
-const diningFilters = [
-  { key: "diningHalls", label: "Dining halls" },
-  { key: "diningDollars", label: "Accepts Dining Dollars" },
-  { key: "allDining", label: "All food & dining" },
-] as const;
-
-type DiningFilterKey = (typeof diningFilters)[number]["key"];
-
-function Checkbox({
-  checked,
-  label,
-  onPress,
-}: {
-  checked: boolean;
-  label: string;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="checkbox"
-      accessibilityState={{ checked }}
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={styles.checkboxRow}
-    >
-      <View style={[styles.checkbox, checked && styles.checkboxChecked]}>
-        {checked ? <Text style={styles.checkmark}>✓</Text> : null}
-      </View>
-      <Text style={styles.checkboxLabel}>{label}</Text>
-    </Pressable>
-  );
-}
+import { useMapFilters } from "@/state/map-filters";
 
 function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
   status: LocationStatus;
@@ -99,13 +59,17 @@ function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
   );
 }
 
+const LOAD_LABELS: Record<PinCategory, string> = {
+  building: "buildings", dining: "dining", resource: "restrooms", event: "events",
+};
+
 function listLabels(categories: PinCategory[]) {
-  const labels = categories.map((key) => PIN_CATEGORIES.find((category) => category.key === key)!.label.toLowerCase());
+  const labels = categories.map((key) => LOAD_LABELS[key]);
   return labels.length > 1 ? `${labels.slice(0, -1).join(", ")} and ${labels.at(-1)}` : labels[0];
 }
 
 function PlaceDetail({ pin, onClose }: { pin: PlacePin; onClose: () => void }) {
-  const category = PIN_CATEGORIES.find(({ key }) => key === pin.category)!;
+  const category = filterFor(pin) ?? { label: "Building", color: "#5B6475" };
   return (
     <View style={styles.placeDetail} testID="place-detail">
       <View style={styles.placeDetailHeader}>
@@ -126,8 +90,14 @@ export default function CampusMapScreen() {
   const mapSession = useMapSession();
   const places = usePlacePins();
   const [selectedPlace, setSelectedPlace] = useState<PlacePin | null>(null);
-  const pinCounts = Object.fromEntries(PIN_CATEGORIES.map(({ key }) =>
-    [key, places.pins.filter((pin) => pin.category === key).length])) as Record<PinCategory, number>;
+  const { filters } = useMapFilters();
+  // Loaded once; the filters only choose which of these pins are drawn.
+  const shown = shownPins(places.pins, filters);
+  const legend = MAP_FILTERS.map((filter) => ({ ...filter, count: shown.filter((pin) => filter.matches(pin)).length }))
+    .filter(({ count }) => count > 0);
+  const nothingSelected = !Object.values(filters.categories).some(Boolean);
+  // A filter that hides the open place also closes its details (and it stays closed if the filter comes back).
+  if (selectedPlace && !isPinShown(selectedPlace, filters)) setSelectedPlace(null);
   const userLocation = useUserLocation();
   const [recenterRequest, setRecenterRequest] = useState(0);
   const [requestingLocation, setRequestingLocation] = useState(false);
@@ -176,44 +146,13 @@ export default function CampusMapScreen() {
   };
   const selection = mapSession.frame?.selection;
   const currentEntrance = selection?.entrances.features.find((entrance) => entrance.id === selectedEntrance?.id);
-  const [selectedFilters, setSelectedFilters] = useState<
-    Record<FilterKey, boolean>
-  >({
-    dining: true,
-    dorms: false,
-    study: false,
-    libraries: false,
-    recreation: false,
-  });
-  const [expandedDining, setExpandedDining] = useState(true);
-  const [selectedDiningFilters, setSelectedDiningFilters] = useState<
-    Record<DiningFilterKey, boolean>
-  >({
-    diningHalls: false,
-    diningDollars: false,
-    allDining: true,
-  });
-
-  const toggleFilter = (key: FilterKey) => {
-    setSelectedFilters((current) => ({
-      ...current,
-      [key]: !current[key],
-    }));
-  };
-
-  const toggleDiningFilter = (key: DiningFilterKey) => {
-    setSelectedDiningFilters((current) => ({
-      ...current,
-      [key]: !current[key],
-    }));
-  };
-
   return (
     <View style={styles.screen}>
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
+        <MapFilterList />
         <View style={styles.mapCard}>
           <View style={styles.map}>
             <MapView frame={mapSession.frame} route={null} destinationFocus={null}
@@ -221,7 +160,7 @@ export default function CampusMapScreen() {
               walkingPaths={origin.walkingPaths} routeStartDraggable={!origin.snapping} indoorRouting={false}
               onMoveRouteStart={(coordinate) => void moveStart(coordinate)}
               userLocation={userLocation.location} recenterRequest={recenterRequest} active={mapSession.active}
-              places={places.pins} selectedPlaceId={selectedPlace?.id ?? null} onSelectPlace={setSelectedPlace}
+              places={shown} selectedPlaceId={selectedPlace?.id ?? null} onSelectPlace={setSelectedPlace}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
               onSelect={setSelectedEntrance} onError={setMapError} />
             <Pressable accessibilityRole="button" accessibilityLabel="Show my location"
@@ -240,7 +179,7 @@ export default function CampusMapScreen() {
             <Text style={styles.placesStatusText}>Loading campus places…</Text>
           </View> : places.failed.length ? <View style={styles.locationBanner} accessibilityRole="alert" testID="places-error">
             <Text style={styles.locationBannerText}>
-              {places.failed.length === PIN_CATEGORIES.length
+              {places.failed.length === Object.keys(LOAD_LABELS).length
                 ? "Couldn't load campus places. Check your connection."
                 : `Couldn't load ${listLabels(places.failed)}. The rest of the map is up to date.`}
             </Text>
@@ -264,12 +203,16 @@ export default function CampusMapScreen() {
                 <Text style={styles.legendLabel}>Ramp</Text>
               </View>
             </View>
-            <View style={[styles.legendItems, styles.pinLegend]} testID="pin-legend">
-              {PIN_CATEGORIES.map(({ key, label, color }) => <View key={key} style={styles.legendItem} testID={`pin-count-${key}`}>
+            {legend.length ? <View style={[styles.legendItems, styles.pinLegend]} testID="pin-legend">
+              {legend.map(({ key, label, color, count }) => <View key={key} style={styles.legendItem} testID={`pin-count-${key}`}>
                 <View style={[styles.pinSwatch, { backgroundColor: color }]} />
-                <Text style={styles.legendLabel}>{label} {pinCounts[key]}</Text>
+                <Text style={styles.legendLabel}>{label} {count}</Text>
               </View>)}
-            </View>
+            </View> : !places.loading && places.failed.length < Object.keys(LOAD_LABELS).length
+              ? <Text style={styles.mapStatus} testID="no-places">
+              {nothingSelected ? "No categories selected. Choose one above the map to show places."
+                : "No places match these filters."}
+            </Text> : null}
             <Text style={styles.mapStatus} testID="map-session-status">
               {!mapSession.configured ? "Map control needs a backend address." : mapSession.connected
                 ? selection ? "Live map" : "Waiting for an entrance selection."
@@ -302,64 +245,6 @@ export default function CampusMapScreen() {
                 <Text style={styles.mapSource}>Step-free status: {currentEntrance.properties.step_free_status ?? "Unknown"}</Text>
                 <Text style={styles.mapSource}>Verification: {currentEntrance.properties.verification_status ?? "Unknown"}</Text>
               </View> : null}
-          </View>
-        </View>
-
-        <View style={styles.filterSection}>
-          <Text style={styles.sectionTitle}>Explore campus</Text>
-          <Text style={styles.sectionDescription}>
-            Choose what you want to see on the map.
-          </Text>
-
-          <View style={styles.filterCard}>
-            {filterOptions.map((option) => (
-              <View key={option.key}>
-                <View style={styles.filterRow}>
-                  <View style={styles.filterName}>
-                    <View style={styles.iconCircle}>
-                      <Text style={styles.filterIcon}>{option.icon}</Text>
-                    </View>
-                    <Text style={styles.filterLabel}>{option.label}</Text>
-                  </View>
-                  <View style={styles.filterActions}>
-                    {option.key === "dining" ? (
-                      <Pressable
-                        accessibilityRole="button"
-                        accessibilityLabel={
-                          expandedDining
-                            ? "Collapse dining filters"
-                            : "Expand dining filters"
-                        }
-                        onPress={() => setExpandedDining((expanded) => !expanded)}
-                        hitSlop={8}
-                        style={styles.chevronButton}
-                      >
-                        <Text style={styles.chevron}>
-                          {expandedDining ? "⌃" : "⌄"}
-                        </Text>
-                      </Pressable>
-                    ) : null}
-                    <Checkbox
-                      checked={selectedFilters[option.key]}
-                      label={`Show ${option.label}`}
-                      onPress={() => toggleFilter(option.key)}
-                    />
-                  </View>
-                </View>
-                {option.key === "dining" && expandedDining ? (
-                  <View style={styles.subFilters}>
-                    {diningFilters.map((subFilter) => (
-                      <Checkbox
-                        key={subFilter.key}
-                        checked={selectedDiningFilters[subFilter.key]}
-                        label={subFilter.label}
-                        onPress={() => toggleDiningFilter(subFilter.key)}
-                      />
-                    ))}
-                  </View>
-                ) : null}
-              </View>
-            ))}
           </View>
         </View>
       </ScrollView>
@@ -436,106 +321,5 @@ const styles = StyleSheet.create({
   legendLabel: {
     color: "#6D7484",
     fontSize: 12,
-  },
-  filterSection: {
-    marginTop: 30,
-  },
-  sectionTitle: {
-    color: "#171A24",
-    fontSize: 21,
-    fontWeight: "700",
-  },
-  sectionDescription: {
-    color: "#6D7484",
-    fontSize: 14,
-    marginTop: 5,
-  },
-  filterCard: {
-    backgroundColor: colors.white,
-    borderRadius: 16,
-    marginTop: 16,
-    overflow: "hidden",
-  },
-  filterRow: {
-    alignItems: "center",
-    borderBottomColor: "#EDF0F4",
-    borderBottomWidth: 1,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    minHeight: 68,
-    paddingHorizontal: 16,
-  },
-  filterName: {
-    alignItems: "center",
-    flexDirection: "row",
-    flexShrink: 1,
-  },
-  iconCircle: {
-    alignItems: "center",
-    backgroundColor: "#F3F4F7",
-    borderRadius: 18,
-    height: 36,
-    justifyContent: "center",
-    marginRight: 12,
-    width: 36,
-  },
-  filterIcon: {
-    color: "#454B5A",
-    fontSize: 17,
-  },
-  filterLabel: {
-    color: "#292D38",
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  filterActions: {
-    alignItems: "center",
-    flexDirection: "row",
-  },
-  chevronButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 8,
-  },
-  chevron: {
-    color: "#7C8493",
-    fontSize: 19,
-    fontWeight: "600",
-  },
-  checkboxRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    paddingVertical: 7,
-  },
-  checkbox: {
-    alignItems: "center",
-    borderColor: "#A8AFBC",
-    borderRadius: 5,
-    borderWidth: 1.5,
-    height: 21,
-    justifyContent: "center",
-    width: 21,
-  },
-  checkboxChecked: {
-    backgroundColor: colors.red,
-    borderColor: colors.red,
-  },
-  checkmark: {
-    color: colors.white,
-    fontSize: 15,
-    fontWeight: "700",
-    lineHeight: 18,
-  },
-  checkboxLabel: {
-    color: "#5D6574",
-    fontSize: 13,
-    marginLeft: 9,
-  },
-  subFilters: {
-    backgroundColor: "#FBFBFC",
-    borderBottomColor: "#EDF0F4",
-    borderBottomWidth: 1,
-    paddingBottom: 8,
-    paddingLeft: 64,
-    paddingTop: 6,
   },
 });
