@@ -2,7 +2,6 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  Image,
   Modal,
   Pressable,
   ScrollView,
@@ -14,8 +13,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { type CampusEvent, type EventCategory, fetchEvents } from "@/api/events";
 import { colors } from "@/constants/colors";
-import tunnelMap from "@/data/tunnel-map.json";
-import { MAP_SIZE } from "@/data/tunnel-preview";
 
 const CATEGORIES: { key: EventCategory; label: string; color: string }[] = [
   { key: "career", label: "Career", color: "#2F80ED" },
@@ -29,19 +26,6 @@ const categoryColor = (category: EventCategory) =>
 
 const categoryLabel = (category: EventCategory) =>
   CATEGORIES.find((c) => c.key === category)?.label ?? category;
-
-// Maps a building_id from backend/data/seed/buildings.csv to its pin position in
-// tunnel-map.json. Events with no building, or a building that isn't on this map
-// (ISEC), still show in the list but don't get a pin.
-const BUILDING_ANCHORS: Record<number, keyof typeof tunnelMap.buildings> = {
-  1: "snell-library",
-  2: "curry",
-  3: "richards",
-};
-
-// Several events can share a building, so fan their pins out instead of stacking
-// them on one spot where only the top one can be tapped.
-const PIN_SPACING = 24; // px between neighboring pins at the same building
 
 const TEXT = "#1E2028";
 const MUTED = "rgba(30, 32, 40, 0.7)";
@@ -69,68 +53,6 @@ function NumberBadge({ event, number }: { event: CampusEvent; number: number }) 
   return (
     <View style={[styles.badge, { backgroundColor: categoryColor(event.category) }]}>
       <Text style={styles.badgeText}>{number}</Text>
-    </View>
-  );
-}
-
-function EventMap({
-  events,
-  onSelect,
-}: {
-  events: CampusEvent[];
-  onSelect: (event: CampusEvent) => void;
-}) {
-  const pinGroups = new Map<string, number[]>();
-  for (const event of events) {
-    const anchor =
-      event.building_id === null ? undefined : BUILDING_ANCHORS[event.building_id];
-    if (anchor) pinGroups.set(anchor, [...(pinGroups.get(anchor) ?? []), event.id]);
-  }
-
-  return (
-    <View style={styles.mapCard}>
-      <View accessibilityLabel="Campus map" accessibilityRole="image" style={styles.map}>
-        <Image
-          source={require("../data/tunnel-map.png")}
-          style={styles.mapImage}
-          resizeMode="contain"
-        />
-        {events.map((event, index) => {
-          const anchor =
-            event.building_id === null ? undefined : BUILDING_ANCHORS[event.building_id];
-          if (!anchor) return null;
-          const [x, y] = tunnelMap.buildings[anchor];
-          const group = pinGroups.get(anchor) ?? [event.id];
-          const offset = (group.indexOf(event.id) - (group.length - 1) / 2) * PIN_SPACING;
-          return (
-            <Pressable
-              key={event.id}
-              accessibilityRole="button"
-              accessibilityLabel={`${event.title} pin`}
-              onPress={() => onSelect(event)}
-              hitSlop={6}
-              style={[
-                styles.pin,
-                {
-                  left: `${(x / MAP_SIZE.width) * 100}%`,
-                  top: `${(y / MAP_SIZE.height) * 100}%`,
-                  transform: [{ translateX: offset }],
-                },
-              ]}
-            >
-              <NumberBadge event={event} number={index + 1} />
-            </Pressable>
-          );
-        })}
-      </View>
-      <View style={styles.legend}>
-        {CATEGORIES.map((c) => (
-          <View key={c.key} style={styles.legendItem}>
-            <View style={[styles.legendDot, { backgroundColor: c.color }]} />
-            <Text style={styles.legendLabel}>{c.label}</Text>
-          </View>
-        ))}
-      </View>
     </View>
   );
 }
@@ -275,8 +197,6 @@ export default function EventsScreen() {
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
-        <EventMap events={visibleEvents} onSelect={setSelected} />
-
         <View style={styles.panel}>
           <Text style={styles.panelTitle}>Upcoming events</Text>
           <Text style={styles.panelSubtitle}>Events near you</Text>
@@ -339,7 +259,7 @@ export default function EventsScreen() {
             </View>
           )}
 
-          <Text style={styles.hint}>Tap a pin or card for details and a Route button.</Text>
+          <Text style={styles.hint}>Tap a card for details and a Route button.</Text>
         </View>
       </ScrollView>
 
@@ -351,21 +271,6 @@ export default function EventsScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 36, gap: 8 },
-  mapCard: {
-    alignSelf: "center",
-    width: "100%",
-    maxWidth: 480,
-    backgroundColor: colors.white,
-    borderRadius: 18,
-    overflow: "hidden",
-  },
-  map: {
-    width: "100%",
-    aspectRatio: MAP_SIZE.width / MAP_SIZE.height,
-    backgroundColor: "#EEF1F4",
-  },
-  mapImage: { width: "100%", height: "100%" },
-  pin: { position: "absolute", marginLeft: -11, marginTop: -11 },
   badge: {
     width: 22,
     height: 22,
@@ -376,18 +281,6 @@ const styles = StyleSheet.create({
     borderColor: colors.white,
   },
   badgeText: { color: colors.white, fontSize: 11, fontWeight: "700" },
-  legend: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 18,
-    borderTopWidth: 1,
-    borderTopColor: colors.lightGray,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  legendItem: { flexDirection: "row", alignItems: "center", gap: 4 },
-  legendDot: { width: 11, height: 11, borderRadius: 6 },
-  legendLabel: { color: TEXT, fontSize: 11 },
   panel: {
     backgroundColor: colors.white,
     borderRadius: 16,
