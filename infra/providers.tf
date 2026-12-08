@@ -5,9 +5,8 @@ provider "aws" {
   # AWS console what belongs to this project and that it is managed by Terraform.
   default_tags {
     tags = {
-      Project     = var.project_name
-      Environment = var.environment
-      ManagedBy   = "terraform"
+      Project   = var.project_name
+      ManagedBy = "terraform"
     }
   }
 }

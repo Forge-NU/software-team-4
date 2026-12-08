@@ -16,8 +16,9 @@ infra/
 ├── backend.tf          Tells Terraform to keep state in that bucket.
 ├── versions.tf         Pinned Terraform and AWS provider versions.
 ├── providers.tf        AWS region and the tags added to every resource.
-├── variables.tf        Inputs (region, project name, environment).
-├── main.tf             The app's infrastructure. Later issues add to it.
+├── variables.tf        Inputs (region, project name, budget settings).
+├── main.tf             Shared lookups used by the component files.
+├── budget.tf           Monthly AWS cost alert emailed to the team.
 ├── outputs.tf          Values Terraform prints after a plan or apply.
 ├── terraform.tfvars.example
 └── .terraform.lock.hcl Exact provider builds. Commit it and don't edit it by hand.
@@ -40,14 +41,27 @@ infra/
    brew install awscli
    ```
 
-3. **Access to the team AWS account.** TODO(#65): document how teammates get
-   access (IAM Identity Center/SSO, or an IAM user) and the profile name to use.
-   Never commit AWS access keys, and never paste them into a `.tf` or `.tfvars` file.
+3. **Access to the team AWS account.** Ask our team lead, Rhea, for an IAM user
+   in the team account with the `HuskyNavTerraform` policy attached. Set it up
+   as a profile named `huskynav`:
+
+   ```bash
+   aws configure --profile huskynav
+   export AWS_PROFILE=huskynav    # run this in each new terminal, or add it to ~/.zshrc
+   ```
+
+   Never commit AWS keys, and never paste a secret access key into a `.tf` or
+   `.tfvars` file, a chat, an issue or a PR. If one leaks, ask Rhea to delete it
+   and give you a new one.
+
+   `HuskyNavTerraform` only covers the state bucket and the budget. When a PR
+   adds a new kind of AWS resource, Rhea has to extend the policy before anyone
+   can `plan` or `apply` it.
 
 Check that your credentials work:
 
 ```bash
-aws sts get-caller-identity
+aws sts get-caller-identity --profile huskynav
 ```
 
 ## Everyday use
@@ -69,17 +83,43 @@ reviewers can see the effect of your change.
 `terraform apply` makes real changes in AWS and can cost money.
 
 - Anyone can run `plan`.
-- Only the infra owners run `apply`, and only after the pull request has been
-  reviewed and merged to `main`. TODO(#65): confirm the names with the team.
+- Only Somayah and Rhea run `apply`, and only after the pull request has been
+  reviewed and merged to `main`.
 - If `apply` says the state is locked, someone else is applying. Wait and try again.
   Don't run `terraform force-unlock` unless you're sure the other run has stopped.
 
 ### Variables
 
-Every variable has a sensible default. To override one, copy
-`terraform.tfvars.example` to `terraform.tfvars`. That file is git-ignored.
+Copy `terraform.tfvars.example` to `terraform.tfvars`. That file is git-ignored.
+
+- `budget_alert_emails` is required, so `plan` stops and asks for it if it's
+  missing. Use the same addresses as everyone else. Otherwise your `plan` will
+  show the budget alert's recipients changing. Get the current list from
+  Somayah or Rhea.
+- Every other variable has a default.
+
+### Adding infrastructure
+
+There is one environment, and all of it lives in this folder with one state file.
+Put each component in its own file named after it, such as `database.tf`,
+`api.tf` or `routing.tf`. Keep shared lookups in `main.tf`. Add the component's
+variables to `variables.tf` and its outputs to `outputs.tf`, keeping both in
+alphabetical order.
+
+### Budget alert
+
+`budget.tf` emails `budget_alert_emails` when AWS spending for the **whole
+account** this month passes 80% of `monthly_budget_usd` and again when it passes
+100%. It also emails when AWS forecasts that the month will end over the limit.
+Spending data updates a few times a day, so alerts can lag by several hours.
+Raise `monthly_budget_usd` when you add resources that are expected to cost more.
 
 ## One-time setup: creating the state bucket
+
+> **Already done for the team account (December 2026).** The bucket
+> `huskynav-tfstate-749771281035` exists, and the state for both `bootstrap/`
+> and `infra/` is kept in it. Skip this section. It's here for reference, or in
+> case the project ever moves to a new AWS account.
 
 This has to happen once per AWS account, before anyone can run `terraform init`
 in `infra/`. It's needed because the bucket that stores the state can't be created

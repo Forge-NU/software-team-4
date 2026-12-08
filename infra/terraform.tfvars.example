@@ -1,5 +1,6 @@
-# Copy to terraform.tfvars (which is git-ignored) and change values as needed.
-# Every variable has a default, so this file is optional.
-aws_region   = "us-east-1"
-project_name = "huskynav"
-environment  = "dev"
+# Copy to terraform.tfvars (which is git-ignored) and fill in real values.
+# budget_alert_emails is required; everything else has a default.
+aws_region          = "us-east-1"
+budget_alert_emails = ["teammate@example.com"]
+monthly_budget_usd  = 10
+project_name        = "huskynav"

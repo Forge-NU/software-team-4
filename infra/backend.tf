@@ -2,8 +2,7 @@
 # Backend blocks cannot use variables, so these values are written out literally.
 terraform {
   backend "s3" {
-    # TODO(#65): replace with the `state_bucket_name` output of ../bootstrap once it has been applied.
-    bucket = "huskynav-tfstate-ACCOUNT_ID"
+    bucket = "huskynav-tfstate-749771281035" # `state_bucket_name` output of ../bootstrap
     key    = "main/terraform.tfstate"
     region = "us-east-1"
 
