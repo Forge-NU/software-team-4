@@ -15,7 +15,8 @@ class ChatRequest(BaseModel):
 
 class Suggestion(BaseModel):
     name: str
-    building_id: int
+    # Null when the place is not inside a building, such as IV Campus Roots.
+    building_id: int | None = None
     detail: str
 
 class ChatResponse(BaseModel):

@@ -9,7 +9,7 @@ from app.data import campus
  
 def get_chat_model() -> BaseChatModel:
     provider = os.getenv("LLM_PROVIDER", "ollama").lower()
-    model = os.getenv("LLM_MODEL", "llama3.1:8b")
+    model = os.getenv("LLM_MODEL", "qwen2.5:14b")
     temperature = float(os.getenv("LLM_TEMPERATURE", "0"))
  
     if provider == "ollama":

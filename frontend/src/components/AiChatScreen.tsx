@@ -1,3 +1,5 @@
+import { router } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -10,7 +12,10 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { postChat } from '@/api/chat';
+import { fetchBuildings } from '@/api/places';
+import { colors } from '@/constants/colors';
 
 export type Suggestion = {
   name: string;
@@ -77,7 +82,7 @@ function PlaceCard({
           {suggestion.name}
         </Text>
         <Text style={styles.placeDetail} numberOfLines={1}>
-          {buildingName} · {suggestion.detail}
+          {suggestion.detail || buildingName}
         </Text>
       </View>
       <Pressable
@@ -86,9 +91,7 @@ function PlaceCard({
         accessibilityRole="button"
         accessibilityLabel={`Route to ${suggestion.name}`}
       >
-        {({ pressed }) => (
-          <Text style={[styles.routeText, pressed && styles.routeTextPressed]}>Route</Text>
-        )}
+        <Text style={styles.routeText}>Route</Text>
       </Pressable>
     </View>
   );
@@ -140,7 +143,7 @@ export function AiChatView({
         <Text style={styles.replyText}>{item.reply}</Text>
         {item.suggestions.map((s, i) => (
           <PlaceCard
-            key={`${s.building_id}-${s.name}`}
+            key={`${item.id}-${i}`}
             rank={i + 1}
             suggestion={s}
             buildingName={getBuildingName(s.building_id)}
@@ -152,201 +155,226 @@ export function AiChatView({
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
-      <KeyboardAvoidingView
+    <KeyboardAvoidingView
+      style={styles.screen}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <FlatList
+        ref={listRef}
         style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <View style={styles.panel}>
-          <Text style={styles.title} accessibilityRole="header">
-            Ask
+        contentContainerStyle={styles.listContent}
+        data={data}
+        keyExtractor={(item, index) => `${item.id}-${index}`}
+        renderItem={renderItem}
+        onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+        keyboardShouldPersistTaps="handled"
+        ListEmptyComponent={
+          <Text style={styles.emptyText}>
+            Ask where to find food, a building, a bathroom, or an event.
           </Text>
+        }
+      />
 
-          <FlatList
-            ref={listRef}
-            style={styles.flex}
-            contentContainerStyle={styles.listContent}
-            data={data}
-            keyExtractor={(m) => m.id}
-            renderItem={renderItem}
-            onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
-            keyboardShouldPersistTaps="handled"
-            ListEmptyComponent={
-              <Text style={styles.emptyText}>
-                Ask where to find things on campus and get quick, ranked picks.
-              </Text>
-            }
+      <View style={styles.composer}>
+        <TextInput
+          style={styles.input}
+          value={input}
+          onChangeText={setInput}
+          placeholder={messages.length ? 'Ask a follow-up…' : 'Ask about campus…'}
+          placeholderTextColor={colors.gray}
+          returnKeyType="send"
+          onSubmitEditing={submit}
+          blurOnSubmit={false}
+          accessibilityLabel="Message"
+        />
+        <Pressable
+          style={[styles.sendBtn, !canSend && styles.sendBtnDisabled]}
+          onPress={submit}
+          disabled={!canSend}
+          accessibilityRole="button"
+          accessibilityLabel="Send message"
+        >
+          <SymbolView
+            name={{ ios: 'paperplane.fill', android: 'send', web: 'send' }}
+            size={16}
+            tintColor={colors.white}
           />
-
-          <View style={styles.composer}>
-            <TextInput
-              style={styles.input}
-              value={input}
-              onChangeText={setInput}
-              placeholder="Ask a follow-up…"
-              placeholderTextColor="#8a8a8a"
-              returnKeyType="send"
-              onSubmitEditing={submit}
-              blurOnSubmit={false}
-              accessibilityLabel="Message"
-            />
-            <Pressable
-              style={[styles.sendBtn, !canSend && styles.sendBtnDisabled]}
-              onPress={submit}
-              disabled={!canSend}
-              accessibilityRole="button"
-              accessibilityLabel="Send message"
-            >
-              <View style={styles.sendIcon} />
-            </Pressable>
-          </View>
-        </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        </Pressable>
+      </View>
+    </KeyboardAvoidingView>
   );
 }
 
-let idCounter = 0;
-const uid = () => `m${++idCounter}`;
+const uid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export default function AiChatScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [pending, setPending] = useState(false);
+  const [buildingNames, setBuildingNames] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchBuildings(controller.signal)
+      .then((buildings) => {
+        const names: Record<string, string> = {};
+        for (const building of buildings) names[String(building.building_id)] = building.name;
+        setBuildingNames(names);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   const handleSend = async (text: string) => {
-    setMessages((m) => [...m, { id: uid(), role: 'user', text }]);
+    const history = messages.flatMap((message) =>
+      message.role === 'user'
+        ? [{ role: 'user' as const, content: message.text }]
+        : [{ role: 'assistant' as const, content: message.reply }],
+    );
+    setMessages((current) => [...current, { id: uid(), role: 'user', text }]);
     setPending(true);
     try {
-      
+      const result = await postChat(text, history);
+      setMessages((current) => [
+        ...current,
+        {
+          id: uid(),
+          role: 'assistant',
+          reply: result.reply,
+          suggestions: result.suggestions.map((suggestion) => ({
+            name: suggestion.name,
+            building_id: suggestion.building_id == null ? "" : String(suggestion.building_id),
+            detail: suggestion.detail,
+          })),
+        },
+      ]);
+    } catch {
+      setMessages((current) => [
+        ...current,
+        {
+          id: uid(),
+          role: 'assistant',
+          reply: "I couldn't reach the campus assistant. Try again.",
+          suggestions: [],
+        },
+      ]);
     } finally {
       setPending(false);
     }
   };
 
-  const handleRoute = (s: Suggestion) => {
+  const handleRoute = (suggestion: Suggestion) => {
+    router.push({
+      pathname: '/route',
+      params: { to: buildingNames[suggestion.building_id] || suggestion.name },
+    });
   };
 
-  return <AiChatView messages={messages} pending={pending} onSend={handleSend} onRoute={handleRoute} />;
+  return (
+    <AiChatView
+      messages={messages}
+      pending={pending}
+      onSend={handleSend}
+      onRoute={handleRoute}
+      getBuildingName={(id) => buildingNames[id] ?? 'Campus'}
+    />
+  );
 }
 
-const INK = '#111111';
-const PAPER = '#ffffff';
-const MUTED = '#6b6b6b';
+const TEXT = '#1E2028';
+const MUTED = 'rgba(30, 32, 40, 0.7)';
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  safe: { flex: 1, backgroundColor: '#f4f4f4' },
-
-  panel: {
-    flex: 1,
-    margin: 12,
-    backgroundColor: PAPER,
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 18,
-    overflow: 'hidden',
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: '700',
-    color: INK,
-    paddingHorizontal: 22,
-    paddingTop: 20,
-    paddingBottom: 8,
-  },
+  screen: { flex: 1, backgroundColor: colors.background },
 
   listContent: {
     flexGrow: 1,
-    paddingHorizontal: 22,
-    paddingTop: 12,
-    paddingBottom: 16,
-    gap: 14,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 12,
+    gap: 12,
   },
-  emptyText: { fontSize: 16, lineHeight: 23, color: MUTED, maxWidth: 280, marginTop: 'auto', marginBottom: 'auto' },
+  emptyText: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: MUTED,
+    marginTop: 'auto',
+    marginBottom: 'auto',
+  },
 
   userRow: { alignItems: 'flex-end' },
   bubble: {
-    backgroundColor: INK,
+    backgroundColor: colors.red,
     borderRadius: 16,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
     maxWidth: '82%',
   },
-  bubbleText: { color: PAPER, fontSize: 16, lineHeight: 22 },
+  bubbleText: { color: colors.white, fontSize: 15, lineHeight: 21 },
 
-  aiRow: { gap: 10 },
-  replyText: { fontSize: 16, lineHeight: 23, color: INK, maxWidth: 300 },
+  aiRow: { gap: 8 },
+  replyText: { fontSize: 15, lineHeight: 21, color: TEXT },
 
   typing: { flexDirection: 'row', gap: 5, paddingVertical: 8 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: MUTED },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.gray },
 
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 16,
-    padding: 14,
-    backgroundColor: PAPER,
+    gap: 10,
+    minHeight: 52,
+    borderWidth: 1,
+    borderColor: '#F1D3CB',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    backgroundColor: '#FFF4F1',
   },
   rank: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: INK,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: colors.red,
+    borderWidth: 2,
+    borderColor: colors.white,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  rankText: { color: PAPER, fontSize: 13, fontWeight: '700' },
+  rankText: { color: colors.white, fontSize: 11, fontWeight: '700' },
   place: { flex: 1, minWidth: 0 },
-  placeName: { fontSize: 18, fontWeight: '700', color: INK },
-  placeDetail: { fontSize: 14, color: MUTED, marginTop: 2 },
+  placeName: { fontSize: 13, fontWeight: '700', color: TEXT },
+  placeDetail: { fontSize: 11, color: MUTED, marginTop: 3 },
   routeBtn: {
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 12,
-    paddingVertical: 9,
-    paddingHorizontal: 16,
-    backgroundColor: PAPER,
+    backgroundColor: colors.red,
+    borderRadius: 6,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
   },
-  routeBtnPressed: { backgroundColor: INK },
-  routeText: { fontSize: 15, fontWeight: '700', color: INK },
-  routeTextPressed: { color: PAPER },
+  routeBtnPressed: { opacity: 0.85 },
+  routeText: { fontSize: 11, fontWeight: '700', color: colors.white },
 
   composer: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     marginHorizontal: 16,
-    marginBottom: 16,
-    borderWidth: 2,
-    borderColor: INK,
-    borderRadius: 999,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: colors.lightGray,
+    borderRadius: 24,
     paddingVertical: 6,
-    paddingLeft: 18,
+    paddingLeft: 16,
     paddingRight: 6,
-    backgroundColor: PAPER,
+    backgroundColor: colors.white,
   },
-  input: { flex: 1, fontSize: 16, color: INK, paddingVertical: 8 },
+  input: { flex: 1, fontSize: 16, color: TEXT, paddingVertical: 8 },
   sendBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
-    backgroundColor: INK,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.red,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sendBtnDisabled: { opacity: 0.3 },
-  sendIcon: {
-    marginLeft: 3,
-    width: 0,
-    height: 0,
-    borderTopWidth: 7,
-    borderBottomWidth: 7,
-    borderLeftWidth: 12,
-    borderTopColor: 'transparent',
-    borderBottomColor: 'transparent',
-    borderLeftColor: PAPER,
-  },
+  sendBtnDisabled: { opacity: 0.35 },
 });
