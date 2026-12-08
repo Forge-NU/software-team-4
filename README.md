@@ -21,7 +21,7 @@ A Northeastern-specific campus navigation app for new and returning students. Be
 ## Repo Structure
 
 ```
-campus-nav/
+software-team-4/
 ├── frontend/     React Native app (Expo)
 ├── backend/      FastAPI server
 │   └── graphhopper/   Local routing server (jar + config)
@@ -34,7 +34,7 @@ campus-nav/
 
 - Git
 - Node.js (current LTS)
-- Python 3.12
+- Python 3.12 or newer
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (runs the local database)
 - Java 17 or newer and osmium-tool (for the GraphHopper routing server)
 - A native development build on your phone/simulator, or a browser for the Expo web target
@@ -45,7 +45,7 @@ campus-nav/
 
 ```bash
 git clone <repo-url>
-cd campus-nav
+cd software-team-4
 ```
 
 ### 2. Backend setup
@@ -59,6 +59,15 @@ cp .env.example .env               # Windows: copy .env.example .env
 ```
 
 Reactivate the virtual environment every time you open a new terminal.
+
+Sign in, Create Account and Continue as Guest go through Supabase. Ask the team for the project URL and anon key, and put them in `backend/.env`:
+
+```
+SUPABASE_URL=https://<project>.supabase.co
+SUPABASE_ANON_KEY=<anon key>
+```
+
+Without them those three buttons show "Something went wrong on our end." and you can't get past the Welcome screen.
 
 ### 3. Database setup
 
@@ -82,7 +91,9 @@ fastapi dev app/main.py --host 0.0.0.0
 - Interactive API docs: `http://localhost:8000/docs`
 - Database check: `http://localhost:8000/health/db` should return the PostGIS version
 
-### 3. GraphHopper setup (routing server)
+Walking routes on the Map tab need their own routing database. Set it up with [docs/routing-cli.md](docs/routing-cli.md) and set `FORGE_ROUTING_DSN` in this terminal before starting the backend. Without it the Map tab says "Walking routes are unavailable right now." and everything else still works.
+
+### 5. GraphHopper setup (routing server)
 
 GraphHopper calculates walking routes from an OpenStreetMap file of Boston. The GraphHopper 11.1 jar and `config.yml` are in `backend/graphhopper/`. The map file is too large for git, so each person downloads and crops it once.
 
@@ -127,7 +138,7 @@ curl "http://localhost:8989/route?point=42.3384,-71.0880&point=42.3377,-71.0870&
 A working server returns JSON with `paths[0].distance` (about 236 meters) and `paths[0].time` (about 3 minutes, in milliseconds).
 To get a newer map, delete `boston.osm.pbf` and `graph-cache/`, then repeat the map steps.
 
-### 4. Frontend setup
+### 6. Frontend setup
 
 In a separate terminal:
 
@@ -151,7 +162,7 @@ node scripts/map-cli.mjs /entrances Richards_Hall
 node scripts/map-cli.mjs /enterances Hayden_Hall
 ```
 
-### 5. Connect the frontend to the backend
+### 7. Connect the frontend to the backend
 
 The app reads all campus data from the backend. Nothing in `frontend/` calls Airtable. Airtable is only a source for the import tooling in `tools/campus-inventory/`, which loads the database. The Map tab's pins come from these endpoints:
 
@@ -216,6 +227,17 @@ From `backend/` with the virtual environment active:
 pytest           # run tests
 ruff check .     # lint
 ```
+
+From `frontend/`:
+
+```bash
+npx tsc --noEmit                  # type check
+npx expo lint                     # lint
+npx playwright install chromium   # one time, downloads the test browser
+npm run test:e2e                  # browser tests
+```
+
+Before a demo, run through the [manual test checklist](docs/manual-testing.md) on a clean clone.
 
 ## Contributing
 

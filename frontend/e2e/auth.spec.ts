@@ -76,6 +76,8 @@ test("an expired saved session goes back to the welcome screen", async ({ page }
   }, { token: "expired-token", user: USER });
   await mockApi(page, "/users/me", 401, { detail: "Invalid or expired bearer token" });
 
-  await page.goto("/", { waitUntil: "networkidle" });
+  // The map starts loading before the token is rejected and its worker request
+  // never finishes, so waiting for "networkidle" here would time out.
+  await page.goto("/");
   await expect(page.getByRole("button", { name: "Continue as Guest" })).toBeVisible();
 });

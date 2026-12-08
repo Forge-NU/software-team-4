@@ -1,0 +1,67 @@
+name: Bug report
+description: Something in the app or the setup steps is broken or wrong.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One bug per issue. After you create it, add the label that matches the severity below (blocker, major or minor).
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Continue as Guest
+        2. Open the Events tab
+        3. Tap Details on the first event
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - iOS device
+        - iOS simulator
+        - Android device
+        - Android emulator
+        - Web browser
+        - Setup / README
+    validations:
+      required: true
+  - type: input
+    id: device-details
+    attributes:
+      label: Device details
+      placeholder: iPhone 15, iOS 18.2 / Pixel 8 emulator, Android 15 / Chrome 142
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: |
+        Blocker: a student can't get past this (can't sign in, app crashes, setup step fails).
+        Major: a feature doesn't work, but the rest of the app does.
+        Minor: looks wrong or is confusing, but works.
+      options:
+        - blocker
+        - major
+        - minor
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or logs
+      description: Drag a screenshot here. Required for failures from the manual test checklist.
