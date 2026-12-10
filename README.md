@@ -188,6 +188,7 @@ All commands run from `backend/` with the virtual environment active.
 | Reload seed data after editing the CSVs | `python -m app.initial_data` |
 | Reset everything (deletes all data) | `docker compose down -v`, then rerun the three commands in [Database setup](#3-database-setup) |
 | See the current migration | `alembic current` |
+| Pull real buildings and dining from public sources | `python -m scripts.pull_public_data`, review the CSVs, then `python -m scripts.load_public_data`. See [backend/scripts/README.md](backend/scripts/README.md) |
 
 **Schema diagram:** see [docs/database-schema.md](docs/database-schema.md) for every table, its columns and how the tables link.
 
