@@ -1,7 +1,7 @@
 // Reconciles the native Map/Camera component introduced in Shashank's PR #12.
 import { Camera, GeoJSONSource, Images, Layer, Map, ViewAnnotation, type CameraRef, type MapProps, type MapRef } from "@maplibre/maplibre-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Image, StyleSheet, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { fitBuildingCamera, isBuildingCentered } from "@/map/building-camera";
 import { fitRouteCamera, routeOverlay, routeLineColor, indoorConnectorFilter, INDOOR_CONNECTOR_COLOR,
   ROUTE_FINISH_COLOR, ROUTE_START_ICON, ROUTE_START_PIN_SIZE, TUNNEL_COLOR } from "@/map/walking-route";
@@ -28,7 +28,7 @@ const grayStyle = GRAY_CAMPUS_STYLE as Exclude<MapProps["mapStyle"], string>;
 export function MapView({
   frame, route, destinationFocus, arrivalEntranceId, userLocation, recenterRequest, active,
   routeStart, walkingPaths, showWalkingNetwork = true, routeStartDraggable, indoorRouting, places, selectedPlaceId, onSelectPlace,
-  onMoveRouteStart, onApplied, onInvalidated, onSelect, onError,
+  buildings, showBuildingNames, onSelectBuilding, onMoveRouteStart, onApplied, onInvalidated, onSelect, onError,
 }: CampusMapProps) {
   const map = useRef<MapRef>(null);
   const camera = useRef<CameraRef>(null);
@@ -168,6 +168,13 @@ export function MapView({
             "circle-stroke-color": "#ffffff",
             "circle-color": ["match", ["get", "endpoint"], "portal", TUNNEL_COLOR, ROUTE_FINISH_COLOR] }} />
         </GeoJSONSource>
+        {buildings?.map((building) => <ViewAnnotation key={building.building_id}
+          id={building.building_id} lngLat={[building.longitude, building.latitude]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={building.name}
+            onPress={() => onSelectBuilding?.(building)} style={{backgroundColor: "#fff", padding: 5, borderRadius: 20}}>
+            <Text style={{color: "#971628"}}>{showBuildingNames === false ? "▦" : building.name}</Text>
+          </Pressable>
+        </ViewAnnotation>)}
         {routeStart ? <ViewAnnotation id="walking-start-pin" lngLat={routeStart} anchor="bottom" draggable={routeStartDraggable}
           onDragEnd={(event) => onMoveRouteStart(event.nativeEvent.lngLat)}>
           <Image source={ROUTE_START_ICON} resizeMode="contain" accessible accessibilityLabel="Walking start pin"

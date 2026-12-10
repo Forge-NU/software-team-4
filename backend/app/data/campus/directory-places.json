@@ -1,0 +1,156 @@
+[
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "The Market",
+    "place_id": "BLDG_CURRY_DINING_1",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Sal’s Pizza",
+    "place_id": "BLDG_CURRY_DINING_2",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Choolaah",
+    "place_id": "BLDG_CURRY_DINING_3",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Kigo Kitchen",
+    "place_id": "BLDG_CURRY_DINING_4",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Popeyes",
+    "place_id": "BLDG_CURRY_DINING_5",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "D’Angelo",
+    "place_id": "BLDG_CURRY_DINING_6",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "The Halal Shack",
+    "place_id": "BLDG_CURRY_DINING_7",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Starbucks",
+    "place_id": "BLDG_CURRY_DINING_8",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_HAYDEN",
+    "name": "Dunkin Donuts",
+    "place_id": "BLDG_HAYDEN_DINING_1",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_SHILLMAN",
+    "name": "Dunkin’",
+    "place_id": "BLDG_SHILLMAN_DINING_1",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_SNELL",
+    "name": "Equator Coffees",
+    "place_id": "BLDG_SNELL_DINING_1",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_EXP",
+    "name": "Faculty Club",
+    "place_id": "BLDG_EXP_DINING_1",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_IV",
+    "name": "Juicygreens",
+    "place_id": "BLDG_IV_DINING_1",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CHURCHILL",
+    "name": "Modern Market",
+    "place_id": "BLDG_CHURCHILL_DINING_1",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CHURCHILL",
+    "name": "Starbucks",
+    "place_id": "BLDG_CHURCHILL_DINING_2",
+    "category": "food",
+    "source": "https://huskycard.northeastern.edu/dining-halls/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "University Bookstore",
+    "place_id": "BLDG_CURRY_DIRECTORY_1",
+    "category": "service",
+    "source": "https://curry.sites.northeastern.edu/curry-student-center-directory/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Afterhours",
+    "place_id": "BLDG_CURRY_DIRECTORY_2",
+    "category": "service",
+    "source": "https://curry.sites.northeastern.edu/curry-student-center-directory/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "LGBTQA Resource Center",
+    "place_id": "BLDG_CURRY_DIRECTORY_3",
+    "category": "service",
+    "source": "https://curry.sites.northeastern.edu/curry-student-center-directory/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Center of Intercultural Engagement",
+    "place_id": "BLDG_CURRY_DIRECTORY_4",
+    "category": "service",
+    "source": "https://curry.sites.northeastern.edu/curry-student-center-directory/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Curry Ballroom",
+    "place_id": "BLDG_CURRY_DIRECTORY_5",
+    "category": "service",
+    "source": "https://curry.sites.northeastern.edu/curry-student-center-directory/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Center for Student Involvement",
+    "place_id": "BLDG_CURRY_DIRECTORY_6",
+    "category": "service",
+    "source": "https://curry.sites.northeastern.edu/curry-student-center-directory/"
+  },
+  {
+    "building_id": "BLDG_CURRY",
+    "name": "Paws Play Game Room",
+    "place_id": "BLDG_CURRY_DIRECTORY_7",
+    "category": "service",
+    "source": "https://curry.sites.northeastern.edu/curry-student-center-directory/"
+  }
+]

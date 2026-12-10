@@ -7,6 +7,9 @@ type RouteSegment = { kind: "surface" | "indoor" | "tunnel"; geometry: RouteLine
 
 export type WalkingRoute = {
   distance_m: number;
+  weighted_cost?: number;
+  step_paths?: string[];
+  uses_elevator?: boolean;
   geometry: RouteLine;
   segments?: RouteSegment[];
   to_entrance?: { entrance_id: string };

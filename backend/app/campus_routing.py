@@ -1,78 +1,109 @@
 """Read the active pgRouting pilot graph for the Map tab and the CLI."""
 
-ROUTE_SQL = """
-WITH traversal AS (
-    SELECT *
-    FROM pgr_dijkstra(
-        'SELECT id, source, target, cost FROM forge_routing_pilot.edges',
-        %s::bigint, %s::bigint, directed => false
-    )
-), route AS (
-    SELECT ST_MakeLine(
-        CASE WHEN traversal.node = edges.source THEN edges.geom ELSE ST_Reverse(edges.geom) END
-        ORDER BY traversal.path_seq
-    ) AS geom
-    FROM traversal
-    JOIN forge_routing_pilot.edges ON edges.id = traversal.edge
-)
-SELECT ST_AsGeoJSON(ST_Transform(route.geom, 4326), 9)::json AS geometry,
-       (SELECT agg_cost FROM traversal WHERE edge = -1) AS distance_m
-FROM route
-"""
+import math
 
+
+# pgRouting runs the edge subquery in its own SQL context. Its only variable
+# tokens are a boolean literal and a validated, finite, canonical Python float.
+def edge_query(avoid_steps, step_weight):
+    weight = float(step_weight)
+    if not math.isfinite(weight) or not 1 <= weight <= 1000:
+        raise PilotError("invalid_weight", "Step weight must be between 1 and 1000.", 2)
+    avoid = "true" if avoid_steps else "false"
+    return f"SELECT * FROM forge_routing_pilot.walk_edges({avoid}, {weight!r})"
+
+
+def require_profile(db, avoid_steps, step_weight):
+    if avoid_steps or step_weight != 1:
+        edge_query(avoid_steps, step_weight)
+        row = db.execute(
+            "SELECT campus_snapshot IS NOT NULL AS ready FROM forge_routing_pilot.build"
+        ).fetchone()
+        if not row or not row["ready"]:
+            raise PilotError(
+                "profile_unavailable", "Load the expanded stair inventory to use this option.", 4
+            )
+
+
+# Use the same directed graph for pin placement and routing. Prefer an eligible
+# edge at a junction. Do not snap a pin across a flight onto the opposite side.
 SNAP_SQL = """
 WITH origin AS (
     SELECT ST_Transform(ST_SetSRID(ST_MakePoint(%s, %s), 4326), 26986) AS geom
+), nearby AS (
+    SELECT e.*, ST_Distance(e.geom, o.geom) AS offset_m, o.geom AS pin,
+           min(ST_Distance(e.geom, o.geom)) OVER () AS nearest_m
+    FROM forge_routing_pilot.edges e CROSS JOIN origin o
+    WHERE (e.forward_ok OR e.backward_ok)
 )
-SELECT id, ST_LineLocatePoint(edges.geom, origin.geom) AS fraction,
-       ST_Distance(edges.geom, origin.geom) AS offset_m,
-       ST_AsGeoJSON(ST_Transform(ST_ClosestPoint(edges.geom, origin.geom), 4326), 9)::json AS point
-FROM forge_routing_pilot.edges AS edges CROSS JOIN origin
-ORDER BY edges.geom <-> origin.geom, id
-LIMIT 1
+SELECT n.id, ST_LineLocatePoint(n.geom, n.pin) AS fraction, n.offset_m,
+       ST_AsGeoJSON(ST_Transform(ST_ClosestPoint(n.geom, n.pin), 4326), 9)::json AS point
+FROM nearby n JOIN forge_routing_pilot.walk_edges(%s, 1) allowed ON allowed.id = n.id
+WHERE n.offset_m <= n.nearest_m + 0.01
+ORDER BY n.offset_m, n.id LIMIT 1
 """
 
-# A point inside an edge can leave through either endpoint. Include that
-# partial edge in the cost and geometry before comparing the two routes.
-POINT_ROUTE_SQL = """
+# A pin in an edge can leave only via an allowed direction. Price the exact
+# substring proportionally, and count a zero-length departure at a junction
+# even on a one-way edge. The second entry point handles fixed door pairs.
+POINT_START = """
 WITH snap AS (
-    SELECT *, %s::double precision AS fraction
-    FROM forge_routing_pilot.edges WHERE id = %s
+    SELECT e.*, %s::float8 AS fraction, w.cost AS fwd, w.reverse_cost AS rev
+    FROM forge_routing_pilot.edges e
+    JOIN forge_routing_pilot.walk_edges(%s, %s) w USING (id)
+    WHERE e.id = %s
 ), ends AS (
-    SELECT source AS vertex, ST_Reverse(ST_LineSubstring(geom, 0, fraction)) AS geom
-    FROM snap
+    SELECT source AS vertex, id, ST_Reverse(ST_LineSubstring(geom, 0, fraction)) AS geom,
+           fraction * rev AS price FROM snap WHERE rev >= 0 OR fraction = 0
     UNION ALL
-    SELECT target, ST_LineSubstring(geom, fraction, 1) FROM snap
-), destinations AS (
+    SELECT target, id, ST_LineSubstring(geom, fraction, 1), (1 - fraction) * fwd
+    FROM snap WHERE fwd >= 0 OR fraction = 1
+)
+"""
+VERTEX_START = """
+WITH ends AS (
+    SELECT %s::bigint AS vertex, NULL::bigint AS id,
+           NULL::geometry AS geom, 0::float8 AS price
+)
+"""
+
+WALK_SQL = """
+, destinations AS (
     SELECT unnest(%s::bigint[]) AS vertex
 ), traversal AS (
-    SELECT *
-    FROM pgr_dijkstra(
-        'SELECT id, source, target, cost FROM forge_routing_pilot.edges',
-        ARRAY(SELECT vertex FROM ends), ARRAY(SELECT vertex FROM destinations), directed => false
+    SELECT * FROM pgr_dijkstra(
+        %s::text, ARRAY(SELECT vertex FROM ends), ARRAY(SELECT vertex FROM destinations),
+        directed => true
     )
 ), candidates AS (
-    SELECT start_vid, end_vid, agg_cost AS cost FROM traversal WHERE edge = -1
+    SELECT start_vid, end_vid, agg_cost AS price FROM traversal WHERE edge = -1
     UNION ALL
     SELECT ends.vertex, destinations.vertex, 0 FROM ends JOIN destinations USING (vertex)
 ), chosen AS (
     SELECT DISTINCT ON (end_vid) start_vid, end_vid,
-           cost + ST_Length(ends.geom) AS distance_m
-    FROM candidates JOIN ends ON ends.vertex = start_vid
-    ORDER BY end_vid, distance_m, start_vid
+           c.price + ends.price AS weighted_cost
+    FROM candidates c JOIN ends ON ends.vertex = start_vid
+    ORDER BY end_vid, weighted_cost, start_vid
 ), pieces AS (
-    SELECT chosen.end_vid, 0 AS seq, ends.geom
+    SELECT chosen.end_vid, 0 AS seq, ends.id, ends.geom
     FROM chosen JOIN ends ON ends.vertex = start_vid
     WHERE ST_Length(ends.geom) > 0
     UNION ALL
-    SELECT chosen.end_vid, traversal.path_seq,
-           CASE WHEN traversal.node = edges.source THEN edges.geom ELSE ST_Reverse(edges.geom) END
-    FROM chosen JOIN traversal USING (start_vid, end_vid)
-    JOIN forge_routing_pilot.edges AS edges ON edges.id = traversal.edge
+    SELECT chosen.end_vid, t.path_seq, e.id,
+           CASE WHEN t.node = e.source THEN e.geom ELSE ST_Reverse(e.geom) END
+    FROM chosen JOIN traversal t USING (start_vid, end_vid)
+    JOIN forge_routing_pilot.edges e ON e.id = t.edge
 ), lines AS (
-    SELECT end_vid, ST_MakeLine(geom ORDER BY seq) AS geom FROM pieces GROUP BY end_vid
+    SELECT p.end_vid, ST_MakeLine(p.geom ORDER BY p.seq) AS geom,
+           sum(ST_Length(p.geom)) AS distance_m,
+           array_agg(DISTINCT e.path_id ORDER BY e.path_id) FILTER (WHERE e.has_steps) AS step_paths,
+           bool_or(e.elevator) AS uses_elevator,
+           bool_or(e.needs_review) AS needs_review
+    FROM pieces p JOIN forge_routing_pilot.edges e ON e.id = p.id GROUP BY p.end_vid
 )
-SELECT chosen.end_vid, chosen.distance_m,
+SELECT chosen.end_vid, chosen.weighted_cost, coalesce(distance_m, 0) AS distance_m,
+       coalesce(step_paths, ARRAY[]::text[]) AS step_paths,
+       coalesce(uses_elevator, false) AS uses_elevator, coalesce(needs_review, false) AS needs_review,
        ST_AsGeoJSON(ST_Transform(lines.geom, 4326), 9)::json AS geometry
 FROM chosen LEFT JOIN lines USING (end_vid)
 """
@@ -140,8 +171,11 @@ class PilotError(Exception):
         self.status = status
 
 
-def snap_start(db, longitude, latitude, *, max_offset_m=20):
-    snapped = db.execute(SNAP_SQL, (longitude, latitude)).fetchone()
+def snap_start(db, longitude, latitude, *, max_offset_m=20, avoid_steps=False):
+    require_profile(db, avoid_steps, 1)
+    snapped = db.execute(SNAP_SQL, (longitude, latitude, avoid_steps)).fetchone()
+    if snapped is None and avoid_steps:
+        raise PilotError("excluded_start", "Move the pin onto a path away from stairs or uncertain steps.", 4)
     if snapped is None or snapped["offset_m"] > max_offset_m:
         raise PilotError(
             "no_walking_path", "Drop the start pin near a mapped walking path.", 4
@@ -156,40 +190,51 @@ def tunnel_options(db):
     return db.execute(TUNNEL_OPTIONS_SQL).fetchall() if table["name"] else []
 
 
-def building_doors(db, building_id):
+def building_doors(db, building_id, avoid_steps=False):
     return db.execute(
         """SELECT vertex_id, entrance_id FROM forge_routing_pilot.entrances
            WHERE %s = ANY(building_ids) AND vertex_id IS NOT NULL
-           ORDER BY entrance_id DESC""",
-        (building_id,),
+           AND (NOT %s OR avoid_ok) ORDER BY entrance_id DESC""",
+        (building_id, avoid_steps),
     ).fetchall()
 
 
-def shortest_walk(db, snapped, targets):
+def shortest_walk(db, snapped, targets, avoid_steps=False, step_weight=1):
     doors = {row["vertex_id"]: row["entrance_id"] for row in targets}
+    if not doors:
+        raise PilotError("no_entrance", "No eligible entrance for this building and route setting.", 4)
     walks = db.execute(
-        POINT_ROUTE_SQL, (snapped["fraction"], snapped["id"], list(doors))
+        POINT_START + WALK_SQL,
+        (snapped["fraction"], avoid_steps, step_weight, snapped["id"], list(doors),
+         edge_query(avoid_steps, step_weight)),
     ).fetchall()
     if not walks:
         raise PilotError(
             "no_route", "No mapped walking route connects from this start point.", 4
         )
-    walk = min(walks, key=lambda row: (row["distance_m"], doors[row["end_vid"]]))
+    walk = min(walks, key=lambda row: (row["weighted_cost"], row["distance_m"], doors[row["end_vid"]]))
     return doors[walk["end_vid"]], walk
 
 
-def closest_entrance(db, longitude, latitude, building_id):
+def closest_entrance(db, longitude, latitude, building_id, *, avoid_steps=False, step_weight=1):
     db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-    snapped = snap_start(db, longitude, latitude)
-    entrance_id, walk = shortest_walk(db, snapped, building_doors(db, building_id))
-    return {"entrance_id": entrance_id, "distance_m": walk["distance_m"]}
+    require_profile(db, avoid_steps, step_weight)
+    snapped = snap_start(db, longitude, latitude, avoid_steps=avoid_steps)
+    entrance_id, walk = shortest_walk(db, snapped, building_doors(db, building_id, avoid_steps),
+                                      avoid_steps, step_weight)
+    return {"entrance_id": entrance_id, "distance_m": walk["distance_m"],
+            "weighted_cost": walk["weighted_cost"], "step_paths": walk["step_paths"],
+            "uses_elevator": walk["uses_elevator"]}
 
 
 def route_from_point(
-    db, longitude, latitude, *, to_id=None, building_id=None, tunnel_id=None
+    db, longitude, latitude, *, to_id=None, building_id=None, tunnel_id=None, avoid_steps=False, step_weight=1
 ):
     db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-    snapped = snap_start(db, longitude, latitude)
+    require_profile(db, avoid_steps, step_weight)
+    if tunnel_id and (avoid_steps or step_weight != 1):
+        raise PilotError("unsupported_tunnel", "Tunnel transitions have no reviewed stair profile.", 4)
+    snapped = snap_start(db, longitude, latitude, avoid_steps=avoid_steps)
     if tunnel_id:
         portal = next(
             (portal for portal in tunnel_options(db) if portal["id"] == tunnel_id), None
@@ -201,10 +246,10 @@ def route_from_point(
         building_id = portal["origin_building_id"]
 
     if building_id:
-        targets = building_doors(db, building_id)
+        targets = building_doors(db, building_id, avoid_steps)
     else:
         target = db.execute(
-            "SELECT vertex_id, entrance_id FROM forge_routing_pilot.entrances WHERE entrance_id = %s",
+            "SELECT vertex_id, entrance_id, avoid_ok FROM forge_routing_pilot.entrances WHERE entrance_id = %s",
             (to_id,),
         ).fetchone()
         if target is None:
@@ -213,9 +258,11 @@ def route_from_point(
             raise PilotError(
                 "unattached_entrance", "The arrival entrance has no walking path.", 4
             )
+        if avoid_steps and not target["avoid_ok"]:
+            raise PilotError("excluded_door", "This entrance has stairs or an unresolved approach.", 4)
         targets = [target]
 
-    entrance_id, walk = shortest_walk(db, snapped, targets)
+    entrance_id, walk = shortest_walk(db, snapped, targets, avoid_steps, step_weight)
 
     segments = []
     if walk["geometry"]:
@@ -241,6 +288,13 @@ def route_from_point(
     result = {
         "geometry": {"type": "LineString", "coordinates": coordinates},
         "distance_m": distance,
+        "weighted_cost": walk["weighted_cost"] + (portal["distance_m"] if tunnel_id else 0),
+        "avoid_steps": avoid_steps,
+        "step_weight": step_weight,
+        "step_paths": walk["step_paths"],
+        "uses_elevator": walk["uses_elevator"],
+        "needs_review": walk["needs_review"],
+        "accessibility": "unverified",
         "segments": segments,
     }
     if tunnel_id:
@@ -258,10 +312,11 @@ def route_from_point(
     return result
 
 
-def route(db, from_id, to_id):
+def route(db, from_id, to_id, *, avoid_steps=False, step_weight=1):
     db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+    require_profile(db, avoid_steps, step_weight)
     rows = db.execute(
-        """SELECT entrance_id, building_ids, vertex_id FROM forge_routing_pilot.entrances
+        """SELECT entrance_id, building_ids, vertex_id, avoid_ok FROM forge_routing_pilot.entrances
            WHERE entrance_id = ANY(%s)""",
         ([from_id, to_id],),
     )
@@ -278,11 +333,17 @@ def route(db, from_id, to_id):
             )
 
     start, end = entrances[from_id], entrances[to_id]
-    result = db.execute(ROUTE_SQL, (start["vertex_id"], end["vertex_id"])).fetchone()
-    if result["geometry"] is None:
+    if avoid_steps and not (start["avoid_ok"] and end["avoid_ok"]):
+        raise PilotError("excluded_door", "An endpoint has stairs or an unresolved approach.", 4)
+    result = db.execute(
+        VERTEX_START + WALK_SQL,
+        (start["vertex_id"], [end["vertex_id"]], edge_query(avoid_steps, step_weight)),
+    ).fetchone()
+    if not result or result["geometry"] is None:
         raise PilotError(
             "no_route", f"No walking path connects {from_id} and {to_id}.", 4
         )
+    result.pop("end_vid")
     versions = db.execute(
         "SELECT graph_version, inventory_version FROM forge_routing_pilot.build"
     ).fetchone()
@@ -294,7 +355,9 @@ def route(db, from_id, to_id):
             "building_ids": start["building_ids"],
         },
         "to_entrance": {"entrance_id": to_id, "building_ids": end["building_ids"]},
-        "optimization": "shortest_distance",
+        "optimization": "avoid_steps" if avoid_steps else ("weighted" if step_weight != 1 else "shortest_distance"),
+        "avoid_steps": avoid_steps,
+        "step_weight": step_weight,
         "duration_s": None,
         "instructions": None,
         "accessibility": "unverified",

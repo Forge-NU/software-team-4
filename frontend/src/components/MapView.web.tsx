@@ -57,6 +57,9 @@ export function MapView(props: CampusMapProps) {
       let overlayUser: UserPosition | null | undefined;
       let overlayPlaces: PlacePin[] | undefined;
       let highlightedPlace: string | null | undefined;
+      let labelsVisible: boolean | undefined;
+      let catalog: CampusMapProps["buildings"];
+      let buildingMarkers: Marker[] = [];
       let startMarker: Marker | null = null;
       let displayedStart: CampusMapProps["routeStart"] = null;
       let indoor = false;
@@ -133,6 +136,27 @@ export function MapView(props: CampusMapProps) {
         }
         displayedStart = routeStart;
         const selection = destinationFocus ?? frame?.selection;
+        if (catalog !== latest.current.buildings || labelsVisible !== latest.current.showBuildingNames) {
+          labelsVisible = latest.current.showBuildingNames;
+          catalog = latest.current.buildings;
+          for (const marker of buildingMarkers) marker.remove();
+          buildingMarkers = (catalog ?? []).map((building) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = labelsVisible === false ? "▦" : building.name;
+            button.title = building.name;
+            button.setAttribute("aria-label", building.name);
+            button.style.cssText = "background:#fff;color:#971628;border:1px solid #971628;border-radius:8px;padding:4px 7px;white-space:nowrap;font:600 11px system-ui;cursor:pointer";
+            const marker = new Marker({element: button}).setLngLat([building.longitude, building.latitude]).addTo(instance);
+            button.onfocus = button.onmouseenter = () => { marker.getElement().style.zIndex = "10"; };
+            button.onblur = button.onmouseleave = () => { marker.getElement().style.zIndex = ""; };
+            button.onclick = (event) => {
+              event.stopPropagation();
+              latest.current.onSelectBuilding?.(building);
+            };
+            return marker;
+          });
+        }
         (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
         if (arrivalEntranceId !== highlightedId) {
           instance.setFilter(ARRIVAL_HIGHLIGHT_LAYER, ["==", ["get", "entrance_id"], arrivalEntranceId]);

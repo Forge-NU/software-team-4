@@ -1,0 +1,848 @@
+[
+ {
+  "building_id": "BLDG_CABOT",
+  "name": "Cabot Physical Education Center",
+  "address": "400 Huntington Avenue",
+  "longitude": -71.08966859,
+  "latitude": 42.33934057,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_SNELL",
+  "name": "Snell Library",
+  "address": "376 Huntington Avenue",
+  "longitude": -71.08798018,
+  "latitude": 42.33837667,
+  "record_state": "in_progress",
+  "has_bathrooms": "yes"
+ },
+ {
+  "building_id": "BLDG_MARINO",
+  "name": "Marino Recreation Center",
+  "address": "359-369 Huntington Avenue",
+  "longitude": -71.09035984,
+  "latitude": 42.34031967,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_ISEC",
+  "name": "Interdisciplinary Science and Engineering Complex",
+  "address": "805 Columbus Avenue",
+  "longitude": -71.08692452,
+  "latitude": 42.33768085,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_RPG",
+  "name": "Renaissance Park Garage",
+  "address": "835 Columbus Avenue",
+  "longitude": -71.08842116,
+  "latitude": 42.33629725,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_RYDER",
+  "name": "Ryder Hall",
+  "address": "11 Leon Street",
+  "longitude": -71.09064278,
+  "latitude": 42.33660081,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_140",
+  "name": "140 The Fenway",
+  "address": "140 The Fenway",
+  "longitude": -71.09175876,
+  "latitude": 42.34078875,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_FORSYTH",
+  "name": "Forsyth Building",
+  "address": "70 Forsyth Street",
+  "longitude": -71.08958564,
+  "latitude": 42.33858715,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WVA",
+  "name": "West Village A",
+  "address": "500-510 Parker Street",
+  "longitude": -71.09300792,
+  "latitude": 42.33747044,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_DCA",
+  "name": "Davenport Commons A",
+  "address": "700 Columbus Avenue",
+  "longitude": -71.08482166,
+  "latitude": 42.3378224,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_EGAN",
+  "name": "Egan Engineering/Science Research Center",
+  "address": "120 Forsyth Street",
+  "longitude": -71.08889892,
+  "latitude": 42.33767982,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_MUGAR",
+  "name": "Mugar Life Sciences Building",
+  "address": "330 Huntington Avenue",
+  "longitude": -71.08714829,
+  "latitude": 42.33985525,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WVG",
+  "name": "West Village G",
+  "address": "450 Parker Street",
+  "longitude": -71.09202521,
+  "latitude": 42.33822834,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_SPEARE",
+  "name": "Speare Hall",
+  "address": "10 Speare Place",
+  "longitude": -71.0896764,
+  "latitude": 42.34066011,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_RENAISSANCE_PARK",
+  "name": "Renaissance Park",
+  "address": "1135 Tremont Street",
+  "longitude": -71.08821606,
+  "latitude": 42.33559343,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_DODGE",
+  "name": "Dodge Hall",
+  "address": "324 Huntington Avenue",
+  "longitude": -71.08780742,
+  "latitude": 42.34029906,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WVE",
+  "name": "West Village E",
+  "address": "10-20 Leon Street",
+  "longitude": -71.09175145,
+  "latitude": 42.33655192,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_COLUMBUS_PLACE",
+  "name": "Columbus Place",
+  "address": "716 Columbus Avenue",
+  "longitude": -71.0851774,
+  "latitude": 42.33760867,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_HURTIG",
+  "name": "Hurtig Hall",
+  "address": "334 Huntington Avenue",
+  "longitude": -71.08616343,
+  "latitude": 42.33978055,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_SHILLMAN",
+  "name": "Shillman Hall",
+  "address": "115 Forsyth Street",
+  "longitude": -71.09024087,
+  "latitude": 42.3376029,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WVC",
+  "name": "West Village C",
+  "address": "480 Parker Street (rear)",
+  "longitude": -71.09254068,
+  "latitude": 42.33695362,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_BEHRAKIS",
+  "name": "Behrakis Health Sciences Center",
+  "address": "30 Leon Street",
+  "longitude": -71.09153418,
+  "latitude": 42.3369483,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_KNOWLES",
+  "name": "Knowles Center",
+  "address": "416 Huntington Avenue",
+  "longitude": -71.09084716,
+  "latitude": 42.33919575,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_DCB",
+  "name": "Davenport Commons B",
+  "address": "696 Columbus Avenue",
+  "longitude": -71.08424903,
+  "latitude": 42.33825021,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_CHURCHILL",
+  "name": "Churchill Hall",
+  "address": "380 Huntington Avenue",
+  "longitude": -71.08890074,
+  "latitude": 42.33878044,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_177",
+  "name": "177 Huntington Avenue",
+  "address": "177 Huntington Avenue",
+  "longitude": -71.08278722,
+  "latitude": 42.34494649,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_ROBINSON",
+  "name": "Robinson Hall",
+  "address": "336 Huntington Avenue",
+  "longitude": -71.08672494,
+  "latitude": 42.33926741,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_CULLINANE",
+  "name": "Cullinane Hall",
+  "address": "288 St Botolph Street",
+  "longitude": -71.08653225,
+  "latitude": 42.34009892,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_POWER_PLANT",
+  "name": "Power Plant",
+  "address": "111 Forsyth Street",
+  "longitude": -71.09046699,
+  "latitude": 42.33797676,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_CARGILL",
+  "name": "Cargill Hall",
+  "address": "45 Forsyth Street",
+  "longitude": -71.09108647,
+  "latitude": 42.33890036,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_STEARNS",
+  "name": "Stearns Center",
+  "address": "420 Huntington Avenue",
+  "longitude": -71.09135978,
+  "latitude": 42.33901513,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_MELVIN",
+  "name": "Melvin Hall",
+  "address": "90 The Fenway",
+  "longitude": -71.09117224,
+  "latitude": 42.34211688,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_KERR",
+  "name": "Kerr Hall",
+  "address": "96 The Fenway",
+  "longitude": -71.09126157,
+  "latitude": 42.34188196,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_LATINX",
+  "name": "Latinx Student Cultural Center",
+  "address": "104 Forsyth Street",
+  "longitude": -71.08974733,
+  "latitude": 42.33817504,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_ASIAN_AMERICAN",
+  "name": "Asian American Center",
+  "address": "109 Hemenway Street",
+  "longitude": -71.09033943,
+  "latitude": 42.34318099,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_IV",
+  "name": "International Village",
+  "address": "1155 Tremont St, Boston, MA 02120",
+  "longitude": -71.08924016,
+  "latitude": 42.33510233,
+  "record_state": "in_progress",
+  "has_bathrooms": "yes"
+ },
+ {
+  "building_id": "BLDG_SQUASHBUSTERS",
+  "name": "Badger and Rosen SquashBusters Center",
+  "address": "795A Columbus Avenue",
+  "longitude": -71.08602462,
+  "latitude": 42.33820696,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_CPG",
+  "name": "Columbus Parking Garage",
+  "address": "795 Columbus Avenue",
+  "longitude": -71.08639677,
+  "latitude": 42.33817962,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_780",
+  "name": "780 Columbus Avenue",
+  "address": "780 Columbus Avenue",
+  "longitude": -71.08679505,
+  "latitude": 42.33676734,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_COVENTRY",
+  "name": "Coventry",
+  "address": "10 Coventry Street",
+  "longitude": -71.08594975,
+  "latitude": 42.33694617,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_LIGHTVIEW",
+  "name": "LightView",
+  "address": "744 Columbus Avenue",
+  "longitude": -71.08549606,
+  "latitude": 42.33717457,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WVF",
+  "name": "West Village F",
+  "address": "40 Leon Street",
+  "longitude": -71.09163928,
+  "latitude": 42.33745065,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_OBRYANT",
+  "name": "John D. O’Bryant African American Institute",
+  "address": "40 Leon Street",
+  "longitude": -71.09127127,
+  "latitude": 42.33759456,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_MESERVE",
+  "name": "Meserve Hall",
+  "address": "35-37 Leon Street",
+  "longitude": -71.0908636,
+  "latitude": 42.33764228,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_HOLMES",
+  "name": "Holmes Hall",
+  "address": "39-41 Leon Street",
+  "longitude": -71.09080584,
+  "latitude": 42.33801381,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_NIGHTINGALE",
+  "name": "Nightingale Hall",
+  "address": "105-107 Forsyth Street",
+  "longitude": -71.09009238,
+  "latitude": 42.33810514,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_LAKE",
+  "name": "Lake Hall",
+  "address": "43 Leon Street",
+  "longitude": -71.09058499,
+  "latitude": 42.3382884,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WVH",
+  "name": "West Village H",
+  "address": "440 Huntington Avenue",
+  "longitude": -71.09230093,
+  "latitude": 42.33855566,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_768",
+  "name": "768 Columbus Avenue",
+  "address": "768 Columbus Avenue",
+  "longitude": -71.08619316,
+  "latitude": 42.33716004,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_DANA",
+  "name": "Dana Research Center",
+  "address": "110 Forsyth Street",
+  "longitude": -71.08933552,
+  "latitude": 42.3380897,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_SNELL_ENGINEERING",
+  "name": "Snell Engineering Center",
+  "address": "110 Forsyth Street",
+  "longitude": -71.08885693,
+  "latitude": 42.33829003,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_RUBENSTEIN",
+  "name": "Rubenstein Hall",
+  "address": "464 Huntington Avenue",
+  "longitude": -71.09344728,
+  "latitude": 42.33828996,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_452",
+  "name": "452 Huntington Avenue",
+  "address": "444-452 Huntington Avenue",
+  "longitude": -71.09282668,
+  "latitude": 42.33857099,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_BURSTEIN",
+  "name": "Burstein Hall",
+  "address": "454-458-460 Huntington Ave",
+  "longitude": -71.09327351,
+  "latitude": 42.33840156,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_KARIOTIS",
+  "name": "Kariotis Hall",
+  "address": "55 Forsyth Street",
+  "longitude": -71.09086713,
+  "latitude": 42.33864688,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_DOCKSER",
+  "name": "Dockser Hall",
+  "address": "65 Forsyth Street",
+  "longitude": -71.09047845,
+  "latitude": 42.33867921,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_RICHARDS",
+  "name": "Richards Hall",
+  "address": "360 Huntington Avenue",
+  "longitude": -71.088767,
+  "latitude": 42.339922,
+  "record_state": "in_progress",
+  "has_bathrooms": "yes"
+ },
+ {
+  "building_id": "BLDG_HAYDEN",
+  "name": "Hayden Hall",
+  "address": "370 Huntington Avenue",
+  "longitude": -71.088547,
+  "latitude": 42.339264,
+  "record_state": "in_progress",
+  "has_bathrooms": "yes"
+ },
+ {
+  "building_id": "BLDG_ELL",
+  "name": "Ell Hall",
+  "address": "346 Huntington Avenue",
+  "longitude": -71.08793512,
+  "latitude": 42.33960501,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_CURRY",
+  "name": "Curry Student Center",
+  "address": "346 Huntington Avenue",
+  "longitude": -71.0875682,
+  "latitude": 42.33909937,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_EAST_VILLAGE",
+  "name": "East Village",
+  "address": "291 St Botolph Street",
+  "longitude": -71.08687776,
+  "latitude": 42.34048835,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_HASTINGS",
+  "name": "Hastings Hall",
+  "address": "320 Huntington Avenue",
+  "longitude": -71.08747009,
+  "latitude": 42.34043658,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_271",
+  "name": "271 Huntington Avenue",
+  "address": "271 Huntington Avenue",
+  "longitude": -71.08643166,
+  "latitude": 42.34202889,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_337",
+  "name": "337 Huntington Avenue",
+  "address": "337 Huntington Avenue",
+  "longitude": -71.08893604,
+  "latitude": 42.34073662,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_335",
+  "name": "335A Huntington Avenue",
+  "address": "335A Huntington Avenue",
+  "longitude": -71.08855432,
+  "latitude": 42.34083936,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_319",
+  "name": "319 Huntington Avenue",
+  "address": "319 Huntington Avenue",
+  "longitude": -71.0879451,
+  "latitude": 42.34104935,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_122",
+  "name": "122 St. Stephen Street (Levine Hall)",
+  "address": "122 St. Stephen Street",
+  "longitude": -71.08909073,
+  "latitude": 42.34099455,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_116",
+  "name": "116 St. Stephen Street",
+  "address": "116 St. Stephen Street",
+  "longitude": -71.08890249,
+  "latitude": 42.34106901,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_106",
+  "name": "106 St. Stephen Street (Levine Hall)",
+  "address": "106 St. Stephen Street",
+  "longitude": -71.08853821,
+  "latitude": 42.34121334,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_110",
+  "name": "110 St. Stephen Street",
+  "address": "110 St. Stephen Street",
+  "longitude": -71.08872583,
+  "latitude": 42.3411389,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_LIGHT",
+  "name": "Light Hall",
+  "address": "81-83 St. Stephen Street",
+  "longitude": -71.08815513,
+  "latitude": 42.34181831,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_FENWAY_CENTER",
+  "name": "Fenway Center",
+  "address": "77 St Stephen Street",
+  "longitude": -71.08785981,
+  "latitude": 42.34205637,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_236",
+  "name": "236 Huntington Avenue",
+  "address": "236 Huntington Avenue",
+  "longitude": -71.08403268,
+  "latitude": 42.34302869,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_216",
+  "name": "216 Massachusetts Avenue",
+  "address": "216 Massachusetts Avenue",
+  "longitude": -71.08527225,
+  "latitude": 42.34502591,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_BELVIDERE",
+  "name": "101 Belvidere Street",
+  "address": "101 Belvidere Street",
+  "longitude": -71.08367761,
+  "latitude": 42.34538092,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_KENNEDY",
+  "name": "Kennedy Hall",
+  "address": "115-119 Hemenway Street",
+  "longitude": -71.09044423,
+  "latitude": 42.34298276,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_SMITH",
+  "name": "Smith Hall",
+  "address": "125,129,131 Hemenway Street",
+  "longitude": -71.09057491,
+  "latitude": 42.34251559,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_CAHNERS",
+  "name": "Cahners Hall",
+  "address": "110 The Fenway",
+  "longitude": -71.09151804,
+  "latitude": 42.34147968,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_CUSHING",
+  "name": "Cushing Hall",
+  "address": "102 The Fenway",
+  "longitude": -71.09141394,
+  "latitude": 42.3416751,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_148",
+  "name": "148 Hemenway Street",
+  "address": "148 Hemenway Street",
+  "longitude": -71.09022748,
+  "latitude": 42.34207054,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_142",
+  "name": "142 Hemenway Street",
+  "address": "142 Hemenway Street",
+  "longitude": -71.09038288,
+  "latitude": 42.34183786,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_146",
+  "name": "146 Hemenway Street",
+  "address": "146 Hemenway Street",
+  "longitude": -71.09029637,
+  "latitude": 42.34199178,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_144",
+  "name": "144 Hemenway Street",
+  "address": "144 Hemenway Street",
+  "longitude": -71.09033943,
+  "latitude": 42.34191541,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_LOFTMAN",
+  "name": "Loftman Hall",
+  "address": "163, 157, 153 Hemenway Street",
+  "longitude": -71.09094257,
+  "latitude": 42.34173264,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_STETSON_WEST",
+  "name": "Stetson West",
+  "address": "10 Forsyth Street",
+  "longitude": -71.09064258,
+  "latitude": 42.34095271,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_STETSON_EAST",
+  "name": "Stetson East",
+  "address": "11 Speare Place",
+  "longitude": -71.09020226,
+  "latitude": 42.34135978,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_407",
+  "name": "407 Huntington Avenue",
+  "address": "407 Huntington Avenue",
+  "longitude": -71.09149446,
+  "latitude": 42.33958391,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WVB",
+  "name": "West Village B",
+  "address": "460 Parker Street (rear)",
+  "longitude": -71.09213557,
+  "latitude": 42.33760558,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_RUGGLES",
+  "name": "Ruggles Station",
+  "address": "Ruggles Street at Forsyth Street",
+  "longitude": -71.08910449,
+  "latitude": 42.33712633,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_WILLIS",
+  "name": "Willis Hall",
+  "address": "50 Leon Street",
+  "longitude": -71.09140266,
+  "latitude": 42.33816847,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_GAINSBOROUGH_GARAGE",
+  "name": "Gainsborough Garage",
+  "address": "10 Gainsborough Street",
+  "longitude": -71.08572904,
+  "latitude": 42.34039412,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_300",
+  "name": "300 Massachusetts Avenue",
+  "address": "300 Massachusetts Avenue",
+  "longitude": -71.08516906,
+  "latitude": 42.34327673,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_EXP",
+  "name": "EXP",
+  "address": "815 Columbus Ave",
+  "longitude": -71.08764281,
+  "latitude": 42.33708159,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ },
+ {
+  "building_id": "BLDG_60",
+  "name": "60 Belvidere Street",
+  "address": "60 Belvidere Street",
+  "longitude": -71.08348341,
+  "latitude": 42.34619097,
+  "record_state": "in_progress",
+  "has_bathrooms": "unknown"
+ }
+]

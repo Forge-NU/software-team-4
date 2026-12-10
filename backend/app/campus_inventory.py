@@ -65,6 +65,8 @@ def campus_data() -> dict:
     return {
         "inventory": read("inventory.json"),
         "places": read("places.json"),
+        "directory_places": read("directory-places.json"),
+        "explore": read("explore-directory.json") | read("explore-manual.json"),
         "manifest": read("manifest.json"),
         "overlays": {
             "approaches": read("approaches.geojson"),

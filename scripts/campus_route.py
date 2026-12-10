@@ -18,16 +18,24 @@ from app.campus_routing import PilotError, route
 DEFAULT_INVENTORY = BACKEND / "app/data/campus/inventory.json"
 
 
-def load_graph(db, directory, inventory_path):
+def load_graph(db, directory, inventory_path, *, expanded=False):
     from campus_route_graph import build_graph
     from pyproj.exceptions import ProjError
     from shapely.errors import ShapelyError
 
     try:
-        inventory = json.loads(inventory_path.read_text(encoding="utf-8-sig"))
-        graph_version, entrances, edges, portals, tunnel = build_graph(
-            directory, inventory
-        )
+        if expanded:
+            from campus_step_graph import build_campus
+
+            inventory, graph = build_campus(directory)
+            graph_version, entrances, edges, portals, tunnel = graph
+        else:
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8-sig"))
+            graph_version, entrances, edges, portals, tunnel = build_graph(
+                directory, inventory
+            )
+            edges = [(*edge, None, False, False, False, True, True) for edge in edges]
+            entrances = [(*door, False) for door in entrances]
     except (
         OSError,
         ValueError,
@@ -48,13 +56,17 @@ def load_graph(db, directory, inventory_path):
     db.execute("DELETE FROM forge_routing_pilot.entrances")
     with db.cursor() as cursor:
         cursor.executemany(
-            """INSERT INTO forge_routing_pilot.edges (source, target, path_id, geom)
-               VALUES (%s, %s, %s, ST_GeomFromWKB(decode(%s, 'hex'), 26986))""",
+            """INSERT INTO forge_routing_pilot.edges
+               (source, target, path_id, geom, segment_index, has_steps, needs_review,
+                elevator, forward_ok, backward_ok)
+               VALUES (%s, %s, %s, ST_GeomFromWKB(decode(%s, 'hex'), 26986),
+                       %s, %s, %s, %s, %s, %s)""",
             edges,
         )
         cursor.executemany(
             """INSERT INTO forge_routing_pilot.entrances
-               (entrance_id, building_ids, vertex_id, approach_type) VALUES (%s, %s, %s, %s)""",
+               (entrance_id, building_ids, vertex_id, approach_type, avoid_ok)
+               VALUES (%s, %s, %s, %s, %s)""",
             entrances,
         )
         cursor.executemany(
@@ -68,10 +80,11 @@ def load_graph(db, directory, inventory_path):
             tunnel,
         )
     db.execute(
-        """INSERT INTO forge_routing_pilot.build (graph_version, inventory_version)
-           VALUES (%s, %s) ON CONFLICT (singleton) DO UPDATE
-           SET graph_version = EXCLUDED.graph_version, inventory_version = EXCLUDED.inventory_version""",
-        (graph_version, inventory["inventoryVersion"]),
+        """INSERT INTO forge_routing_pilot.build (graph_version, inventory_version, campus_snapshot)
+           VALUES (%s, %s, %s::jsonb) ON CONFLICT (singleton) DO UPDATE
+           SET graph_version = EXCLUDED.graph_version, inventory_version = EXCLUDED.inventory_version,
+               campus_snapshot = EXCLUDED.campus_snapshot""",
+        (graph_version, inventory["inventoryVersion"], json.dumps(inventory) if expanded else None),
     )
     return {
         "graph_version": graph_version,
@@ -79,7 +92,7 @@ def load_graph(db, directory, inventory_path):
         "edges": len(edges),
         "tunnel_portals": [portal[0] for portal in portals],
         "attached_entrances": [
-            key for key, _, vertex, _ in entrances if vertex is not None
+            key for key, _, vertex, *_ in entrances if vertex is not None
         ],
     }
 
@@ -92,9 +105,12 @@ def main():
     )
     load.add_argument("qgis_project", type=Path)
     load.add_argument("--inventory", type=Path, default=DEFAULT_INVENTORY)
+    load.add_argument("--expanded", action="store_true", help="Use extension/ready plus reviewed stair ranges")
     query = commands.add_parser("route", help="Route between two stable entrance IDs")
     query.add_argument("from_entrance_id")
     query.add_argument("to_entrance_id")
+    query.add_argument("--avoid-steps", action="store_true")
+    query.add_argument("--step-weight", type=float, default=1, help="Stair distance multiplier, 1–1000")
     query.add_argument(
         "--accessible", action="store_true", help="Require a verified accessible route"
     )
@@ -115,10 +131,14 @@ def main():
         with psycopg.connect(dsn, connect_timeout=5, row_factory=dict_row) as db:
             if args.command == "load":
                 result = load_graph(
-                    db, args.qgis_project / "data" / "review", args.inventory
+                    db,
+                    args.qgis_project / ("extension" if args.expanded else "data/review"),
+                    args.inventory,
+                    expanded=args.expanded,
                 )
             else:
-                result = route(db, args.from_entrance_id, args.to_entrance_id)
+                result = route(db, args.from_entrance_id, args.to_entrance_id,
+                               avoid_steps=args.avoid_steps, step_weight=args.step_weight)
     except PilotError as exc:
         print(json.dumps({"error": exc.code, "message": str(exc)}), file=sys.stderr)
         return exc.status

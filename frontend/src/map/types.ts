@@ -44,6 +44,9 @@ export type RenderProof = {
   renderer: "web" | "native";
 };
 export type CampusMapProps = {
+  showBuildingNames?: boolean;
+  buildings?: import("./walking-route-data").CampusBuilding[];
+  onSelectBuilding?: (building: import("./walking-route-data").CampusBuilding) => void;
   frame: MapFrame | null;
   route: WalkingRoute | null;
   destinationFocus: MapSelection | null;

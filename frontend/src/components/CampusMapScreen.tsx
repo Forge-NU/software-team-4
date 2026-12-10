@@ -1,4 +1,6 @@
-import { router } from "expo-router";
+import BuildingDetails from "@/components/BuildingDetails";
+import { router, useLocalSearchParams } from "expo-router";
+import { pointParams, type CampusBuilding } from "@/map/walking-route-data";
 import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import {
@@ -10,6 +12,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from "react-native";
 
@@ -25,8 +28,11 @@ import type { Entrance } from "@/map/types";
 import { entranceLabel } from "@/map/walking-route";
 import MapFilterList from "@/components/MapFilterList";
 import { useMapFilters } from "@/state/map-filters";
+import { useWalkingStart } from "@/map/useWalkingStart";
+import { MAP_PREVIEW } from "@/map/preview";
+import { useAvoidSteps } from "@/state/walking";
+import WalkingRouteControls from "@/components/WalkingRouteControls";
 
-const noop = () => {};
 
 function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
   status: LocationStatus;
@@ -95,7 +101,7 @@ function PlaceDetail({ pin, onClose }: { pin: PlacePin; onClose: () => void }) {
   );
 }
 
-export default function CampusMapScreen() {
+export default function CampusMapScreen({ routing = false }: { routing?: boolean }) {
   const mapSession = useMapSession();
   const places = usePlacePins();
   const [selectedPlace, setSelectedPlace] = useState<PlacePin | null>(null);
@@ -126,6 +132,30 @@ export default function CampusMapScreen() {
       setRequestingLocation(false);
     }
   };
+  const [avoidSteps] = useAvoidSteps();
+  const walking = useWalkingStart(mapSession.apiBase, routing && avoidSteps);
+  const params = useLocalSearchParams<{ destination?: string; longitude?: string; latitude?: string }>();
+  const [building, setBuilding] = useState<CampusBuilding | null>(null);
+  const [showBuildingNames, setShowBuildingNames] = useState(true);
+  const [buildingQuery, setBuildingQuery] = useState("");
+  const selectBuilding = (next: CampusBuilding) => {
+    setBuilding(next);
+    setExploring(false);
+    setNavigationError("");
+    setBuildingQuery("");
+  };
+  const [exploring, setExploring] = useState(false);
+  const [navigationError, setNavigationError] = useState("");
+  const navigate = async () => {
+    if (!building) return;
+    const position = userLocation.location;
+    if (!position || Date.now() - position.timestamp > 30000) {
+      await locate();
+      setNavigationError("Tap Navigate again when your current location appears.");
+      return;
+    }
+    router.push({ pathname: "/route", params: { destination: building.building_id, ...pointParams(position.coordinate) } });
+  };
   const [mapError, setMapError] = useState<string | null>(null);
   const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
   const selection = mapSession.frame?.selection;
@@ -134,17 +164,22 @@ export default function CampusMapScreen() {
     <View style={styles.screen}>
       <ScrollView
         contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <MapFilterList />
+        {!routing && !MAP_PREVIEW ? <MapFilterList /> : null}
         <View style={styles.mapCard}>
           <View style={styles.map}>
             <MapView frame={mapSession.frame} route={null} destinationFocus={null}
-              arrivalEntranceId="" routeStart={null}
-              walkingPaths={null} showWalkingNetwork={false} routeStartDraggable={false} indoorRouting={false}
-              onMoveRouteStart={noop}
+              buildings={routing ? undefined : walking.planner?.options.catalog}
+              showBuildingNames={showBuildingNames}
+              onSelectBuilding={selectBuilding}
+              arrivalEntranceId="" routeStart={routing ? walking.planner?.start ?? null : null}
+              walkingPaths={routing ? walking.planner?.options.walking_paths ?? null : null} showWalkingNetwork={routing}
+              routeStartDraggable={!walking.planner?.snapping} indoorRouting={false}
+              onMoveRouteStart={(coordinate) => void walking.moveStart(coordinate)}
               userLocation={userLocation.location} recenterRequest={recenterRequest} active={mapSession.active}
-              places={shown} selectedPlaceId={selectedPlace?.id ?? null} onSelectPlace={setSelectedPlace}
+              places={routing || MAP_PREVIEW ? undefined : shown} selectedPlaceId={selectedPlace?.id ?? null} onSelectPlace={setSelectedPlace}
               onApplied={mapSession.onApplied} onInvalidated={mapSession.onInvalidated}
               onSelect={setSelectedEntrance} onError={setMapError} />
             <Pressable accessibilityRole="button" accessibilityLabel="Show my location"
@@ -158,7 +193,7 @@ export default function CampusMapScreen() {
           </View>
           {showLocationBanner ? <LocationBanner status={userLocation.status} canAskAgain={userLocation.canAskAgain}
             onRetry={() => void locate()} onDismiss={() => setLocateTapped(false)} /> : null}
-          {places.loading ? <View style={styles.placesStatus} testID="places-loading">
+          {!routing && !MAP_PREVIEW && (places.loading ? <View style={styles.placesStatus} testID="places-loading">
             <ActivityIndicator size="small" color="#6D7484" />
             <Text style={styles.placesStatusText}>Loading campus places…</Text>
           </View> : places.failed.length ? <View style={styles.locationBanner} accessibilityRole="alert" testID="places-error">
@@ -170,9 +205,52 @@ export default function CampusMapScreen() {
             <Pressable accessibilityRole="button" onPress={places.retry} hitSlop={6}>
               <Text style={styles.locationBannerAction}>Retry</Text>
             </Pressable>
-          </View> : null}
+          </View> : null)}
           {selectedPlace ? <PlaceDetail pin={selectedPlace} onClose={() => setSelectedPlace(null)} /> : null}
+          {routing && mapSession.apiBase !== null ? <WalkingRouteControls walking={walking} /> : null}
+          {routing && params.destination && params.longitude && params.latitude ? <Pressable accessibilityRole="button"
+            onPress={() => router.push({pathname: "/walking-arrival", params: {
+              destination: params.destination,
+              ...pointParams(userLocation.location?.coordinate ?? [Number(params.longitude), Number(params.latitude)]),
+              avoid_steps: String(avoidSteps),
+            }})}><Text>Route to selected building from current location</Text></Pressable> : null}
+          {!routing ? <View style={{padding: 16, gap: 8}}>
+            <Pressable accessibilityRole="switch" accessibilityLabel="Show building names"
+              accessibilityState={{checked: showBuildingNames}} aria-checked={showBuildingNames}
+              onPress={() => setShowBuildingNames((value) => !value)}
+              style={({pressed}) => ({padding: 12, borderRadius: 10, backgroundColor: pressed ? "#dce6f0" : "#eef3f8", flexDirection: "row", justifyContent: "space-between"})}>
+              <Text style={{fontWeight: "700", color: "#24374d"}}>Show building names</Text>
+              <Text style={{fontWeight: "700", color: showBuildingNames ? "#235e54" : "#465366"}}>{showBuildingNames ? "On" : "Off"}</Text>
+            </Pressable>
+            <TextInput accessibilityLabel="Find a building" placeholder="Find a building" value={buildingQuery}
+              onChangeText={setBuildingQuery} style={{borderWidth: 1, borderColor: "#666", borderRadius: 8, padding: 10}} />
+            {buildingQuery.trim() ? walking.planner?.options.catalog?.filter((item) =>
+              item.name.toLowerCase().includes(buildingQuery.trim().toLowerCase())).slice(0, 8).map((item) =>
+                <Pressable key={item.building_id} accessibilityRole="button" onPress={() => selectBuilding(item)}>
+                  <Text style={{paddingVertical: 8}}>{item.name}</Text>
+                </Pressable>) : null}
+          </View> : null}
+          {!routing && building ? <View style={{ padding: 16, gap: 10 }}>
+            <Text accessibilityRole="header" style={{ fontWeight: "700" }}>{building.name}</Text>
+            <View style={{flexDirection: "row", gap: 10}}>
+              <Pressable accessibilityRole="button" accessibilityState={{expanded: exploring}}
+                onPress={() => setExploring(!exploring)}
+                style={({pressed}) => ({flex: 1, padding: 13, borderWidth: 1, borderColor: "#971628", borderRadius: 10, backgroundColor: exploring || pressed ? "#fce7eb" : "#fff"})}>
+                <Text style={{textAlign: "center", color: "#971628", fontWeight: "700"}}>{exploring ? "Hide details" : "Explore"}</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" onPress={() => void navigate()}
+                style={({pressed}) => ({flex: 1, padding: 14, borderRadius: 10, backgroundColor: pressed ? "#701124" : "#971628"})}>
+                <Text style={{textAlign: "center", color: "#fff", fontWeight: "700"}}>Navigate →</Text>
+              </Pressable>
+            </View>
+            {navigationError ? <Text accessibilityRole="alert">{navigationError}</Text> : null}
+            {exploring ? <BuildingDetails building={building}
+              entrances={(walking.planner?.options.building_maps[building.building_id]?.entrances.features ?? []).map((f) => ({
+                id: String(f.id), name: entranceLabel(f.properties.name), approach: f.properties.approach_type ?? "Unknown approach",
+              }))} /> : null}
+          </View> : null}
           <View style={styles.legend}>
+            {!MAP_PREVIEW ? <>
             <Text style={styles.legendTitle} testID="map-selection-title">
               {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}
             </Text>
@@ -201,6 +279,7 @@ export default function CampusMapScreen() {
                 ? selection ? "Live map" : "Waiting for an entrance selection."
                 : "Map control offline · showing last selection"}
             </Text>
+            </> : null}
             {mapError ? <Text accessibilityRole="alert" style={styles.mapStatus}>{mapError}</Text> : null}
             <Text style={styles.mapSource}>
               <Text accessibilityRole="link" onPress={() => void Linking.openURL("https://openfreemap.org/")}>© OpenFreeMap</Text>

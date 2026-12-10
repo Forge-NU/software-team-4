@@ -1,8 +1,10 @@
+import { useUserLocation } from "@/map/useUserLocation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MapView } from "@/components/MapView";
+import AvoidStepsToggle from "@/components/AvoidStepsToggle";
 import { colors } from "@/constants/colors";
 import type { Entrance } from "@/map/types";
 import { mapApiUrl } from "@/map/useMapSession";
@@ -11,30 +13,35 @@ import {
   ROUTE_FINISH_COLOR, SURFACE_APPROACH_COLOR, TUNNEL_COLOR, type WalkingRoute,
 } from "@/map/walking-route";
 import {
-  arrivalMap, getRouteData, pointParams, ROUTING_UNAVAILABLE, type RouteOptions, type StartPoint,
+  arrivalMap, getRouteData, pointParams, routeUrl, snapStart, ROUTING_UNAVAILABLE, type RouteOptions, type StartPoint,
 } from "@/map/walking-route-data";
 
 const noop = () => {};
 
 function approachLabel(entrance: Entrance) {
-  const { approach_type, building_ids } = entrance.properties;
-  const approach = approach_type === "ramp" ? "Ramp" : approach_type === "steps" ? "Stairs" : "Approach unknown";
+  const { approach_type, building_ids, portal_access } = entrance.properties;
+  const kind = approach_type === "tunnel" ? portal_access : approach_type;
+  const approach = kind === "ramp" ? "Ramp" : kind === "steps" || kind === "stair case" ? "Stairs"
+    : kind === "elevator" ? "Elevator" : kind === "level" ? "Level approach" : "Approach unknown";
   return building_ids.length > 1 ? approach + " · Shared doorway" : approach;
 }
 
-export default function WalkingArrivalScreen({ destinationId, start, indoor, onBack }: {
+export default function WalkingArrivalScreen({ destinationId, start, indoor, avoidSteps, onChangeAvoidSteps, onBack }: {
   destinationId: string | undefined;
   start: StartPoint | null;
   indoor: boolean;
+  avoidSteps: boolean;
+  onChangeAvoidSteps: (enabled: boolean) => void;
   onBack: () => void;
 }) {
+  const { location: liveLocation } = useUserLocation();
   const insets = useSafeAreaInsets();
   const base = mapApiUrl();
-  const endpoint = base ? base + "/map/pilot-route" : null;
   const scroll = useRef<ScrollView>(null);
   const pending = useRef<AbortController | null>(null);
   const [options, setOptions] = useState<RouteOptions | null>(null);
-  const [loadError, setLoadError] = useState(false);
+  const [origin, setOrigin] = useState<StartPoint | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [closest, setClosest] = useState("");
@@ -50,32 +57,42 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
   const selected = chosen ?? closest;
 
   useEffect(() => {
-    if (!endpoint || !start || !destinationId) return;
+    if (base === null || !start || !destinationId) return;
     const controller = new AbortController();
     let disposed = false;
-    async function loadOptions(url: string, origin: StartPoint) {
+    async function loadOptions(url: string, requested: StartPoint) {
       let available: RouteOptions;
+      let snapped: StartPoint;
       try {
-        available = await getRouteData<RouteOptions>(url + "/options", controller);
-      } catch {
-        if (!disposed) setLoadError(true);
+        [available, snapped] = await Promise.all([
+          getRouteData<RouteOptions>(routeUrl(url, "options", avoidSteps), controller),
+          snapStart(url, requested, avoidSteps, controller),
+        ]);
+      } catch (failure) {
+        if (!disposed) setLoadError(!controller.signal.aborted && failure instanceof Error
+          ? failure.message : ROUTING_UNAVAILABLE);
         return;
       }
       if (disposed) return;
+      setOrigin(snapped);
       setOptions(available);
       const buildingId = available.destinations.find(({ id }) => id === destinationId)?.building_id;
       if (indoor || !buildingId || !available.building_maps[buildingId]) return;
-      const params = new URLSearchParams({ ...pointParams(origin), building_id: buildingId });
+      const params = { ...pointParams(snapped), building_id: buildingId };
       try {
-        const result = await getRouteData<{ entrance_id: string }>(url + "/closest-entrance?" + params, controller);
-        if (!disposed) setClosest(result.entrance_id);
+        const result = await getRouteData<{ entrance_id: string }>(
+          routeUrl(url, "closest-entrance", avoidSteps, params), controller,
+        );
+        if (!disposed && available.building_maps[buildingId].entrances.features.some(
+          ({ properties }) => properties.entrance_id === result.entrance_id,
+        )) setClosest(result.entrance_id);
       } catch {
         // The visitor can still select a door manually if a recommendation is unavailable.
       }
     }
-    void loadOptions(endpoint, start);
+    void loadOptions(base, start);
     return () => { disposed = true; controller.abort(); };
-  }, [endpoint, start, destinationId, indoor, attempt]);
+  }, [base, start, destinationId, indoor, avoidSteps, attempt]);
 
   useEffect(() => () => { pending.current?.abort(); pending.current = null; }, []);
 
@@ -87,15 +104,18 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
   }
 
   async function confirm() {
-    if (!endpoint || !start || pending.current || !doors?.some(({ id }) => id === selected)) return;
+    if (base === null || !origin || pending.current || !canConfirm) return;
     const controller = new AbortController();
     pending.current = controller;
     setLoading(true);
     setRouteError(null);
     const target = indoor ? "to_tunnel_entrance_id" : "to_building_entrance_id";
-    const params = new URLSearchParams({ ...pointParams(start), [target]: selected });
+    const params = { ...pointParams(origin), [target]: selected };
     try {
-      const result = await getRouteData<WalkingRoute>(endpoint + "/from-point?" + params, controller);
+      const result = await getRouteData<WalkingRoute>(routeUrl(base, "from-point", avoidSteps, params), controller);
+      if (avoidSteps && result.step_paths?.length !== 0) {
+        throw new Error("Could not confirm that this route avoids mapped stairs. Try another entrance.");
+      }
       if (pending.current === controller) {
         setRoute(result);
         scroll.current?.scrollTo({ y: 0, animated: true });
@@ -112,7 +132,7 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
     }
   }
 
-  const canConfirm = !loading && Boolean(doors?.some(({ id }) => id === selected));
+  const canConfirm = !loading && Boolean(origin && doors?.some(({ properties }) => properties.entrance_id === selected));
 
   return (
     <View style={styles.screen}>
@@ -123,14 +143,15 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
         </View>
       </View>
       <ScrollView ref={scroll} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}>
+        <AvoidStepsToggle value={avoidSteps} onChange={onChangeAvoidSteps} />
         {selection && options ? (
           <View style={styles.mapCard}>
             <View style={styles.map}>
               <MapView frame={null} route={route} destinationFocus={selection}
-                arrivalEntranceId={chosen ?? ""}
+                arrivalEntranceId={selected}
                 routeStart={route?.geometry.coordinates[0] ?? null} walkingPaths={options.walking_paths}
                 routeStartDraggable={false} indoorRouting={indoor} onMoveRouteStart={noop}
-                userLocation={null} recenterRequest={0} active
+                userLocation={liveLocation} recenterRequest={0} active
                 onApplied={noop} onInvalidated={noop} onSelect={choose} onError={setMapError} />
               <View pointerEvents="none" style={styles.badge} accessibilityLiveRegion="polite">
                 {route ? <Text style={styles.badgeText} testID="walking-route-result">
@@ -138,6 +159,10 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
                 </Text> : <Text style={styles.badgeText} testID="destination-map-focus">{selection.building.name}</Text>}
               </View>
             </View>
+            {route ? <Text style={styles.routeSummary} testID="walking-route-access" accessibilityLiveRegion="polite">
+              {route.step_paths?.length ? "Includes mapped stairs" : route.step_paths ? "No mapped stairs on this route" : "Stair information unavailable"}
+              {route.uses_elevator ? " · Uses an elevator" : ""}{" · Accessibility unverified"}
+            </Text> : null}
             {mapError ? <Text accessibilityRole="alert" style={styles.caption}>{mapError}</Text> : null}
             <Text style={styles.credit}>
               <Text accessibilityRole="link" onPress={() => void Linking.openURL("https://openfreemap.org/")}>© OpenFreeMap</Text>
@@ -153,11 +178,15 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
             </Pressable>
             <Text accessibilityRole="header" style={styles.sectionTitle}>{indoor ? "Tunnel entrances" : "Outdoor entrances"}</Text>
           </View>
-          {!start || !destinationId || !endpoint || (options && !destination) ? (
+          {!start || !destinationId || base === null ? (
             <Text accessibilityRole="alert" style={styles.caption}>Go back to choose a destination and start point.</Text>
+          ) : options && !destination ? (
+            <Text accessibilityRole="alert" style={styles.caption}>
+              No matching entrance for this destination. Change the filter or go back to choose another destination.
+            </Text>
           ) : loadError ? <>
-            <Text accessibilityRole="alert" style={styles.caption}>{ROUTING_UNAVAILABLE}</Text>
-            <Pressable accessibilityRole="button" onPress={() => { setLoadError(false); setAttempt((value) => value + 1); }}
+            <Text accessibilityRole="alert" style={styles.caption}>{loadError}</Text>
+            <Pressable accessibilityRole="button" onPress={() => { setLoadError(null); setAttempt((value) => value + 1); }}
               style={styles.primary}>
               <Text style={styles.primaryText}>Retry</Text>
             </Pressable>
@@ -175,7 +204,7 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
                       <View aria-hidden style={[styles.radio, checked && styles.radioChecked]} />
                       <View style={styles.choiceText}>
                         <Text style={styles.choiceName}>{entranceLabel(door.properties.name)}</Text>
-                        {!indoor ? <Text style={styles.caption}>{approachLabel(door)}</Text> : null}
+                        <Text style={styles.caption}>{approachLabel(door)}</Text>
                         {id === closest ? <Text style={styles.closestText}>Closest by walking distance</Text> : null}
                       </View>
                     </Pressable>
@@ -197,10 +226,11 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, onB
                     <Text style={{ color: TUNNEL_COLOR }}>● Tunnel</Text>
                   </Text>
                 </View>
-              ) : <Text style={styles.caption}><Text style={{ color: ROUTE_FINISH_COLOR }}>● Finish</Text>{"  ·  Accessibility unverified"}</Text>}
+              ) : <Text style={[styles.caption, { color: ROUTE_FINISH_COLOR }]}>● Finish</Text>}
               {routeError ? <Text accessibilityRole="alert" style={styles.caption}>{routeError}</Text> : null}
           </> : <Text style={styles.caption}>
-            {indoor ? "No mapped tunnel entrances for this destination." : "No mapped outdoor entrances for this destination."}
+            {avoidSteps ? `No matching ${indoor ? "tunnel" : "outdoor"} entrances with Avoid steps on.`
+              : indoor ? "No mapped tunnel entrances for this destination." : "No mapped outdoor entrances for this destination."}
           </Text>}
         </View>
       </ScrollView>
@@ -219,6 +249,7 @@ const styles = StyleSheet.create({
   map: { height: 320, backgroundColor: "#EEF1F4" },
   badge: { position: "absolute", top: 12, left: 12, backgroundColor: colors.white, borderRadius: 8, paddingVertical: 7, paddingHorizontal: 10 },
   badgeText: { color: "#163C67", fontSize: 13, fontWeight: "700" },
+  routeSummary: { color: "#163C67", fontSize: 13, lineHeight: 18, fontWeight: "600", paddingHorizontal: 12, paddingTop: 10 },
   credit: { color: "#58616B", fontSize: 10, paddingHorizontal: 12, paddingVertical: 6 },
   panel: { backgroundColor: colors.white, padding: 14, gap: 10, borderRadius: 12 },
   panelHeading: { marginTop: -8 },

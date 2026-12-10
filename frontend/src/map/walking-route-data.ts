@@ -3,20 +3,23 @@ import type { FeatureCollection, LineString, Point } from "geojson";
 import type { MapSelection } from "./types";
 
 export type StartPoint = [longitude: number, latitude: number];
-export type RouteStartState = {
-  start: StartPoint | null;
-  walkingPaths: FeatureCollection<LineString> | null;
-  snapping: boolean;
-};
 export type Destination = { id: string; name: string; building_id: string } &
   ({ kind: "building"; center: StartPoint } | { kind: "place" });
 type TunnelEntrance = {
   id: string;
   name: string;
   building_id: string;
+  approach_type?: string | null;
   point: Point & { coordinates: StartPoint };
 };
+export type CampusBuilding = {
+  building_id: string; name: string; longitude: number; latitude: number;
+  address?: string; has_bathrooms?: string;
+  official_address?: string; description?: string; building_use?: string; directory_source?: string;
+  places: { place_id: string; name: string; category?: string; floor?: string; room?: string; hours?: string; detail?: string }[];
+};
 export type RouteOptions = {
+  catalog?: CampusBuilding[];
   destinations: Destination[];
   building_maps: Record<string, MapSelection>;
   start: StartPoint | null;
@@ -25,6 +28,23 @@ export type RouteOptions = {
 };
 
 export const ROUTING_UNAVAILABLE = "Walking routes are unavailable right now.";
+
+export function routeUrl(
+  base: string, action: "options" | "snap" | "closest-entrance" | "from-point",
+  avoidSteps: boolean, params: Record<string, string> = {},
+) {
+  const query = new URLSearchParams(params);
+  if (avoidSteps) query.set("avoid_steps", "true");
+  const suffix = query.toString();
+  return `${base}/map/pilot-route/${action}${suffix ? "?" + suffix : ""}`;
+}
+
+export async function snapStart(base: string, point: StartPoint, avoidSteps: boolean, controller: AbortController) {
+  const result = await getRouteData<{ coordinates: StartPoint }>(
+    routeUrl(base, "snap", avoidSteps, pointParams(point)), controller,
+  );
+  return result.coordinates;
+}
 
 export async function getRouteData<T>(url: string, controller: AbortController): Promise<T> {
   const timeout = setTimeout(() => controller.abort(), 5000);
@@ -59,12 +79,12 @@ export function arrivalMap(options: RouteOptions, destination: Destination, indo
       : [center[0], center[1], center[0], center[1]],
     entrances: {
       type: "FeatureCollection",
-      features: portals.map(({ id: entranceId, name: label, point }) => ({
+      features: portals.map(({ id: entranceId, name: label, point, approach_type }) => ({
         type: "Feature",
         id: entranceId,
         geometry: point,
         properties: {
-          entrance_id: entranceId, name: label, approach_type: "tunnel", building_ids: [id],
+          entrance_id: entranceId, name: label, approach_type: "tunnel", portal_access: approach_type, building_ids: [id],
           building_names: [name], step_free_status: null, verification_status: null,
         },
       })),

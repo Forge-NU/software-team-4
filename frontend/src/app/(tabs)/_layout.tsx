@@ -2,6 +2,7 @@ import { Tabs } from "expo-router/js-tabs";
 import { SymbolView } from "expo-symbols";
 
 import { colors } from "@/constants/colors";
+import { MAP_PREVIEW } from "@/map/preview";
 
 export default function TabLayout() {
   return (
@@ -47,6 +48,7 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Protected guard={!MAP_PREVIEW}>
       <Tabs.Screen
         name="events"
         options={{
@@ -94,6 +96,7 @@ export default function TabLayout() {
           ),
         }}
       />
+      </Tabs.Protected>
     </Tabs>
   );
 }

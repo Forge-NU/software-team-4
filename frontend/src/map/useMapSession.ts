@@ -3,9 +3,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
 
 import type { MapFrame, RenderProof } from "./types";
+import { MAP_PREVIEW } from "./preview";
 
 export function mapApiUrl() {
   const configured = process.env.EXPO_PUBLIC_MAP_API_URL;
+  if (configured === "same-origin" || configured === "/" || (!configured && MAP_PREVIEW)) {
+    // An empty prefix produces root-relative URLs in the browser and during static rendering.
+    return Platform.OS === "web" ? "" : null;
+  }
   if (configured) return configured.replace(/\/$/, "");
   if (Platform.OS === "web" && typeof window !== "undefined") {
     return `${window.location.protocol}//${window.location.hostname}:8000`;
@@ -34,7 +39,7 @@ export function useMapSession() {
   const current = useRef<MapFrame | null>(null);
   const base = mapApiUrl();
   const session = process.env.EXPO_PUBLIC_MAP_SESSION ?? "campus";
-  const endpoint = base ? `${base}/map/sessions/${encodeURIComponent(session)}` : null;
+  const endpoint = base !== null && !MAP_PREVIEW ? `${base}/map/sessions/${encodeURIComponent(session)}` : null;
   const active = focused && foreground && visible;
 
   useFocusEffect(useCallback(() => {

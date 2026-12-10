@@ -1,0 +1,2 @@
+ready/*.geojson -text whitespace=cr-at-eol
+ready/Buildings.json -text whitespace=cr-at-eol
