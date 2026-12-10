@@ -12,6 +12,11 @@ class Settings(BaseSettings):
     database_url: str
     # Local pgRouting database. Empty until the walking graph is loaded.
     forge_routing_dsn: str | None = None
+    # Ask sends the question to this provider. Empty falls back to the local catalog search.
+    llm_provider: str | None = None
+    llm_model: str | None = None
+    anthropic_api_key: str | None = None
+    openai_api_key: str | None = None
 
 
 settings = Settings()
