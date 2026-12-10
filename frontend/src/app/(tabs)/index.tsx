@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 export default function MapScreen() {
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Campus Map" subtitle="Northeastern University, Boston" />
+      <Header title="Campus Map" />
       <CampusMapScreen />
     </View>
   );
