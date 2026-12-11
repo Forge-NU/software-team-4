@@ -2,20 +2,16 @@
 // renderers use PlacePin and never parse endpoint responses themselves.
 import type { FeatureCollection, Point } from "geojson";
 
-import type { CampusEvent } from "@/api/events";
-import type { ApiBathroom, ApiBuilding, ApiDiningLocation } from "@/api/places";
+import type { ApiBuilding } from "@/api/places";
 import { pinColor } from "./map-filters";
 
-export type PinCategory = "building" | "dining" | "resource" | "event";
+export type PinCategory = "building";
 
 export type PlacePin = {
   /** Unique across categories, for example "dining-3". */
   id: string;
   category: PinCategory;
-  /**
-   * building: "residential", "academic", "study_space" or null when its type isn't known;
-   * dining: "dining_dollars" or "dining"; resource: "restroom"; event: the event category.
-   */
+  /** building: "residential", "academic", "study_space" or null when its type isn't known. */
   subtype: string | null;
   name: string;
   latitude: number;
@@ -32,25 +28,14 @@ export const PLACE_LAYER = "campus-place-pins";
 export const PLACE_SELECTED_LAYER = "campus-place-selected";
 
 type Coordinates = { latitude: number; longitude: number };
-type BuildingIndex = Map<number, ApiBuilding>;
 
 function validPoint(latitude: number | null, longitude: number | null): Coordinates | null {
   return latitude !== null && longitude !== null && Number.isFinite(latitude) && Number.isFinite(longitude)
     ? { latitude, longitude } : null;
 }
 
-function buildingPoint(buildings: BuildingIndex, buildingId: number | null) {
-  const building = buildingId === null ? undefined : buildings.get(buildingId);
-  return building ? validPoint(building.latitude, building.longitude) : null;
-}
-
 function compact(lines: (string | null | undefined | false)[]) {
   return lines.filter((line): line is string => typeof line === "string" && line.trim() !== "");
-}
-
-function floorLabel(floor: number | null) {
-  if (floor === null) return null;
-  return floor < 0 ? `Basement ${-floor}` : floor === 0 ? "Ground floor" : `Floor ${floor}`;
 }
 
 // Building categories from /buildings, most specific first. A building shows under its first match.
@@ -63,10 +48,6 @@ const BUILDING_TYPES: [externalId: string, subtype: string][] = [
 function buildingType(building: ApiBuilding) {
   const categories = building.categories ?? [];
   return BUILDING_TYPES.find(([externalId]) => categories.includes(externalId))?.[1] ?? null;
-}
-
-export function indexBuildings(buildings: ApiBuilding[]): BuildingIndex {
-  return new Map(buildings.map((building) => [building.building_id, building]));
 }
 
 export function buildingPins(buildings: ApiBuilding[]): PlacePin[] {
@@ -82,67 +63,7 @@ export function buildingPins(buildings: ApiBuilding[]): PlacePin[] {
   });
 }
 
-export function diningPins(dining: ApiDiningLocation[]): PlacePin[] {
-  return dining.flatMap((place) => {
-    const point = validPoint(place.latitude, place.longitude);
-    if (!point) return [];
-    return [{
-      id: `dining-${place.dining_id}`, category: "dining",
-      subtype: place.accepts_dining_dollars ? "dining_dollars" : "dining", name: place.name,
-      ...point, building_id: null, routeTo: place.name,
-      details: compact([
-        place.accepts_dining_dollars && "Accepts Dining Dollars",
-        place.accepts_husky_dollars && "Accepts Husky Dollars",
-      ]),
-    }];
-  });
-}
-
-/**
- * /bathrooms already falls back to the building's point, so a restroom without
- * one has no building and is skipped. `buildings` only adds the building name.
- */
-export function bathroomPins(bathrooms: ApiBathroom[], buildings: BuildingIndex): PlacePin[] {
-  return bathrooms.flatMap((bathroom) => {
-    const point = validPoint(bathroom.latitude, bathroom.longitude);
-    if (!point) return [];
-    const building = bathroom.building_id === null ? undefined : buildings.get(bathroom.building_id);
-    return [{
-      id: `resource-${bathroom.id}`, category: "resource", subtype: "restroom", name: bathroom.name,
-      ...point, building_id: bathroom.building_id, routeTo: building?.name ?? bathroom.name,
-      details: compact([
-        building?.name,
-        [floorLabel(bathroom.floor), bathroom.room_number && `Room ${bathroom.room_number}`].filter(Boolean).join(" · "),
-        bathroom.is_gender_neutral && "Gender-neutral",
-        bathroom.is_accessible === true && "Accessible",
-        bathroom.availability_note,
-      ]),
-    }];
-  });
-}
-
-function eventTime(start: string) {
-  const date = new Date(start);
-  return Number.isNaN(date.getTime()) ? null
-    : date.toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-}
-
-/** Events have no coordinates of their own, so they sit on their building; events without one are skipped. */
-export function eventPins(events: CampusEvent[], buildings: BuildingIndex): PlacePin[] {
-  return events.flatMap((event) => {
-    const point = buildingPoint(buildings, event.building_id);
-    if (!point) return [];
-    const building = event.building_id === null ? undefined : buildings.get(event.building_id);
-    return [{
-      id: `event-${event.id}`, category: "event", subtype: event.category, name: event.title,
-      ...point, building_id: event.building_id,
-      routeTo: building?.name ?? event.location_name ?? event.title,
-      details: compact([eventTime(event.start_time), event.location_name]),
-    }];
-  });
-}
-
-/** How far apart pins that share one point (a building's events, restrooms and the building itself) are drawn. */
+/** How far apart pins that share one point are drawn. */
 const STACK_RADIUS_M = 12;
 const METERS_PER_DEGREE_LATITUDE = 111_320;
 

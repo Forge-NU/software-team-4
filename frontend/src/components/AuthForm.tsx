@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { router } from "expo-router";
+import { useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -21,9 +22,10 @@ type Props = {
   submitLabel: string;
   onSubmit: (email: string, password: string) => Promise<void>;
   minPasswordLength?: number;
+  footer?: ReactNode;
 };
 
-export default function AuthForm({ title, submitLabel, onSubmit, minPasswordLength }: Props) {
+export default function AuthForm({ title, submitLabel, onSubmit, minPasswordLength, footer }: Props) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -66,6 +68,15 @@ export default function AuthForm({ title, submitLabel, onSubmit, minPasswordLeng
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
+        <Pressable
+          testID="back-button"
+          accessibilityRole="button"
+          accessibilityLabel="Back"
+          onPress={() => router.replace("/welcome")}
+          style={styles.back}
+        >
+          <Text style={styles.backText}>← Back</Text>
+        </Pressable>
         <View style={styles.card}>
           <Logo />
           <Text style={styles.title}>{title}</Text>
@@ -122,6 +133,7 @@ export default function AuthForm({ title, submitLabel, onSubmit, minPasswordLeng
               <Text style={styles.buttonText}>{submitLabel}</Text>
             )}
           </Pressable>
+          {footer}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -138,6 +150,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 24,
   },
+  back: { alignSelf: "flex-start", marginBottom: 12, paddingVertical: 6, paddingRight: 12 },
+  backText: { color: colors.red, fontSize: 16, fontWeight: "600" },
   card: {
     backgroundColor: colors.white,
     borderRadius: 16,

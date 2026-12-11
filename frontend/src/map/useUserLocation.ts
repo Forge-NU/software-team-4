@@ -1,6 +1,6 @@
 import * as Location from "expo-location";
 import { useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
 
 import type { UserPosition } from "./user-location";
@@ -49,6 +49,8 @@ async function readPermission(ask: boolean): Promise<Permission> {
 export function useUserLocation() {
   const [permission, setPermission] = useState<Permission | null>(null);
   const [position, setPosition] = useState<UserPosition | null>(null);
+  const positionRef = useRef<UserPosition | null>(null);
+  positionRef.current = position;
   const [watchFailed, setWatchFailed] = useState(false);
   const [focused, setFocused] = useState(false);
   const [foreground, setForeground] = useState(AppState.currentState === "active");
@@ -96,6 +98,36 @@ export function useUserLocation() {
     return next.status === "granted" && !next.servicesEnabled ? "unavailable" : next.status;
   }, []);
 
+  // The watch only reports a new fix after you move, so a person standing still
+  // keeps an old timestamp. Navigate asks for one fresh reading, then falls
+  // back to that last fix instead of making them tap again.
+  const readFix = useCallback(async (): Promise<{ status: LocationStatus; position: UserPosition | null }> => {
+    const next = await readPermission(true);
+    setPermission(next);
+    setWatchFailed(false);
+    const status: LocationStatus = next.status === "granted" && !next.servicesEnabled ? "unavailable" : next.status;
+    if (status !== "granted") return { status, position: null };
+    const recent = positionRef.current;
+    if (recent && Date.now() - recent.timestamp <= 30_000) return { status, position: recent };
+    try {
+      const fix = await withTimeout(
+        Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+        8000,
+      );
+      const value: UserPosition = {
+        coordinate: [fix.coords.longitude, fix.coords.latitude],
+        accuracy: fix.coords.accuracy,
+        timestamp: fix.timestamp,
+      };
+      setPosition(value);
+      return { status, position: value };
+    } catch {
+      return positionRef.current
+        ? { status, position: positionRef.current }
+        : { status: "unavailable", position: null };
+    }
+  }, []);
+
   const granted = permission?.status === "granted";
   const status: LocationStatus = !permission ? "undetermined"
     : granted && (!permission.servicesEnabled || (watchFailed && !position)) ? "unavailable"
@@ -110,5 +142,16 @@ export function useUserLocation() {
     canAskAgain: Platform.OS === "web" && status === "denied" ? false : permission?.canAskAgain ?? true,
     location: status === "granted" ? position : null,
     request,
+    readFix,
   };
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("location timeout")), ms);
+    promise.then(
+      (value) => { clearTimeout(timer); resolve(value); },
+      (error: unknown) => { clearTimeout(timer); reject(error instanceof Error ? error : new Error("location failed")); },
+    );
+  });
 }

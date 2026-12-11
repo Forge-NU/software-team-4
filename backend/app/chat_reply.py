@@ -356,7 +356,8 @@ def answer(message: str, history: list[ChatMessage], catalog: list[CampusPlace])
     """Hosted model selection when a key is set, otherwise the keyword search."""
     decision = decide(message, history, catalog)
     applied = apply_decision(decision, catalog, message, history) if isinstance(decision, dict) else None
-    if applied is not None:
+    # An empty model choice still falls through to the catalog search.
+    if applied is not None and applied[0]:
         return applied
     matches, missing = places_for(message, history, catalog)
     shown = matches

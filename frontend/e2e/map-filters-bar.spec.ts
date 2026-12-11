@@ -19,40 +19,31 @@ test("filter chips sit above the map", async ({ page }) => {
   const chips = (await page.getByTestId("map-filter-chips").boundingBox())!;
   const map = (await page.getByTestId("campus-map").boundingBox())!;
   expect(chips.y + chips.height).toBeLessThanOrEqual(map.y);
-  await expect(page.getByRole("checkbox", { name: "Show Events" })).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Show Academic buildings" })).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Show Events" })).toHaveCount(0);
+  await expect(page.getByRole("checkbox", { name: "Show Restrooms" })).toHaveCount(0);
   await expect(page.getByText("Explore campus")).toHaveCount(0);
 });
 
 test("tapping a chip toggles it", async ({ page }) => {
   await openMap(page);
-  const events = page.getByRole("checkbox", { name: "Show Events" });
-  await expect(events).toBeChecked();
-  await events.click();
-  await expect(events).not.toBeChecked();
+  const academic = page.getByRole("checkbox", { name: "Show Academic buildings" });
+  await expect(academic).toBeChecked();
+  await academic.click();
+  await expect(academic).not.toBeChecked();
   // Chips toggle independently of each other.
   await expect(page.getByRole("checkbox", { name: "Show Dining" })).toBeChecked();
-  await events.click();
-  await expect(events).toBeChecked();
+  await academic.click();
+  await expect(academic).toBeChecked();
 });
 
-test("dining sub-filters show only while Dining is on", async ({ page }) => {
+test("dining is one chip, like the other filters", async ({ page }) => {
   await openMap(page);
-  const dining = page.getByRole("checkbox", { name: "Show Dining" });
-  const subFilters = page.getByTestId("map-dining-filters");
-  await expect(subFilters).toBeVisible();
-  await expect(subFilters.getByRole("checkbox", { name: "Accepts Dining Dollars" })).toBeVisible();
-
-  // The sub-row sits directly under the main row, above the map.
-  const main = (await page.getByTestId("map-filter-chips").boundingBox())!;
-  const sub = (await subFilters.boundingBox())!;
-  const map = (await page.getByTestId("campus-map").boundingBox())!;
-  expect(sub.y).toBeGreaterThanOrEqual(main.y + main.height);
-  expect(sub.y + sub.height).toBeLessThanOrEqual(map.y);
-
-  await dining.click();
-  await expect(subFilters).toHaveCount(0);
-  await dining.click();
-  await expect(subFilters).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Show Dining" })).toBeVisible();
+  await expect(page.getByTestId("map-dining-filters")).toHaveCount(0);
+  await expect(page.getByRole("checkbox", { name: "Dining halls" })).toHaveCount(0);
+  await expect(page.getByRole("checkbox", { name: "Accepts Dining Dollars" })).toHaveCount(0);
+  await expect(page.getByRole("checkbox", { name: "All food & dining" })).toHaveCount(0);
 });
 
 test("chip rows scroll instead of overflowing a phone screen", async ({ page }) => {

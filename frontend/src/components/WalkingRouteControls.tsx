@@ -1,24 +1,45 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 
 import { ROUTE_COLOR, ROUTE_FINISH_COLOR } from "@/map/walking-route";
-import { pointParams, ROUTING_UNAVAILABLE } from "@/map/walking-route-data";
+import { destinationForName, pointParams, ROUTING_UNAVAILABLE, type Destination } from "@/map/walking-route-data";
 import type { useWalkingStart } from "@/map/useWalkingStart";
 import { useAvoidSteps } from "@/state/walking";
 import AvoidStepsToggle from "./AvoidStepsToggle";
 
-export default function WalkingRouteControls({ walking }: {
+export default function WalkingRouteControls({ walking, onDestinationChange }: {
   walking: ReturnType<typeof useWalkingStart>;
+  onDestinationChange?: (destination: Destination | null) => void;
 }) {
+  const params = useLocalSearchParams<{ to?: string | string[]; destination?: string | string[] }>();
+  const requestedTo = (Array.isArray(params.to) ? params.to[0] : params.to)?.trim() ?? "";
+  const requestedDestination = (Array.isArray(params.destination) ? params.destination[0] : params.destination)?.trim() ?? "";
   const [avoidSteps, setAvoidSteps] = useAvoidSteps();
   const [destinationId, setDestinationId] = useState("");
+  const [unmatched, setUnmatched] = useState<string | null>(null);
   const [indoor, setIndoor] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
+  const appliedTo = useRef("");
   const { start, snapping, options, error } = walking.planner ?? {};
+  useEffect(() => {
+    const token = requestedDestination || requestedTo;
+    if (!token || !options || appliedTo.current === token) return;
+    appliedTo.current = token;
+    const byId = requestedDestination
+      ? options.destinations.find((item) => item.id === requestedDestination)
+        ?? options.destinations.find((item) => item.kind === "building" && item.building_id === requestedDestination)
+      : undefined;
+    const match = byId ?? destinationForName(options.destinations, requestedTo);
+    setUnmatched(match ? null : requestedTo || requestedDestination);
+    if (match) setDestinationId(match.id);
+  }, [requestedTo, requestedDestination, options]);
   const destination = options?.destinations.find(({ id }) => id === destinationId);
+  useEffect(() => {
+    onDestinationChange?.(destination ?? null);
+  }, [destination, onDestinationChange]);
   const results = expanded ? options?.destinations.filter((item) =>
     item.name.toLowerCase().includes(query.trim().toLowerCase())) ?? [] : [];
   const canContinue = Boolean(start && destination && !snapping && !error);
@@ -48,6 +69,9 @@ export default function WalkingRouteControls({ walking }: {
         {destinationId && !destination ? <Text accessibilityRole="alert" style={styles.caption}>
           This destination has no matching entrance. Choose another destination or change the filter.
         </Text> : null}
+        {unmatched ? <Text accessibilityRole="alert" style={styles.caption}>
+          No destination matches {unmatched}.
+        </Text> : null}
         <View>
           <Pressable accessibilityRole="button" accessibilityLabel="Arrive at"
             accessibilityState={{ expanded }} onPress={() => { setExpanded(!expanded); setQuery(""); }} style={styles.picker}>
@@ -67,7 +91,7 @@ export default function WalkingRouteControls({ walking }: {
             {results.length === 0 ? <Text style={[styles.caption, styles.option]}>No matching destinations.</Text> : null}
             {results.map((item) => (
               <Pressable key={item.id} accessibilityRole="button" accessibilityState={{ selected: item.id === destinationId }}
-                onPress={() => { setDestinationId(item.id); setExpanded(false); }}
+                onPress={() => { setDestinationId(item.id); setUnmatched(null); setExpanded(false); }}
                 style={[styles.option, item.id === destinationId && styles.selected]}>
                 <Text style={styles.choiceLabel}>{item.name}</Text>
                 <Text style={styles.detail}>{item.kind === "building" ? "Building" :

@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     supabase_url: str | None = None
     supabase_anon_key: str | None = None
     supabase_publishable_key: str | None = None
+    # The reset email opens this URL. It has to be listed in the Supabase
+    # dashboard under Authentication → URL Configuration → Redirect URLs.
+    password_reset_redirect_url: str = "frontend://reset-password"
 
     @property
     def api_key(self) -> str | None:
@@ -31,7 +34,9 @@ class SupabaseAuthClient:
         url: str,
         api_key: str,
         transport: httpx.BaseTransport | None = None,
+        redirect_url: str | None = None,
     ) -> None:
+        self._redirect_url = redirect_url
         self._client = httpx.Client(
             base_url=f"{url.rstrip('/')}/auth/v1/",
             headers={"apikey": api_key},
@@ -55,6 +60,19 @@ class SupabaseAuthClient:
 
     def guest_sign_in(self) -> dict[str, object]:
         return self._request("POST", "signup", json={})
+
+    def recover(self, email: str) -> None:
+        params = {"redirect_to": self._redirect_url} if self._redirect_url else None
+        self._request("POST", "recover", params=params, json={"email": email})
+
+    def update_password(self, access_token: str, password: str) -> UserProfile:
+        data = self._request(
+            "PUT",
+            "user",
+            access_token=access_token,
+            json={"password": password},
+        )
+        return UserProfile.model_validate(data)
 
     def logout(self, access_token: str) -> None:
         self._request("POST", "logout", access_token=access_token)
@@ -144,7 +162,11 @@ def get_supabase_auth() -> Generator[SupabaseAuthClient, None, None]:
             detail="Supabase Auth is not configured",
         )
 
-    client = SupabaseAuthClient(settings.supabase_url, settings.api_key)
+    client = SupabaseAuthClient(
+        settings.supabase_url,
+        settings.api_key,
+        redirect_url=settings.password_reset_redirect_url,
+    )
     try:
         yield client
     finally:

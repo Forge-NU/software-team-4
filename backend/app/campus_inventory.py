@@ -57,6 +57,25 @@ def resolve_building(inventory: dict, query: str) -> dict:
     )
 
 
+def merge_explore(directory: dict, manual: dict) -> dict:
+    """Hand-written notes add to a building. They do not replace its directory amenities."""
+    merged = {key: value for key, value in directory.items()}
+    for building_id, profile in manual.items():
+        current = merged.get(building_id)
+        if not isinstance(current, dict):
+            merged[building_id] = profile
+            continue
+        places = list(current.get("places") or [])
+        seen = {place.get("place_id") for place in places}
+        for place in profile.get("places") or []:
+            if place.get("place_id") not in seen:
+                places.append(place)
+                seen.add(place.get("place_id"))
+        overlay = {key: value for key, value in profile.items() if key != "places"}
+        merged[building_id] = {**current, **overlay, "places": places}
+    return merged
+
+
 @lru_cache(maxsize=1)
 def campus_data() -> dict:
     def read(name: str) -> dict:
@@ -66,7 +85,7 @@ def campus_data() -> dict:
         "inventory": read("inventory.json"),
         "places": read("places.json"),
         "directory_places": read("directory-places.json"),
-        "explore": read("explore-directory.json") | read("explore-manual.json"),
+        "explore": merge_explore(read("explore-directory.json"), read("explore-manual.json")),
         "manifest": read("manifest.json"),
         "overlays": {
             "approaches": read("approaches.geojson"),

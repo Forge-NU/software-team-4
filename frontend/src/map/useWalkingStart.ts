@@ -9,9 +9,13 @@ type Planner = {
   error?: string;
 };
 
-export function useWalkingStart(base: string | null, avoidSteps: boolean) {
+export function useWalkingStart(base: string | null, avoidSteps: boolean, initialStart?: StartPoint | null) {
   const [attempt, setAttempt] = useState(0);
   const request = useMemo(() => ({ base, avoidSteps, attempt }), [base, avoidSteps, attempt]);
+  const seedKey = initialStart ? `${initialStart[0].toFixed(6)},${initialStart[1].toFixed(6)}` : "";
+  const seeded = useRef("");
+  const initialRef = useRef(initialStart);
+  initialRef.current = initialStart;
   const [loaded, setLoaded] = useState<{ request: typeof request; data: Planner | null } | null>(null);
   const pin = useRef<StartPoint | null>(null);
   const drag = useRef<AbortController | null>(null);
@@ -22,6 +26,11 @@ export function useWalkingStart(base: string | null, avoidSteps: boolean) {
 
   useEffect(() => {
     if (base === null) return;
+    if (seedKey && seeded.current !== seedKey) {
+      seeded.current = seedKey;
+      const start = initialRef.current;
+      if (start) pin.current = [...start];
+    }
     const controller = new AbortController();
     let disposed = false;
     async function load(url: string) {
@@ -52,7 +61,7 @@ export function useWalkingStart(base: string | null, avoidSteps: boolean) {
       drag.current?.abort();
       drag.current = null;
     };
-  }, [base, avoidSteps, request]);
+  }, [base, avoidSteps, request, seedKey]);
 
   async function moveStart(point: StartPoint) {
     if (base === null || !planner || drag.current) return;

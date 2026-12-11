@@ -52,6 +52,48 @@ def classifications(ranges, lengths):
     return flags
 
 
+def tunnel_rows(directory, project):
+    """Building portals and the corridors traced from the campus tunnel map."""
+    raw = json.loads((directory / "ready/hayden-snell-tunnel.geojson").read_text(encoding="utf-8"))
+    portals, paths = {}, []
+    for feature in raw["features"]:
+        props, geom = feature["properties"], feature["geometry"]
+        if geom["type"] == "Point":
+            portal_id = props["portal_id"]
+            label = str(props.get("label") or "").strip()
+            building_id = props.get("building_id") or None
+            if portal_id in portals or not label:
+                raise ValueError(f"Bad tunnel portal {portal_id}")
+            if building_id is not None and not str(building_id).startswith("BLDG_"):
+                raise ValueError(f"{portal_id}: unknown building {building_id}")
+            portals[portal_id] = (
+                building_id,
+                label,
+                project.transform(*geom["coordinates"], errcheck=True),
+            )
+        elif geom["type"] == "LineString":
+            paths.append((props["path_id"], props["from_portal"], props["to_portal"], geom["coordinates"]))
+        else:
+            raise ValueError("Tunnel sketch must be points and lines")
+    buildings = {building for building, _label, _xy in portals.values() if building}
+    if len(buildings) < 2 or not paths:
+        raise ValueError("The tunnel network needs building portals and corridors")
+    rows = []
+    used = set()
+    for path_id, start, end, coords in paths:
+        if start not in portals or end not in portals or start == end or len(coords) < 2:
+            raise ValueError(f"Bad tunnel path {path_id}")
+        projected = [project.transform(*xy, errcheck=True) for xy in coords]
+        if math.dist(projected[0], portals[start][2]) > 0.01 or math.dist(projected[-1], portals[end][2]) > 0.01:
+            raise ValueError(f"{path_id} must meet its portals within 1 cm")
+        rows.append((path_id, start, end, LineString(projected).wkb_hex))
+        used.add(start)
+        used.add(end)
+    if set(portals) != used:
+        raise ValueError("Every tunnel portal must lie on a corridor")
+    return ([(portal_id, building, label) for portal_id, (building, label, _) in portals.items()], rows)
+
+
 def build_campus(directory):
     paths, points, buildings, ranges = load_sources(directory)
     lengths = {
@@ -151,5 +193,6 @@ def build_campus(directory):
                 {"entrance_id": key, "building_id": building}
             )
     inventory["inventoryVersion"] = digest(inventory)
-    version = digest([inventory["inventoryVersion"], doors, edges])
-    return inventory, (version, doors, edges, [], [])
+    portals, tunnel = tunnel_rows(directory, project)
+    version = digest([inventory["inventoryVersion"], doors, edges, portals, tunnel])
+    return inventory, (version, doors, edges, portals, tunnel)

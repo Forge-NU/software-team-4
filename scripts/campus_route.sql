@@ -60,15 +60,31 @@ ALTER TABLE forge_routing_pilot.build ADD COLUMN IF NOT EXISTS campus_snapshot j
 
 CREATE TABLE IF NOT EXISTS forge_routing_pilot.tunnel_portals (
     portal_id text PRIMARY KEY,
-    building_id text NOT NULL UNIQUE,
+    building_id text UNIQUE,
     label text NOT NULL
 );
 ALTER TABLE forge_routing_pilot.tunnel_portals
     DROP COLUMN IF EXISTS exterior_id,
     DROP COLUMN IF EXISTS connector;
+ALTER TABLE forge_routing_pilot.tunnel_portals
+    ALTER COLUMN building_id DROP NOT NULL;
+
+-- The first pilot stored one Hayden–Snell line. The campus drawing is a network,
+-- so a singleton row cannot hold the other corridors.
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'forge_routing_pilot'
+          AND table_name = 'tunnel_path'
+          AND column_name = 'singleton'
+    ) THEN
+        DROP TABLE forge_routing_pilot.tunnel_path;
+    END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS forge_routing_pilot.tunnel_path (
-    singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
+    path_id text PRIMARY KEY,
     from_portal text NOT NULL REFERENCES forge_routing_pilot.tunnel_portals,
     to_portal text NOT NULL REFERENCES forge_routing_pilot.tunnel_portals,
     geom geometry(LineString, 26986) NOT NULL,

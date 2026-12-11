@@ -1,6 +1,8 @@
 """Read the active pgRouting pilot graph for the Map tab and the CLI."""
 
+import heapq
 import math
+from collections import defaultdict
 
 
 # pgRouting runs the edge subquery in its own SQL context. Its only variable
@@ -118,49 +120,53 @@ JOIN LATERAL (
 ) AS point ON true
 """
 
-TUNNEL_PATH_SQL = """
-SELECT origin.portal_id, origin.building_id, origin.label,
-       destination.portal_id AS destination_id, destination.label AS destination_label,
-       destination.building_id AS destination_building_id, direction.geom
-FROM forge_routing_pilot.tunnel_path AS path
- CROSS JOIN LATERAL (VALUES
-    (path.from_portal, path.to_portal, path.geom),
-    (path.to_portal, path.from_portal, ST_Reverse(path.geom))
-) AS direction (origin_id, destination_id, geom)
-JOIN forge_routing_pilot.tunnel_portals AS origin
-     ON origin.portal_id = direction.origin_id
-JOIN forge_routing_pilot.tunnel_portals AS destination
-     ON destination.portal_id = direction.destination_id
+TUNNEL_OPTIONS_SQL = """
+SELECT p.portal_id AS id, p.building_id, p.label AS name,
+       p.building_id AS origin_building_id,
+       ST_AsGeoJSON(ST_Transform(pt.geom, 4326), 9)::json AS point
+FROM forge_routing_pilot.tunnel_portals AS p
+JOIN LATERAL (
+    SELECT CASE WHEN path.from_portal = p.portal_id THEN ST_StartPoint(path.geom)
+                ELSE ST_EndPoint(path.geom) END AS geom
+    FROM forge_routing_pilot.tunnel_path AS path
+    WHERE path.from_portal = p.portal_id OR path.to_portal = p.portal_id
+    ORDER BY path.path_id
+    LIMIT 1
+) AS pt ON true
+WHERE p.building_id IS NOT NULL
+ORDER BY p.label, p.portal_id
 """
 
-TUNNEL_SQL = f"""
-WITH legs AS (
-    SELECT path.*,
-           ST_MakeLine(point.geom, ST_StartPoint(path.geom)) AS connector
-    FROM ({TUNNEL_PATH_SQL}) AS path
-    CROSS JOIN forge_routing_pilot.entrances AS entrance
-    {ENTRANCE_POINT_JOIN}
-    WHERE path.destination_id = %s AND entrance.entrance_id = %s
-)
-SELECT portal_id, label, destination_id, destination_label,
-       ST_Length(geom) + ST_Length(connector) AS distance_m,
-       ST_AsGeoJSON(ST_Transform(geom, 4326), 9)::json AS tunnel,
-       ST_AsGeoJSON(ST_Transform(connector, 4326), 9)::json AS connector
-FROM legs
+TUNNEL_NETWORK_SQL = """
+SELECT path_id, from_portal, to_portal, ST_Length(geom) AS meters,
+       ST_AsGeoJSON(ST_Transform(geom, 4326), 9)::json AS geometry
+FROM forge_routing_pilot.tunnel_path
 """
 
-TUNNEL_OPTIONS_SQL = f"""
-SELECT destination_id AS id, destination_building_id AS building_id,
-       destination_label AS name, building_id AS origin_building_id,
-       ST_AsGeoJSON(ST_Transform(ST_EndPoint(geom), 4326), 9)::json AS point,
-       ST_AsGeoJSON(ST_Transform(geom, 4326), 9)::json AS sketch
-FROM ({TUNNEL_PATH_SQL}) AS path
-WHERE EXISTS (
-    SELECT 1
-    FROM forge_routing_pilot.entrances AS entrance
-    WHERE path.building_id = ANY(entrance.building_ids) AND entrance.vertex_id IS NOT NULL
-)
-ORDER BY destination_label, destination_id
+TUNNEL_PORTAL_SQL = """
+SELECT p.portal_id, p.building_id, p.label,
+       ST_X(ST_Transform(pt.geom, 4326)) AS lon,
+       ST_Y(ST_Transform(pt.geom, 4326)) AS lat
+FROM forge_routing_pilot.tunnel_portals AS p
+JOIN LATERAL (
+    SELECT CASE WHEN path.from_portal = p.portal_id THEN ST_StartPoint(path.geom)
+                ELSE ST_EndPoint(path.geom) END AS geom
+    FROM forge_routing_pilot.tunnel_path AS path
+    WHERE path.from_portal = p.portal_id OR path.to_portal = p.portal_id
+    ORDER BY path.path_id
+    LIMIT 1
+) AS pt ON true
+"""
+
+DOOR_POINT_SQL = f"""
+SELECT entrance.entrance_id, entrance.building_ids, entrance.vertex_id,
+       ST_X(ST_Transform(point.geom, 4326)) AS lon,
+       ST_Y(ST_Transform(point.geom, 4326)) AS lat
+FROM forge_routing_pilot.entrances AS entrance
+{ENTRANCE_POINT_JOIN}
+WHERE entrance.vertex_id IS NOT NULL
+  AND entrance.building_ids && %s::text[]
+  AND (NOT %s OR entrance.avoid_ok)
 """
 
 
@@ -183,11 +189,111 @@ def snap_start(db, longitude, latitude, *, max_offset_m=20, avoid_steps=False):
     return snapped
 
 
+# The default pin only. A dragged pin still uses snap_start, which refuses to
+# jump across a stair. nearest_m there is the closest edge of any kind, so an
+# excluded stair within 1 cm leaves every allowed edge out. This query measures
+# distance over allowed edges only.
+ALLOWED_START_SQL = """
+WITH origin AS (
+    SELECT ST_Transform(ST_SetSRID(ST_MakePoint(%s, %s), 4326), 26986) AS geom
+)
+SELECT ST_AsGeoJSON(ST_Transform(ST_ClosestPoint(e.geom, o.geom), 4326), 9)::json AS point
+FROM forge_routing_pilot.edges e
+JOIN forge_routing_pilot.walk_edges(%s, 1) allowed ON allowed.id = e.id
+CROSS JOIN origin o
+ORDER BY ST_Distance(e.geom, o.geom), e.id
+LIMIT 1
+"""
+
+CAMPUS_START = (-71.0903, 42.3389)
+
+
+def opening_start(db, avoid_steps=False):
+    """Coordinates for the Route tab's starting pin, or None when no path can hold it."""
+    longitude, latitude = CAMPUS_START
+    try:
+        return snap_start(
+            db, longitude, latitude, max_offset_m=float("inf"), avoid_steps=avoid_steps
+        )["point"]["coordinates"]
+    except PilotError as exc:
+        if exc.code != "excluded_start":
+            return None
+    allowed = db.execute(ALLOWED_START_SQL, (longitude, latitude, avoid_steps)).fetchone()
+    return allowed["point"]["coordinates"] if allowed else None
+
+
+# Curry Student Center opens into Ell Hall indoors, so the tunnel drawing has no
+# corridor between them. Ell's portal is the arrival for both buildings.
+INDOOR_THROUGH = {"BLDG_CURRY": ("BLDG_ELL", "Through Ell Hall")}
+
+
 def tunnel_options(db):
     table = db.execute(
         "SELECT to_regclass('forge_routing_pilot.tunnel_path') AS name"
     ).fetchone()
-    return db.execute(TUNNEL_OPTIONS_SQL).fetchall() if table["name"] else []
+    if not table["name"]:
+        return []
+    rows = [dict(row) for row in db.execute(TUNNEL_OPTIONS_SQL).fetchall()]
+    by_building = {row["building_id"]: row for row in rows}
+    for guest, (host, label) in INDOOR_THROUGH.items():
+        shared = by_building.get(host)
+        if not shared:
+            continue
+        rows.append({
+            "id": f"{shared['id']}:{guest}",
+            "building_id": guest,
+            "name": label,
+            "origin_building_id": guest,
+            "point": shared["point"],
+        })
+    return rows
+
+
+def _meters(start, end):
+    lon1, lat1 = start
+    lon2, lat2 = end
+    lat = math.radians((lat1 + lat2) / 2)
+    return math.hypot((lon2 - lon1) * 111_320 * math.cos(lat), (lat2 - lat1) * 110_540)
+
+
+def _tunnel_between(segments, start, goal):
+    """Shortest corridor from one portal to another, or None when they do not connect."""
+    if start == goal:
+        return 0.0, []
+    adjacent = defaultdict(list)
+    for segment in segments:
+        adjacent[segment["from_portal"]].append(segment)
+        adjacent[segment["to_portal"]].append(segment)
+    best = {start: 0.0}
+    previous = {}
+    waiting = [(0.0, start)]
+    while waiting:
+        distance, portal = heapq.heappop(waiting)
+        if distance != best.get(portal):
+            continue
+        if portal == goal:
+            break
+        for segment in adjacent[portal]:
+            nxt = segment["to_portal"] if segment["from_portal"] == portal else segment["from_portal"]
+            candidate = distance + segment["meters"]
+            if candidate < best.get(nxt, math.inf):
+                best[nxt] = candidate
+                previous[nxt] = (portal, segment)
+                heapq.heappush(waiting, (candidate, nxt))
+    if goal not in best:
+        return None
+    ordered = []
+    portal = goal
+    while portal != start:
+        portal, segment = previous[portal]
+        ordered.append((portal, segment))
+    coordinates = []
+    for origin, segment in reversed(ordered):
+        line = list(segment["geometry"]["coordinates"])
+        if segment["from_portal"] != origin:
+            line.reverse()
+        coordinates.extend(line if not coordinates else line[1:])
+    return best[goal], coordinates
 
 
 def building_doors(db, building_id, avoid_steps=False):
@@ -235,18 +341,85 @@ def route_from_point(
     if tunnel_id and (avoid_steps or step_weight != 1):
         raise PilotError("unsupported_tunnel", "Tunnel transitions have no reviewed stair profile.", 4)
     snapped = snap_start(db, longitude, latitude, avoid_steps=avoid_steps)
+    tunnel_choice = None
     if tunnel_id:
-        portal = next(
-            (portal for portal in tunnel_options(db) if portal["id"] == tunnel_id), None
-        )
-        if portal is None:
+        portals = {row["portal_id"]: row for row in db.execute(TUNNEL_PORTAL_SQL)}
+        requested = tunnel_id
+        portal_id, _, guest = tunnel_id.partition(":")
+        arrival_name = None
+        if guest:
+            link = INDOOR_THROUGH.get(guest)
+            host = portals.get(portal_id)
+            if link and host and host["building_id"] == link[0]:
+                tunnel_id = portal_id
+                arrival_name = link[1]
+        destination = portals.get(tunnel_id)
+        if destination is None or not destination["building_id"]:
             raise PilotError(
                 "tunnel_unavailable", "This tunnel entrance has no mapped route.", 4
             )
-        building_id = portal["origin_building_id"]
-
-    if building_id:
+        arrival_name = arrival_name or destination["label"]
+        corridors = db.execute(TUNNEL_NETWORK_SQL).fetchall()
+        entries = []
+        for portal in portals.values():
+            if not portal["building_id"]:
+                continue
+            route = _tunnel_between(corridors, portal["portal_id"], tunnel_id)
+            if route is not None:
+                entries.append((portal, route))
+        building_ids = {portal["building_id"] for portal, _route in entries}
+        for guest, (host, _label) in INDOOR_THROUGH.items():
+            if host in building_ids:
+                building_ids.add(guest)
+        doors = db.execute(DOOR_POINT_SQL, (list(building_ids), avoid_steps)).fetchall() if building_ids else []
+        if not doors:
+            raise PilotError("no_entrance", "No eligible entrance for this building and route setting.", 4)
+        walks = db.execute(
+            POINT_START + WALK_SQL,
+            (snapped["fraction"], avoid_steps, step_weight, snapped["id"],
+             [door["vertex_id"] for door in doors], edge_query(avoid_steps, step_weight)),
+        ).fetchall()
+        walk_by_vertex = {row["end_vid"]: row for row in walks}
+        portals_for = defaultdict(list)
+        for portal, route in entries:
+            portals_for[portal["building_id"]].append((portal, route))
+        for guest, (host, _label) in INDOOR_THROUGH.items():
+            portals_for[guest].extend(portals_for.get(host, ()))
+        for door in doors:
+            walk = walk_by_vertex.get(door["vertex_id"])
+            if walk is None:
+                continue
+            door_point = (
+                walk["geometry"]["coordinates"][-1]
+                if walk["geometry"] else (door["lon"], door["lat"])
+            )
+            for building in door["building_ids"]:
+                for portal, (tunnel_meters, tunnel_coordinates) in portals_for.get(building, ()):
+                    portal_point = (portal["lon"], portal["lat"])
+                    connector_meters = _meters(door_point, portal_point)
+                    total = walk["distance_m"] + connector_meters + tunnel_meters
+                    if tunnel_choice is None or total < tunnel_choice["total"]:
+                        tunnel_choice = {
+                            "total": total,
+                            "walk": walk,
+                            "entrance_id": door["entrance_id"],
+                            "door_point": door_point,
+                            "portal": portal,
+                            "destination": destination,
+                            "connector_meters": connector_meters,
+                            "tunnel_meters": tunnel_meters,
+                            "tunnel_coordinates": tunnel_coordinates,
+                            "arrival_id": requested,
+                            "arrival_name": arrival_name,
+                        }
+        if tunnel_choice is None:
+            raise PilotError(
+                "no_route", "No mapped walking route connects from this start point.", 4
+            )
+        entrance_id, walk = tunnel_choice["entrance_id"], tunnel_choice["walk"]
+    elif building_id:
         targets = building_doors(db, building_id, avoid_steps)
+        entrance_id, walk = shortest_walk(db, snapped, targets, avoid_steps, step_weight)
     else:
         target = db.execute(
             "SELECT vertex_id, entrance_id, avoid_ok FROM forge_routing_pilot.entrances WHERE entrance_id = %s",
@@ -260,23 +433,30 @@ def route_from_point(
             )
         if avoid_steps and not target["avoid_ok"]:
             raise PilotError("excluded_door", "This entrance has stairs or an unresolved approach.", 4)
-        targets = [target]
-
-    entrance_id, walk = shortest_walk(db, snapped, targets, avoid_steps, step_weight)
+        entrance_id, walk = shortest_walk(db, snapped, [target], avoid_steps, step_weight)
 
     segments = []
     if walk["geometry"]:
         segments.append({"kind": "surface", "geometry": walk["geometry"]})
     distance = walk["distance_m"]
-    if tunnel_id:
-        portal = db.execute(TUNNEL_SQL, (tunnel_id, entrance_id)).fetchone()
-        segments.extend(
-            [
-                {"kind": "indoor", "geometry": portal["connector"]},
-                {"kind": "tunnel", "geometry": portal["tunnel"]},
-            ]
-        )
-        distance += portal["distance_m"]
+    if tunnel_choice:
+        portal = tunnel_choice["portal"]
+        destination = tunnel_choice["destination"]
+        portal_point = (portal["lon"], portal["lat"])
+        if _meters(tunnel_choice["door_point"], portal_point) > 0.5:
+            segments.append({
+                "kind": "indoor",
+                "geometry": {
+                    "type": "LineString",
+                    "coordinates": [list(tunnel_choice["door_point"]), list(portal_point)],
+                },
+            })
+        if len(tunnel_choice["tunnel_coordinates"]) >= 2:
+            segments.append({
+                "kind": "tunnel",
+                "geometry": {"type": "LineString", "coordinates": tunnel_choice["tunnel_coordinates"]},
+            })
+        distance += tunnel_choice["connector_meters"] + tunnel_choice["tunnel_meters"]
 
     coordinates = (
         list(segments[0]["geometry"]["coordinates"])
@@ -288,7 +468,9 @@ def route_from_point(
     result = {
         "geometry": {"type": "LineString", "coordinates": coordinates},
         "distance_m": distance,
-        "weighted_cost": walk["weighted_cost"] + (portal["distance_m"] if tunnel_id else 0),
+        "weighted_cost": walk["weighted_cost"] + (
+            tunnel_choice["connector_meters"] + tunnel_choice["tunnel_meters"] if tunnel_choice else 0
+        ),
         "avoid_steps": avoid_steps,
         "step_weight": step_weight,
         "step_paths": walk["step_paths"],
@@ -297,15 +479,15 @@ def route_from_point(
         "accessibility": "unverified",
         "segments": segments,
     }
-    if tunnel_id:
+    if tunnel_choice:
         result["from_entrance"] = {"entrance_id": entrance_id}
         result["from_tunnel_entrance"] = {
-            "id": portal["portal_id"],
-            "name": portal["label"],
+            "id": tunnel_choice["portal"]["portal_id"],
+            "name": tunnel_choice["portal"]["label"],
         }
         result["to_tunnel_entrance"] = {
-            "id": portal["destination_id"],
-            "name": portal["destination_label"],
+            "id": tunnel_choice["arrival_id"],
+            "name": tunnel_choice["arrival_name"],
         }
     else:
         result["to_entrance"] = {"entrance_id": entrance_id}

@@ -111,6 +111,17 @@ def test_model_choice_with_no_catalog_names_says_it_has_no_info():
     assert reply == NO_INFO
 
 
+def test_alumni_center_is_on_the_sixth_floor_of_columbus_place(db_client, monkeypatch):
+    monkeypatch.setattr("app.chat_reply.decide", lambda *args, **kwargs: {"names": [], "missing": False, "reply": NO_INFO})
+    response = db_client.post("/chat", json={"message": "Where's the alumni center?"})
+    assert response.status_code == 200
+    body = response.json()
+    assert "Columbus Place" in body["reply"]
+    assert any("Alumni Center" in item["name"] for item in body["suggestions"])
+    named = db_client.post("/chat", json={"message": "Northeastern Alumni Center"})
+    assert "Columbus Place" in named.json()["reply"]
+
+
 def test_unknown_question_has_no_places():
     assert search_places([SNELL, EQUATOR], "hello") == []
     assert fallback([]) == NO_INFO
@@ -153,7 +164,9 @@ def test_follow_up_keeps_the_places_when_the_detail_is_missing(db_client, monkey
     body = response.json()
     assert body["reply"].startswith("I don't have that detail.")
     assert "vegetarian" not in body["reply"].lower()
-    assert any(item["name"] in {"Curry", "Snell Library Equator Coffees"} for item in body["suggestions"])
+    assert {item["name"] for item in body["suggestions"]} & {
+        "Curry", "Snell Library Equator Coffees", "The Market", "Popeyes", "Choolaah", "Kigo Kitchen",
+    }
 
 
 def test_a_new_question_does_not_reuse_the_previous_places(db_client, monkeypatch):
@@ -175,6 +188,16 @@ def test_gender_neutral_uses_the_category_label(db_client, monkeypatch):
     assert names
     assert all("Family" in name or "First Floor" in name or "Third Floor" in name for name in names)
     assert all("Lower Level" not in name for name in names)
+
+
+def test_chat_uses_the_updated_campus_directory(db_client, monkeypatch):
+    monkeypatch.setattr("app.chat_reply.decide", lambda *args, **kwargs: None)
+    response = db_client.post("/chat", json={"message": "where is Cabot"})
+    assert response.status_code == 200
+    names = [item["name"] for item in response.json()["suggestions"]]
+    assert "Cabot Physical Education Center" in names
+    food = db_client.post("/chat", json={"message": "where is Popeyes"})
+    assert any(item["name"] == "Popeyes" for item in food.json()["suggestions"])
 
 
 def test_a_place_without_a_building_is_still_suggested(db_client, monkeypatch):

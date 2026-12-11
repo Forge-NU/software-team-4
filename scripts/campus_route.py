@@ -75,8 +75,9 @@ def load_graph(db, directory, inventory_path, *, expanded=False):
             portals,
         )
         cursor.executemany(
-            """INSERT INTO forge_routing_pilot.tunnel_path (from_portal, to_portal, geom)
-               VALUES (%s, %s, ST_GeomFromWKB(decode(%s, 'hex'), 26986))""",
+            """INSERT INTO forge_routing_pilot.tunnel_path
+               (path_id, from_portal, to_portal, geom)
+               VALUES (%s, %s, %s, ST_GeomFromWKB(decode(%s, 'hex'), 26986))""",
             tunnel,
         )
     db.execute(

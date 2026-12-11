@@ -17,6 +17,7 @@ from app.campus_routing import (
     require_profile,
     route,
     route_from_point,
+    opening_start,
     snap_start,
     tunnel_options,
 )
@@ -194,11 +195,7 @@ def route_options(db: PilotDb, avoid_steps: bool = False):
                     for b in inventory["buildings"]],
         "destinations": sorted(buildings, key=lambda item: (item["name"], item["id"]))
         + sorted(places, key=lambda item: (item["name"], item["id"])),
-        "start": snap_start(db, -71.0903, 42.3389, max_offset_m=float("inf"), avoid_steps=avoid_steps)["point"][
-            "coordinates"
-        ]
-        if entrances
-        else None,
+        "start": opening_start(db, avoid_steps) if entrances else None,
         "tunnel_entrances": portals,
         "walking_paths": db.execute(
             """SELECT json_build_object(

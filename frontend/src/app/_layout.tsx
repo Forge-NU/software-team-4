@@ -23,6 +23,8 @@ function RootStack({ loading, showMap }: { loading: boolean; showMap: boolean })
         <Stack.Screen name="welcome" />
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="create-account" />
+        <Stack.Screen name="forgot-password" />
+        <Stack.Screen name="reset-password" />
       </Stack.Protected>
       <Stack.Protected guard={!loading && showMap}>
         <Stack.Screen name="(tabs)" />

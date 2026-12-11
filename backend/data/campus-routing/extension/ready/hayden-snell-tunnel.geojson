@@ -1,0 +1,2077 @@
+{
+  "type": "FeatureCollection",
+  "name": "campus-tunnels",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.087571,
+          42.33981263
+        ]
+      },
+      "properties": {
+        "portal_id": "J01",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08743937,
+          42.33984403
+        ]
+      },
+      "properties": {
+        "portal_id": "J02",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08767678,
+          42.33995067
+        ]
+      },
+      "properties": {
+        "portal_id": "J03",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08850419,
+          42.33952318
+        ]
+      },
+      "properties": {
+        "portal_id": "J04",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08856295,
+          42.33958373
+        ]
+      },
+      "properties": {
+        "portal_id": "J05",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08848068,
+          42.33949188
+        ]
+      },
+      "properties": {
+        "portal_id": "J06",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08780767,
+          42.33983309
+        ]
+      },
+      "properties": {
+        "portal_id": "J07",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08825705,
+          42.33967869
+        ]
+      },
+      "properties": {
+        "portal_id": "J08",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08777175,
+          42.33977707
+        ]
+      },
+      "properties": {
+        "portal_id": "J09",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08730633,
+          42.33988038
+        ]
+      },
+      "properties": {
+        "portal_id": "J10",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08784515,
+          42.33923821
+        ]
+      },
+      "properties": {
+        "portal_id": "J11",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08782846,
+          42.33918032
+        ]
+      },
+      "properties": {
+        "portal_id": "J12",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08824405,
+          42.339607
+        ]
+      },
+      "properties": {
+        "portal_id": "J13",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08767228,
+          42.33930486
+        ]
+      },
+      "properties": {
+        "portal_id": "J14",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.0887091,
+          42.33900752
+        ]
+      },
+      "properties": {
+        "portal_id": "J15",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08864812,
+          42.3390649
+        ]
+      },
+      "properties": {
+        "portal_id": "J16",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08885047,
+          42.33893491
+        ]
+      },
+      "properties": {
+        "portal_id": "J17",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08878044,
+          42.33885901
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_CH",
+        "building_id": "BLDG_CHURCHILL",
+        "label": "Churchill Hall basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08872187,
+          42.33886328
+        ]
+      },
+      "properties": {
+        "portal_id": "J18",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08903867,
+          42.3387684
+        ]
+      },
+      "properties": {
+        "portal_id": "J19",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08909708,
+          42.33884162
+        ]
+      },
+      "properties": {
+        "portal_id": "J20",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08777031,
+          42.34012323
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_DG",
+        "building_id": "BLDG_DODGE",
+        "label": "Dodge Hall basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.0874939,
+          42.33934091
+        ]
+      },
+      "properties": {
+        "portal_id": "J21",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08745418,
+          42.33930533
+        ]
+      },
+      "properties": {
+        "portal_id": "J22",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.0889436,
+          42.33965979
+        ]
+      },
+      "properties": {
+        "portal_id": "J23",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08881611,
+          42.33971627
+        ]
+      },
+      "properties": {
+        "portal_id": "J24",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08816722,
+          42.33847625
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_SL",
+        "building_id": "BLDG_SNELL",
+        "label": "Snell Library basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08826903,
+          42.3385652
+        ]
+      },
+      "properties": {
+        "portal_id": "J25",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08830939,
+          42.33965517
+        ]
+      },
+      "properties": {
+        "portal_id": "J26",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08923989,
+          42.33877438
+        ]
+      },
+      "properties": {
+        "portal_id": "J27",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08930923,
+          42.33871993
+        ]
+      },
+      "properties": {
+        "portal_id": "J28",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08899438,
+          42.33844273
+        ]
+      },
+      "properties": {
+        "portal_id": "J29",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08885247,
+          42.33836492
+        ]
+      },
+      "properties": {
+        "portal_id": "J30",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08915545,
+          42.33855889
+        ]
+      },
+      "properties": {
+        "portal_id": "J31",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.088829,
+          42.3383279
+        ]
+      },
+      "properties": {
+        "portal_id": "J32",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08876301,
+          42.33825005
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_SN",
+        "building_id": "BLDG_SNELL_ENGINEERING",
+        "label": "Snell Engineering Center basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08931622,
+          42.33935991
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_CB",
+        "building_id": "BLDG_CABOT",
+        "label": "Cabot Physical Education Center basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08924776,
+          42.33939374
+        ]
+      },
+      "properties": {
+        "portal_id": "J33",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.088769,
+          42.33982097
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_RI",
+        "building_id": "BLDG_RICHARDS",
+        "label": "Richards Hall basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08872091,
+          42.33974435
+        ]
+      },
+      "properties": {
+        "portal_id": "J34",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08890626,
+          42.33946071
+        ]
+      },
+      "properties": {
+        "portal_id": "J35",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08867598,
+          42.33939937
+        ]
+      },
+      "properties": {
+        "portal_id": "J36",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08843132,
+          42.33952391
+        ]
+      },
+      "properties": {
+        "portal_id": "J37",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08918298,
+          42.33942181
+        ]
+      },
+      "properties": {
+        "portal_id": "J38",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08812789,
+          42.33862265
+        ]
+      },
+      "properties": {
+        "portal_id": "J39",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08923598,
+          42.33863055
+        ]
+      },
+      "properties": {
+        "portal_id": "J40",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08882877,
+          42.33977258
+        ]
+      },
+      "properties": {
+        "portal_id": "J41",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08910885,
+          42.33943998
+        ]
+      },
+      "properties": {
+        "portal_id": "J42",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08936686,
+          42.33859255
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_FR",
+        "building_id": "BLDG_FORSYTH",
+        "label": "Forsyth Building basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08918519,
+          42.33859678
+        ]
+      },
+      "properties": {
+        "portal_id": "J43",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08870621,
+          42.3382608
+        ]
+      },
+      "properties": {
+        "portal_id": "J44",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08863222,
+          42.33818255
+        ]
+      },
+      "properties": {
+        "portal_id": "J45",
+        "building_id": null,
+        "label": "Tunnel junction"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08798626,
+          42.33977173
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_EL",
+        "building_id": "BLDG_ELL",
+        "label": "Ell Hall basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.0873935,
+          42.33986152
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_MU",
+        "building_id": "BLDG_MUGAR",
+        "label": "Mugar Life Sciences Building basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08852474,
+          42.33922576
+        ]
+      },
+      "properties": {
+        "portal_id": "PORTAL_HA",
+        "building_id": "BLDG_HAYDEN",
+        "label": "Hayden Hall basement"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.087571,
+            42.33981263
+          ],
+          [
+            -71.08743937,
+            42.33984403
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T01",
+        "from_portal": "J01",
+        "to_portal": "J02"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.087571,
+            42.33981263
+          ],
+          [
+            -71.08760086,
+            42.33982168
+          ],
+          [
+            -71.0876677,
+            42.33988593
+          ],
+          [
+            -71.08767678,
+            42.33995067
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T02",
+        "from_portal": "J01",
+        "to_portal": "J03"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08850419,
+            42.33952318
+          ],
+          [
+            -71.08856295,
+            42.33958373
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T03",
+        "from_portal": "J04",
+        "to_portal": "J05"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08850419,
+            42.33952318
+          ],
+          [
+            -71.08848068,
+            42.33949188
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T04",
+        "from_portal": "J04",
+        "to_portal": "J06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08780767,
+            42.33983309
+          ],
+          [
+            -71.08770108,
+            42.33988261
+          ],
+          [
+            -71.08767678,
+            42.33995067
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T05",
+        "from_portal": "J07",
+        "to_portal": "J03"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08780767,
+            42.33983309
+          ],
+          [
+            -71.08798626,
+            42.33977173
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T06",
+        "from_portal": "J07",
+        "to_portal": "PORTAL_EL"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08798626,
+            42.33977173
+          ],
+          [
+            -71.08825705,
+            42.33967869
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T07",
+        "from_portal": "PORTAL_EL",
+        "to_portal": "J08"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08780767,
+            42.33983309
+          ],
+          [
+            -71.08776387,
+            42.33983312
+          ],
+          [
+            -71.08775141,
+            42.33981994
+          ],
+          [
+            -71.0877463,
+            42.33979522
+          ],
+          [
+            -71.08777175,
+            42.33977707
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T08",
+        "from_portal": "J07",
+        "to_portal": "J09"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08730633,
+            42.33988038
+          ],
+          [
+            -71.08732899,
+            42.33990756
+          ],
+          [
+            -71.08737225,
+            42.33986962
+          ],
+          [
+            -71.0873935,
+            42.33986152
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T09",
+        "from_portal": "J10",
+        "to_portal": "PORTAL_MU"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.0873935,
+            42.33986152
+          ],
+          [
+            -71.08743937,
+            42.33984403
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T10",
+        "from_portal": "PORTAL_MU",
+        "to_portal": "J02"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08784515,
+            42.33923821
+          ],
+          [
+            -71.08782846,
+            42.33918032
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T11",
+        "from_portal": "J11",
+        "to_portal": "J12"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08784515,
+            42.33923821
+          ],
+          [
+            -71.08790352,
+            42.33927258
+          ],
+          [
+            -71.08820429,
+            42.33959713
+          ],
+          [
+            -71.08824405,
+            42.339607
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T12",
+        "from_portal": "J11",
+        "to_portal": "J13"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08784515,
+            42.33923821
+          ],
+          [
+            -71.08767228,
+            42.33930486
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T13",
+        "from_portal": "J11",
+        "to_portal": "J14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.0887091,
+            42.33900752
+          ],
+          [
+            -71.08864812,
+            42.3390649
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T14",
+        "from_portal": "J15",
+        "to_portal": "J16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.0887091,
+            42.33900752
+          ],
+          [
+            -71.08873356,
+            42.33897866
+          ],
+          [
+            -71.08885047,
+            42.33893491
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T15",
+        "from_portal": "J15",
+        "to_portal": "J17"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08878044,
+            42.33885901
+          ],
+          [
+            -71.08885047,
+            42.33893491
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T16",
+        "from_portal": "PORTAL_CH",
+        "to_portal": "J17"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08878044,
+            42.33885901
+          ],
+          [
+            -71.08874109,
+            42.33883854
+          ],
+          [
+            -71.08872187,
+            42.33886328
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T17",
+        "from_portal": "PORTAL_CH",
+        "to_portal": "J18"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08903867,
+            42.3387684
+          ],
+          [
+            -71.08909708,
+            42.33884162
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T18",
+        "from_portal": "J19",
+        "to_portal": "J20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08767678,
+            42.33995067
+          ],
+          [
+            -71.08766439,
+            42.34001121
+          ],
+          [
+            -71.08777031,
+            42.34012323
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T19",
+        "from_portal": "J03",
+        "to_portal": "PORTAL_DG"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.0874939,
+            42.33934091
+          ],
+          [
+            -71.08749974,
+            42.33930909
+          ],
+          [
+            -71.08745418,
+            42.33930533
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T20",
+        "from_portal": "J21",
+        "to_portal": "J22"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.0874939,
+            42.33934091
+          ],
+          [
+            -71.08767228,
+            42.33930486
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T21",
+        "from_portal": "J21",
+        "to_portal": "J14"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.0889436,
+            42.33965979
+          ],
+          [
+            -71.08881611,
+            42.33971627
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T22",
+        "from_portal": "J23",
+        "to_portal": "J24"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08816722,
+            42.33847625
+          ],
+          [
+            -71.08826903,
+            42.3385652
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T23",
+        "from_portal": "PORTAL_SL",
+        "to_portal": "J25"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08825705,
+            42.33967869
+          ],
+          [
+            -71.08824405,
+            42.339607
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T24",
+        "from_portal": "J08",
+        "to_portal": "J13"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08825705,
+            42.33967869
+          ],
+          [
+            -71.08830939,
+            42.33965517
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T25",
+        "from_portal": "J08",
+        "to_portal": "J26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08923989,
+            42.33877438
+          ],
+          [
+            -71.08930923,
+            42.33871993
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T26",
+        "from_portal": "J27",
+        "to_portal": "J28"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08923989,
+            42.33877438
+          ],
+          [
+            -71.08916216,
+            42.33882675
+          ],
+          [
+            -71.08909708,
+            42.33884162
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T27",
+        "from_portal": "J27",
+        "to_portal": "J20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08899438,
+            42.33844273
+          ],
+          [
+            -71.0889049,
+            42.33840656
+          ],
+          [
+            -71.08885247,
+            42.33836492
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T28",
+        "from_portal": "J29",
+        "to_portal": "J30"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08899438,
+            42.33844273
+          ],
+          [
+            -71.08908747,
+            42.33847733
+          ],
+          [
+            -71.08915545,
+            42.33855889
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T29",
+        "from_portal": "J29",
+        "to_portal": "J31"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.088829,
+            42.3383279
+          ],
+          [
+            -71.08885247,
+            42.33836492
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T30",
+        "from_portal": "J32",
+        "to_portal": "J30"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.088829,
+            42.3383279
+          ],
+          [
+            -71.08876301,
+            42.33825005
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T31",
+        "from_portal": "J32",
+        "to_portal": "PORTAL_SN"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08931622,
+            42.33935991
+          ],
+          [
+            -71.08929473,
+            42.33938547
+          ],
+          [
+            -71.08924776,
+            42.33939374
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T32",
+        "from_portal": "PORTAL_CB",
+        "to_portal": "J33"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.088769,
+            42.33982097
+          ],
+          [
+            -71.0887067,
+            42.33975507
+          ],
+          [
+            -71.08872091,
+            42.33974435
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T33",
+        "from_portal": "PORTAL_RI",
+        "to_portal": "J34"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08856295,
+            42.33958373
+          ],
+          [
+            -71.08872091,
+            42.33974435
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T34",
+        "from_portal": "J05",
+        "to_portal": "J34"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08856295,
+            42.33958373
+          ],
+          [
+            -71.08890626,
+            42.33946071
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T35",
+        "from_portal": "J05",
+        "to_portal": "J35"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08856295,
+            42.33958373
+          ],
+          [
+            -71.08835318,
+            42.33965803
+          ],
+          [
+            -71.08830939,
+            42.33965517
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T36",
+        "from_portal": "J05",
+        "to_portal": "J26"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08848068,
+            42.33949188
+          ],
+          [
+            -71.08847388,
+            42.33947663
+          ],
+          [
+            -71.08867598,
+            42.33939937
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T37",
+        "from_portal": "J06",
+        "to_portal": "J36"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08848068,
+            42.33949188
+          ],
+          [
+            -71.08843132,
+            42.33952391
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T38",
+        "from_portal": "J06",
+        "to_portal": "J37"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08867598,
+            42.33939937
+          ],
+          [
+            -71.08852474,
+            42.33922576
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T39",
+        "from_portal": "J36",
+        "to_portal": "PORTAL_HA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08852474,
+            42.33922576
+          ],
+          [
+            -71.08847619,
+            42.33917003
+          ],
+          [
+            -71.08863603,
+            42.3391073
+          ],
+          [
+            -71.08864812,
+            42.3390649
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T40",
+        "from_portal": "PORTAL_HA",
+        "to_portal": "J16"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08924776,
+            42.33939374
+          ],
+          [
+            -71.08918298,
+            42.33942181
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T41",
+        "from_portal": "J33",
+        "to_portal": "J38"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08864812,
+            42.3390649
+          ],
+          [
+            -71.08857231,
+            42.33904634
+          ],
+          [
+            -71.08837294,
+            42.33883547
+          ],
+          [
+            -71.08830105,
+            42.33881738
+          ],
+          [
+            -71.08812789,
+            42.33862265
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T42",
+        "from_portal": "J16",
+        "to_portal": "J39"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08826903,
+            42.3385652
+          ],
+          [
+            -71.08812789,
+            42.33862265
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T43",
+        "from_portal": "J25",
+        "to_portal": "J39"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08930923,
+            42.33871993
+          ],
+          [
+            -71.08923598,
+            42.33863055
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T44",
+        "from_portal": "J28",
+        "to_portal": "J40"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08881611,
+            42.33971627
+          ],
+          [
+            -71.08883714,
+            42.33973851
+          ],
+          [
+            -71.08882877,
+            42.33977258
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T45",
+        "from_portal": "J24",
+        "to_portal": "J41"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08881611,
+            42.33971627
+          ],
+          [
+            -71.08872091,
+            42.33974435
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T46",
+        "from_portal": "J24",
+        "to_portal": "J34"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08890626,
+            42.33946071
+          ],
+          [
+            -71.08910885,
+            42.33943998
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T47",
+        "from_portal": "J35",
+        "to_portal": "J42"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08923598,
+            42.33863055
+          ],
+          [
+            -71.08936686,
+            42.33859255
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T48",
+        "from_portal": "J40",
+        "to_portal": "PORTAL_FR"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08923598,
+            42.33863055
+          ],
+          [
+            -71.08920332,
+            42.33862562
+          ],
+          [
+            -71.08918519,
+            42.33859678
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T49",
+        "from_portal": "J40",
+        "to_portal": "J43"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08918519,
+            42.33859678
+          ],
+          [
+            -71.08915545,
+            42.33855889
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T50",
+        "from_portal": "J43",
+        "to_portal": "J31"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08885047,
+            42.33893491
+          ],
+          [
+            -71.08909708,
+            42.33884162
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T51",
+        "from_portal": "J17",
+        "to_portal": "J20"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08876301,
+            42.33825005
+          ],
+          [
+            -71.08870621,
+            42.3382608
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T52",
+        "from_portal": "PORTAL_SN",
+        "to_portal": "J44"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08863222,
+            42.33818255
+          ],
+          [
+            -71.08870621,
+            42.3382608
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T53",
+        "from_portal": "J45",
+        "to_portal": "J44"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.08918298,
+            42.33942181
+          ],
+          [
+            -71.08910885,
+            42.33943998
+          ]
+        ]
+      },
+      "properties": {
+        "path_id": "T54",
+        "from_portal": "J38",
+        "to_portal": "J42"
+      }
+    }
+  ]
+}

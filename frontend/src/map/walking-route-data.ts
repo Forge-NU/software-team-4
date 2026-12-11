@@ -64,6 +64,17 @@ export function pointParams([longitude, latitude]: StartPoint) {
   return { longitude: String(longitude), latitude: String(latitude) };
 }
 
+/** Match a "Get directions" name to a route destination. Exact names win, then a name contained in the request or the other way around. */
+export function destinationForName(destinations: Destination[], query: string) {
+  const wanted = query.trim().toLowerCase();
+  if (!wanted) return undefined;
+  return destinations.find((item) => item.name.toLowerCase() === wanted)
+    ?? destinations.find((item) => {
+      const name = item.name.toLowerCase();
+      return name.includes(wanted) || wanted.includes(name);
+    });
+}
+
 export function arrivalMap(options: RouteOptions, destination: Destination, indoor: boolean): MapSelection | null {
   const building = options.destinations.find(({ id }) => id === destination.building_id);
   if (building?.kind !== "building") return null;

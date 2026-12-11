@@ -1,11 +1,10 @@
 import BuildingDetails from "@/components/BuildingDetails";
 import { router, useLocalSearchParams } from "expo-router";
-import { pointParams, type CampusBuilding } from "@/map/walking-route-data";
+import { pointParams, type CampusBuilding, type Destination, type StartPoint } from "@/map/walking-route-data";
 import { SymbolView } from "expo-symbols";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ActivityIndicator,
-  Image,
   Linking,
   Platform,
   Pressable,
@@ -21,7 +20,7 @@ import { MapView } from "@/components/MapView";
 import { useMapSession } from "@/map/useMapSession";
 import { USER_LOCATION_COLOR } from "@/map/user-location";
 import { useUserLocation, type LocationStatus } from "@/map/useUserLocation";
-import { filterFor, MAP_FILTERS, isPinShown, shownPins } from "@/map/map-filters";
+import { filterFor, isPinShown, shownPins, isCatalogBuildingShown, foodPlaces } from "@/map/map-filters";
 import type { PinCategory, PlacePin } from "@/map/place-pins";
 import { usePlacePins } from "@/map/usePlacePins";
 import type { Entrance } from "@/map/types";
@@ -30,6 +29,7 @@ import MapFilterList from "@/components/MapFilterList";
 import { useMapFilters } from "@/state/map-filters";
 import { useWalkingStart } from "@/map/useWalkingStart";
 import { MAP_PREVIEW } from "@/map/preview";
+import { routeLabelData } from "@/map/route-labels";
 import { useAvoidSteps } from "@/state/walking";
 import WalkingRouteControls from "@/components/WalkingRouteControls";
 
@@ -67,7 +67,7 @@ function LocationBanner({ status, canAskAgain, onRetry, onDismiss }: {
 }
 
 const LOAD_LABELS: Record<PinCategory, string> = {
-  building: "buildings", dining: "dining", resource: "restrooms", event: "events",
+  building: "buildings", dining: "dining",
 };
 
 function listLabels(categories: PinCategory[]) {
@@ -108,9 +108,6 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
   const { filters } = useMapFilters();
   // Loaded once; the filters only choose which of these pins are drawn.
   const shown = shownPins(places.pins, filters);
-  const legend = MAP_FILTERS.map((filter) => ({ ...filter, count: shown.filter((pin) => filter.matches(pin)).length }))
-    .filter(({ count }) => count > 0);
-  const nothingSelected = !Object.values(filters.categories).some(Boolean);
   // A filter that hides the open place also closes its details (and it stays closed if the filter comes back).
   if (selectedPlace && !isPinShown(selectedPlace, filters)) setSelectedPlace(null);
   const userLocation = useUserLocation();
@@ -133,10 +130,16 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
     }
   };
   const [avoidSteps] = useAvoidSteps();
-  const walking = useWalkingStart(mapSession.apiBase, routing && avoidSteps);
-  const params = useLocalSearchParams<{ destination?: string; longitude?: string; latitude?: string }>();
+  const params = useLocalSearchParams<{ destination?: string | string[]; longitude?: string | string[]; latitude?: string | string[] }>();
+  const routedStart = useMemo<StartPoint | null>(() => {
+    if (!routing) return null;
+    const longitude = Number(Array.isArray(params.longitude) ? params.longitude[0] : params.longitude);
+    const latitude = Number(Array.isArray(params.latitude) ? params.latitude[0] : params.latitude);
+    return Number.isFinite(longitude) && Number.isFinite(latitude) ? [longitude, latitude] : null;
+  }, [routing, params.longitude, params.latitude]);
+  const walking = useWalkingStart(mapSession.apiBase, routing && avoidSteps, routedStart);
   const [building, setBuilding] = useState<CampusBuilding | null>(null);
-  const [showBuildingNames, setShowBuildingNames] = useState(true);
+  const [showBuildingNames, setShowBuildingNames] = useState(false);
   const [buildingQuery, setBuildingQuery] = useState("");
   const selectBuilding = (next: CampusBuilding) => {
     setBuilding(next);
@@ -146,17 +149,48 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
   };
   const [exploring, setExploring] = useState(false);
   const [navigationError, setNavigationError] = useState("");
-  const navigate = async () => {
-    if (!building) return;
-    const position = userLocation.location;
-    if (!position || Date.now() - position.timestamp > 30000) {
-      await locate();
-      setNavigationError("Tap Navigate again when your current location appears.");
-      return;
-    }
-    router.push({ pathname: "/route", params: { destination: building.building_id, ...pointParams(position.coordinate) } });
-  };
+  const [navigating, setNavigating] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
+  const navigate = async () => {
+    if (!building || navigating) return;
+    setNavigating(true);
+    setNavigationError("");
+    try {
+      const fix = await userLocation.readFix();
+      if (!fix.position) {
+        setLocateTapped(true);
+        setNavigationError(fix.status === "denied"
+          ? "Location access is off. Allow it, then tap Navigate."
+          : "Your location isn't available right now. Check that Location Services are turned on.");
+        return;
+      }
+      router.push({ pathname: "/route", params: { destination: building.building_id, ...pointParams(fix.position.coordinate) } });
+    } finally {
+      setNavigating(false);
+    }
+  };
+  const catalog = walking.planner?.options.catalog ?? [];
+  const [routeDestination, setRouteDestination] = useState<Destination | null>(null);
+  const routeLabels = useMemo(() => {
+    if (!routing) return undefined;
+    const match = routeDestination
+      ? catalog.find((item) => item.building_id === routeDestination.building_id)
+      : undefined;
+    const destination = match
+      ? { id: match.building_id, name: match.name, longitude: match.longitude, latitude: match.latitude }
+      : routeDestination?.kind === "building"
+        ? { id: routeDestination.building_id, name: routeDestination.name, longitude: routeDestination.center[0], latitude: routeDestination.center[1] }
+        : null;
+    return routeLabelData(catalog, destination, null);
+  }, [catalog, routeDestination, routing]);
+  const visibleBuildings = catalog.filter((item) => isCatalogBuildingShown(item, filters));
+  const diningGroups = filters.categories.dining ? catalog.flatMap((item) => {
+    const names = foodPlaces(item).map((place) => place.name);
+    return names.length ? [{ building: item, names }] : [];
+  }) : [];
+  const listedBuildings = catalog.filter((item) => isCatalogBuildingShown(item, filters)
+    || diningGroups.some((group) => group.building.building_id === item.building_id));
+  if (building && !listedBuildings.some((item) => item.building_id === building.building_id)) setBuilding(null);
   const [selectedEntrance, setSelectedEntrance] = useState<Entrance | null>(null);
   const selection = mapSession.frame?.selection;
   const currentEntrance = selection?.entrances.features.find((entrance) => entrance.id === selectedEntrance?.id);
@@ -171,7 +205,9 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
         <View style={styles.mapCard}>
           <View style={styles.map}>
             <MapView frame={mapSession.frame} route={null} destinationFocus={null}
-              buildings={routing ? undefined : walking.planner?.options.catalog}
+              buildings={routing ? undefined : visibleBuildings}
+              diningGroups={routing ? undefined : diningGroups}
+              routeLabels={routeLabels}
               showBuildingNames={showBuildingNames}
               onSelectBuilding={selectBuilding}
               arrivalEntranceId="" routeStart={routing ? walking.planner?.start ?? null : null}
@@ -207,13 +243,7 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
             </Pressable>
           </View> : null)}
           {selectedPlace ? <PlaceDetail pin={selectedPlace} onClose={() => setSelectedPlace(null)} /> : null}
-          {routing && mapSession.apiBase !== null ? <WalkingRouteControls walking={walking} /> : null}
-          {routing && params.destination && params.longitude && params.latitude ? <Pressable accessibilityRole="button"
-            onPress={() => router.push({pathname: "/walking-arrival", params: {
-              destination: params.destination,
-              ...pointParams(userLocation.location?.coordinate ?? [Number(params.longitude), Number(params.latitude)]),
-              avoid_steps: String(avoidSteps),
-            }})}><Text>Route to selected building from current location</Text></Pressable> : null}
+          {routing && mapSession.apiBase !== null ? <WalkingRouteControls walking={walking} onDestinationChange={setRouteDestination} /> : null}
           {!routing ? <View style={{padding: 16, gap: 8}}>
             <Pressable accessibilityRole="switch" accessibilityLabel="Show building names"
               accessibilityState={{checked: showBuildingNames}} aria-checked={showBuildingNames}
@@ -224,10 +254,19 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
             </Pressable>
             <TextInput accessibilityLabel="Find a building" placeholder="Find a building" value={buildingQuery}
               onChangeText={setBuildingQuery} style={{borderWidth: 1, borderColor: "#666", borderRadius: 8, padding: 10}} />
-            {buildingQuery.trim() ? walking.planner?.options.catalog?.filter((item) =>
-              item.name.toLowerCase().includes(buildingQuery.trim().toLowerCase())).slice(0, 8).map((item) =>
-                <Pressable key={item.building_id} accessibilityRole="button" onPress={() => selectBuilding(item)}>
-                  <Text style={{paddingVertical: 8}}>{item.name}</Text>
+            {buildingQuery.trim() ? listedBuildings.flatMap((item) => {
+              const query = buildingQuery.trim().toLowerCase();
+              const hits: { key: string; label: string; building: CampusBuilding }[] = [];
+              if (item.name.toLowerCase().includes(query)) hits.push({ key: item.building_id, label: item.name, building: item });
+              for (const place of foodPlaces(item)) {
+                if (filters.categories.dining && place.name.toLowerCase().includes(query)) {
+                  hits.push({ key: place.place_id, label: `${place.name} · ${item.name}`, building: item });
+                }
+              }
+              return hits;
+            }).slice(0, 8).map((item) =>
+                <Pressable key={item.key} accessibilityRole="button" onPress={() => selectBuilding(item.building)}>
+                  <Text style={{paddingVertical: 8}}>{item.label}</Text>
                 </Pressable>) : null}
           </View> : null}
           {!routing && building ? <View style={{ padding: 16, gap: 10 }}>
@@ -238,9 +277,10 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
                 style={({pressed}) => ({flex: 1, padding: 13, borderWidth: 1, borderColor: "#971628", borderRadius: 10, backgroundColor: exploring || pressed ? "#fce7eb" : "#fff"})}>
                 <Text style={{textAlign: "center", color: "#971628", fontWeight: "700"}}>{exploring ? "Hide details" : "Explore"}</Text>
               </Pressable>
-              <Pressable accessibilityRole="button" onPress={() => void navigate()}
-                style={({pressed}) => ({flex: 1, padding: 14, borderRadius: 10, backgroundColor: pressed ? "#701124" : "#971628"})}>
-                <Text style={{textAlign: "center", color: "#fff", fontWeight: "700"}}>Navigate →</Text>
+              <Pressable accessibilityRole="button" accessibilityState={{ busy: navigating, disabled: navigating }}
+                disabled={navigating} onPress={() => void navigate()}
+                style={({pressed}) => ({flex: 1, padding: 14, borderRadius: 10, backgroundColor: pressed ? "#701124" : "#971628", opacity: navigating ? 0.7 : 1})}>
+                <Text style={{textAlign: "center", color: "#fff", fontWeight: "700"}}>{navigating ? "Finding location…" : "Navigate →"}</Text>
               </Pressable>
             </View>
             {navigationError ? <Text accessibilityRole="alert">{navigationError}</Text> : null}
@@ -250,36 +290,6 @@ export default function CampusMapScreen({ routing = false }: { routing?: boolean
               }))} /> : null}
           </View> : null}
           <View style={styles.legend}>
-            {!MAP_PREVIEW ? <>
-            <Text style={styles.legendTitle} testID="map-selection-title">
-              {selection ? `${selection.building.name} · ${selection.entrances.features.length} entrances` : "Campus entrances"}
-            </Text>
-            <View style={styles.legendItems}>
-              <View style={styles.legendItem}>
-                <Image source={require("../../assets/images/entrances/stair_enterance.png")} style={styles.legendIcon} />
-                <Text style={styles.legendLabel}>Steps</Text>
-              </View>
-              <View style={styles.legendItem}>
-                <Image source={require("../../assets/images/entrances/ramp_enterance.png")} style={styles.legendIcon} />
-                <Text style={styles.legendLabel}>Ramp</Text>
-              </View>
-            </View>
-            {legend.length ? <View style={[styles.legendItems, styles.pinLegend]} testID="pin-legend">
-              {legend.map(({ key, label, color, count }) => <View key={key} style={styles.legendItem} testID={`pin-count-${key}`}>
-                <View style={[styles.pinSwatch, { backgroundColor: color }]} />
-                <Text style={styles.legendLabel}>{label} {count}</Text>
-              </View>)}
-            </View> : !places.loading && places.failed.length < Object.keys(LOAD_LABELS).length
-              ? <Text style={styles.mapStatus} testID="no-places">
-              {nothingSelected ? "No categories selected. Choose one above the map to show places."
-                : "No places match these filters."}
-            </Text> : null}
-            <Text style={styles.mapStatus} testID="map-session-status">
-              {!mapSession.configured ? "Map control needs a backend address." : mapSession.connected
-                ? selection ? "Live map" : "Waiting for an entrance selection."
-                : "Map control offline · showing last selection"}
-            </Text>
-            </> : null}
             {mapError ? <Text accessibilityRole="alert" style={styles.mapStatus}>{mapError}</Text> : null}
             <Text style={styles.mapSource}>
               <Text accessibilityRole="link" onPress={() => void Linking.openURL("https://openfreemap.org/")}>© OpenFreeMap</Text>
@@ -361,10 +371,6 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   directionsButtonText: { color: colors.white, fontSize: 13, fontWeight: "700" },
-  pinLegend: { flexWrap: "wrap", rowGap: 6, columnGap: 14, marginTop: 10 },
-  pinSwatch: { width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: "#ffffff",
-    boxShadow: "0px 0px 0px 1px rgba(0, 0, 0, 0.15)" },
-  legendIcon: { width: 28, height: 25, resizeMode: "contain" },
   mapStatus: { color: "#454B5A", fontSize: 12, marginTop: 10 },
   mapSource: { color: "#6D7484", fontSize: 11, lineHeight: 16, marginTop: 4 },
   entranceRow: { borderTopWidth: 1, borderTopColor: "#EDF0F4", paddingVertical: 9, marginTop: 6 },
@@ -373,24 +379,5 @@ const styles = StyleSheet.create({
   legend: {
     paddingHorizontal: 16,
     paddingVertical: 14,
-  },
-  legendTitle: {
-    color: "#363B49",
-    fontSize: 12,
-    fontWeight: "700",
-    marginBottom: 10,
-  },
-  legendItems: {
-    flexDirection: "row",
-    gap: 22,
-  },
-  legendItem: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 7,
-  },
-  legendLabel: {
-    color: "#6D7484",
-    fontSize: 12,
   },
 });

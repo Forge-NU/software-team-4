@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/constants/colors";
-import { DINING_FILTERS, MAP_FILTERS, type DiningFilterKey, type FilterKey } from "@/map/map-filters";
+import { MAP_FILTERS, type FilterKey } from "@/map/map-filters";
 import { useMapFilters } from "@/state/map-filters";
 
 /** `text` is what's drawn on the chip; screen readers hear the full `label`. */
@@ -28,8 +28,6 @@ export default function MapFilterList() {
   const { filters, setFilters } = useMapFilters();
   const toggleCategory = (key: FilterKey) => setFilters((current) =>
     ({ ...current, categories: { ...current.categories, [key]: !current.categories[key] } }));
-  const toggleDining = (key: DiningFilterKey) => setFilters((current) =>
-    ({ ...current, dining: { ...current.dining, [key]: !current.dining[key] } }));
 
   return (
     <View style={styles.bar} testID="map-filters">
@@ -46,20 +44,6 @@ export default function MapFilterList() {
           />
         ))}
       </ScrollView>
-      {filters.categories.dining ? (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}
-          testID="map-dining-filters">
-          {DINING_FILTERS.map((subFilter) => (
-            <Chip
-              key={subFilter.key}
-              small
-              checked={filters.dining[subFilter.key]}
-              label={subFilter.label}
-              onPress={() => toggleDining(subFilter.key)}
-            />
-          ))}
-        </ScrollView>
-      ) : null}
     </View>
   );
 }

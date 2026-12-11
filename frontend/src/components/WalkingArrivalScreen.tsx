@@ -12,6 +12,7 @@ import {
   entranceLabel, INDOOR_CONNECTOR_COLOR, ROUTE_COLOR,
   ROUTE_FINISH_COLOR, SURFACE_APPROACH_COLOR, TUNNEL_COLOR, type WalkingRoute,
 } from "@/map/walking-route";
+import { routeLabelData } from "@/map/route-labels";
 import {
   arrivalMap, getRouteData, pointParams, routeUrl, snapStart, ROUTING_UNAVAILABLE, type RouteOptions, type StartPoint,
 } from "@/map/walking-route-data";
@@ -42,6 +43,7 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, avo
   const [options, setOptions] = useState<RouteOptions | null>(null);
   const [origin, setOrigin] = useState<StartPoint | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [snapError, setSnapError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [closest, setClosest] = useState("");
@@ -53,29 +55,51 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, avo
   const destination = options?.destinations.find(({ id }) => id === destinationId);
   const selection = useMemo(() => options && destination ? arrivalMap(options, destination, indoor) : null,
     [options, destination, indoor]);
+  const routeLabels = useMemo(() => {
+    const building = selection?.building;
+    const point = building
+      ? { id: building.id, name: building.name, longitude: building.center[0], latitude: building.center[1] }
+      : null;
+    return routeLabelData(options?.catalog ?? [], point, route);
+  }, [options, route, selection]);
   const doors = selection?.entrances.features;
   const selected = chosen ?? closest;
 
   useEffect(() => {
     if (base === null || !start || !destinationId) return;
     const controller = new AbortController();
+    // A snap rejection must not abort the entrance list. getRouteData aborts its own controller on timeout.
+    const snapController = new AbortController();
+    controller.signal.addEventListener("abort", () => snapController.abort());
     let disposed = false;
     async function loadOptions(url: string, requested: StartPoint) {
+      const snapTask = snapStart(url, requested, avoidSteps, snapController);
+      void snapTask.catch(() => undefined);
       let available: RouteOptions;
-      let snapped: StartPoint;
       try {
-        [available, snapped] = await Promise.all([
-          getRouteData<RouteOptions>(routeUrl(url, "options", avoidSteps), controller),
-          snapStart(url, requested, avoidSteps, controller),
-        ]);
+        available = await getRouteData<RouteOptions>(routeUrl(url, "options", avoidSteps), controller);
       } catch (failure) {
+        snapController.abort();
         if (!disposed) setLoadError(!controller.signal.aborted && failure instanceof Error
           ? failure.message : ROUTING_UNAVAILABLE);
         return;
       }
       if (disposed) return;
-      setOrigin(snapped);
       setOptions(available);
+      setLoadError(null);
+
+      let snapped: StartPoint;
+      try {
+        snapped = await snapTask;
+      } catch (failure) {
+        if (!disposed && !snapController.signal.aborted) {
+          setSnapError(failure instanceof Error ? failure.message : ROUTING_UNAVAILABLE);
+        }
+        return;
+      }
+      if (disposed) return;
+      setOrigin(snapped);
+      setSnapError(null);
       const buildingId = available.destinations.find(({ id }) => id === destinationId)?.building_id;
       if (indoor || !buildingId || !available.building_maps[buildingId]) return;
       const params = { ...pointParams(snapped), building_id: buildingId };
@@ -90,6 +114,9 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, avo
         // The visitor can still select a door manually if a recommendation is unavailable.
       }
     }
+    setOrigin(null);
+    setSnapError(null);
+    setClosest("");
     void loadOptions(base, start);
     return () => { disposed = true; controller.abort(); };
   }, [base, start, destinationId, indoor, avoidSteps, attempt]);
@@ -147,7 +174,7 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, avo
         {selection && options ? (
           <View style={styles.mapCard}>
             <View style={styles.map}>
-              <MapView frame={null} route={route} destinationFocus={selection}
+              <MapView frame={null} route={route} destinationFocus={selection} routeLabels={routeLabels}
                 arrivalEntranceId={selected}
                 routeStart={route?.geometry.coordinates[0] ?? null} walkingPaths={options.walking_paths}
                 routeStartDraggable={false} indoorRouting={indoor} onMoveRouteStart={noop}
@@ -212,18 +239,27 @@ export default function WalkingArrivalScreen({ destinationId, start, indoor, avo
                 })}
               </View>
               {!route ? (
-                <Pressable accessibilityRole="button" disabled={!canConfirm}
-                  accessibilityState={{ disabled: !canConfirm, busy: loading }} onPress={() => void confirm()}
-                  style={[styles.primary, !canConfirm && styles.disabled]}>
-                  <Text style={styles.primaryText}>{loading ? "Finding route…" : "Confirm entrance"}</Text>
-                </Pressable>
-              ) : route.from_tunnel_entrance && route.to_tunnel_entrance ? (
+                <>
+                  {snapError ? <Text accessibilityRole="alert" style={styles.caption}>{snapError}</Text> : null}
+                  <Pressable accessibilityRole="button" disabled={!canConfirm}
+                    accessibilityState={{ disabled: !canConfirm, busy: loading }} onPress={() => void confirm()}
+                    style={[styles.primary, !canConfirm && styles.disabled]}>
+                    <Text style={styles.primaryText}>{loading ? "Finding route…" : "Confirm entrance"}</Text>
+                  </Pressable>
+                </>
+              ) : route.to_tunnel_entrance ? (
                 <View style={styles.choices}>
-                  <Text style={styles.caption}>{route.from_tunnel_entrance.name} → {route.to_tunnel_entrance.name}</Text>
+                  <Text style={styles.caption}>
+                    {route.from_tunnel_entrance && route.from_tunnel_entrance.id !== route.to_tunnel_entrance.id
+                      ? `${route.from_tunnel_entrance.name} → ${route.to_tunnel_entrance.name}`
+                      : route.to_tunnel_entrance.name}
+                  </Text>
                   <Text style={styles.caption}>
                     <Text style={{ color: SURFACE_APPROACH_COLOR }}>● Surface approach</Text>{"  "}
-                    <Text style={{ color: INDOOR_CONNECTOR_COLOR }}>– – Approximate indoor connector</Text>{"  "}
-                    <Text style={{ color: TUNNEL_COLOR }}>● Tunnel</Text>
+                    <Text style={{ color: INDOOR_CONNECTOR_COLOR }}>– – Approximate indoor connector</Text>
+                    {route.segments?.some(({ kind }) => kind === "tunnel") ? (
+                      <Text style={{ color: TUNNEL_COLOR }}>{"  "}● Tunnel</Text>
+                    ) : null}
                   </Text>
                 </View>
               ) : <Text style={[styles.caption, { color: ROUTE_FINISH_COLOR }]}>● Finish</Text>}
