@@ -16,6 +16,16 @@ test("HuskyNav logo shows on welcome, sign-in and create-account", async ({ page
   }
 });
 
+test("back returns to welcome from sign-in and create-account", async ({ page }) => {
+  for (const path of ["/sign-in", "/create-account"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await expect(async () => {
+      await page.getByTestId("back-button").click();
+      await expect(page.getByRole("button", { name: "Continue as Guest" })).toBeVisible({ timeout: 1000 });
+    }).toPass();
+  }
+});
+
 test("empty submit shows errors on sign-in and create-account", async ({ page }) => {
   for (const path of ["/sign-in", "/create-account"]) {
     await page.goto(path, { waitUntil: "networkidle" });

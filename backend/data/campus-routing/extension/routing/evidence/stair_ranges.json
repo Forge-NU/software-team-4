@@ -1,0 +1,4282 @@
+{
+  "summary": {
+    "paths": 702,
+    "source_segments": 2689,
+    "osm_highway_steps": 76,
+    "osm_steps_included": 46,
+    "osm_other_step_records": 5,
+    "nu_step_polygons": 430,
+    "nu_driveway_polygons": 4,
+    "nu_ramp_polygons": 3,
+    "previous_steps": 99,
+    "path_count_by_decision": {
+      "steps": 107,
+      "review": 12,
+      "exclude": 24
+    },
+    "steps_segments": 135
+  },
+  "indexing": "Inclusive zero-based segments in ready/walks.geojson. Segment i joins original WGS84 coordinates i and i + 1. Fraction values are local to each indicated segment, in source order. Planimetric calculations use EPSG:26986.",
+  "usage": "Apply steps to the indicated route sections. Review denotes unresolved evidence. Exclude rejects that individual stair inference only. Neither review nor absence of a step tag certifies accessibility. Individual NU records may duplicate a footprint. Do not add overlapping lengths.",
+  "sources": {
+    "OpenStreetMap contributors": "https://www.openstreetmap.org/copyright",
+    "NU pavement": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/CommunityMaps_Massachusetts/FeatureServer/6",
+    "NU entrances": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0",
+    "MassGIS cached aerial": "https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery"
+  },
+  "input_sha256": {
+    "ready/walks.geojson": "87850fc9ca17edc7ba703f71414920be15d051c5e0d17d9b17417281db86fc55",
+    "ready/entrances.geojson": "09fb4db62bfad6903a5d729bd8c1ac73036a88624933c7a9b01f81d761aa8064",
+    "access/nu_steps_ramps.geojson": "c66c0d5e42a173f24ae88bb881ace8e906b056852ec14f2ba31e4530f1154ed6",
+    "walks/campus.osm": "fbc9dd6e24901c258d89b52bafd8dcc4467b533a0515cccea45dd1a8e4f0b3c0",
+    "walks/north.osm": "8a14ff4ec89cb8882914ceec97b3e60cd20230880595761dbc21a405703fe62a"
+  },
+  "ranges": [
+    {
+      "path_id": "OSM_WAY_88090807",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        1037
+      ],
+      "osm_ids": [
+        88090807
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1037,
+          "start_fraction": 0.21495,
+          "end_fraction": 0.831888,
+          "metres": 4.797
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_88090810",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        510,
+        511,
+        796,
+        797
+      ],
+      "osm_ids": [
+        88090810
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 510,
+          "start_fraction": 0.143756,
+          "end_fraction": 0.431874,
+          "metres": 2.181
+        },
+        {
+          "segment": 0,
+          "nu_id": 511,
+          "start_fraction": 0.630189,
+          "end_fraction": 0.938487,
+          "metres": 2.334
+        },
+        {
+          "segment": 0,
+          "nu_id": 796,
+          "start_fraction": 0.143756,
+          "end_fraction": 0.431874,
+          "metres": 2.181
+        },
+        {
+          "segment": 0,
+          "nu_id": 797,
+          "start_fraction": 0.630189,
+          "end_fraction": 0.938487,
+          "metres": 2.334
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_89534017",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        501,
+        787
+      ],
+      "osm_ids": [
+        89534017
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 501,
+          "start_fraction": 0.111366,
+          "end_fraction": 1.0,
+          "metres": 12.946
+        },
+        {
+          "segment": 0,
+          "nu_id": 787,
+          "start_fraction": 0.111366,
+          "end_fraction": 1.0,
+          "metres": 12.946
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_205284532",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        872
+      ],
+      "osm_ids": [
+        205284532
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 11.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 872,
+          "start_fraction": 0.677478,
+          "end_fraction": 0.733382,
+          "metres": 0.572
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_205284534",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        581,
+        865,
+        866
+      ],
+      "osm_ids": [
+        205284534
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 4.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 581,
+          "start_fraction": 0.240414,
+          "end_fraction": 0.362034,
+          "metres": 2.55
+        },
+        {
+          "segment": 1,
+          "nu_id": 865,
+          "start_fraction": 0.359684,
+          "end_fraction": 0.415332,
+          "metres": 0.929
+        },
+        {
+          "segment": 1,
+          "nu_id": 866,
+          "start_fraction": 0.18472,
+          "end_fraction": 0.237771,
+          "metres": 0.886
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_205284535",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        774
+      ],
+      "osm_ids": [
+        205284535
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 11.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 774,
+          "start_fraction": 0.134543,
+          "end_fraction": 0.786497,
+          "metres": 5.496
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_205284536",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        205284536
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 11.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_220488217",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        10169
+      ],
+      "osm_ids": [
+        220488217
+      ],
+      "reason": "Existing bridge flag retained. NU 10169 spans the walk, but exact landing positions are unresolved. Do not assign this flag to lower paths.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10169,
+          "start_fraction": 0.131869,
+          "end_fraction": 1.0,
+          "metres": 2.743
+        },
+        {
+          "segment": 1,
+          "nu_id": 10169,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 16.274
+        },
+        {
+          "segment": 2,
+          "nu_id": 10169,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 23.439
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_220526904",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        540
+      ],
+      "osm_ids": [
+        220526904
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 540,
+          "start_fraction": 0.581719,
+          "end_fraction": 1.0,
+          "metres": 4.707
+        },
+        {
+          "segment": 1,
+          "nu_id": 540,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 2.631
+        },
+        {
+          "segment": 2,
+          "nu_id": 540,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 11.186
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_220541945",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        220541945
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_220592078",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        569
+      ],
+      "osm_ids": [
+        220592078
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "SN1",
+      "entrance_ref": "NU 164 / OSM 2296954668",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/164/attachments/31",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 569,
+          "start_fraction": 0.133785,
+          "end_fraction": 0.842193,
+          "metres": 6.108
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_220615641",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        559,
+        843
+      ],
+      "osm_ids": [
+        220615641
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 559,
+          "start_fraction": 0.625264,
+          "end_fraction": 0.907153,
+          "metres": 4.267
+        },
+        {
+          "segment": 0,
+          "nu_id": 843,
+          "start_fraction": 0.179018,
+          "end_fraction": 0.508094,
+          "metres": 4.981
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_285091908",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        11737
+      ],
+      "osm_ids": [
+        285091908
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "CSC1",
+      "entrance_ref": "NU 167, 11340, 11737 / OSM 2297137065",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/167/attachments/34",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 11737,
+          "start_fraction": 0.220479,
+          "end_fraction": 0.396622,
+          "metres": 1.856
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_301735117",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        301735117
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_301735334",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        495
+      ],
+      "osm_ids": [
+        301735334
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 20.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 495,
+          "start_fraction": 0.0,
+          "end_fraction": 0.857315,
+          "metres": 6.668
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_666138915",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        907
+      ],
+      "osm_ids": [
+        666138915
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 907,
+          "start_fraction": 0.183137,
+          "end_fraction": 0.780877,
+          "metres": 2.607
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_667495958",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        667495958
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 27.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_667760379",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        667760379
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "CSC3",
+      "entrance_ref": "OSM 2297137063",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/62/attachments/42",
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_677137795",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        677137795
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_680356307",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        6936
+      ],
+      "osm_ids": [
+        680356307
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "HA3",
+      "entrance_ref": "",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 6936,
+          "start_fraction": 0.568453,
+          "end_fraction": 0.992672,
+          "metres": 3.673
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_680356308",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        619
+      ],
+      "osm_ids": [
+        680356308
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 11.",
+      "entrance": "EL1",
+      "entrance_ref": "OSM 6370402891",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/61/attachments/40",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 619,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 1.778
+        },
+        {
+          "segment": 1,
+          "nu_id": 619,
+          "start_fraction": 0.0,
+          "end_fraction": 0.821817,
+          "metres": 2.078
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_680356309",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        616
+      ],
+      "osm_ids": [
+        680356309
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 11.",
+      "entrance": "DG1",
+      "entrance_ref": "NU 202 / OSM 6370402892",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/202/attachments/70",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 616,
+          "start_fraction": 0.534648,
+          "end_fraction": 1.0,
+          "metres": 3.358
+        },
+        {
+          "segment": 1,
+          "nu_id": 616,
+          "start_fraction": 0.0,
+          "end_fraction": 0.385954,
+          "metres": 0.913
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_680356310",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        615
+      ],
+      "osm_ids": [
+        680356310
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 8.",
+      "entrance": "RI1",
+      "entrance_ref": "",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 615,
+          "start_fraction": 0.402018,
+          "end_fraction": 1.0,
+          "metres": 4.942
+        },
+        {
+          "segment": 1,
+          "nu_id": 615,
+          "start_fraction": 0.0,
+          "end_fraction": 0.449739,
+          "metres": 1.443
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_680356315",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        572
+      ],
+      "osm_ids": [
+        680356315
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "DA1",
+      "entrance_ref": "OSM 6370402903",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 572,
+          "start_fraction": 0.0,
+          "end_fraction": 0.225085,
+          "metres": 0.832
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_693356996",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        1084,
+        1088,
+        1092
+      ],
+      "osm_ids": [
+        693356996
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1084,
+          "start_fraction": 0.679291,
+          "end_fraction": 0.738386,
+          "metres": 1.358
+        },
+        {
+          "segment": 0,
+          "nu_id": 1088,
+          "start_fraction": 0.338455,
+          "end_fraction": 0.522925,
+          "metres": 4.24
+        },
+        {
+          "segment": 0,
+          "nu_id": 1092,
+          "start_fraction": 0.0,
+          "end_fraction": 0.187766,
+          "metres": 4.315
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_695712038",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        695712038
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "SL6",
+      "entrance_ref": "OSM 2295954752",
+      "entrance_photo": "",
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_762909704",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        1057
+      ],
+      "osm_ids": [
+        762909704
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 24.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1057,
+          "start_fraction": 0.033844,
+          "end_fraction": 0.927875,
+          "metres": 9.826
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_831606211",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        1026
+      ],
+      "osm_ids": [
+        831606211
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1026,
+          "start_fraction": 0.058774,
+          "end_fraction": 0.578177,
+          "metres": 1.412
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_831606213",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        1027
+      ],
+      "osm_ids": [
+        831606213
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 20.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1027,
+          "start_fraction": 0.220669,
+          "end_fraction": 1.0,
+          "metres": 9.222
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_833091377",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        833091377
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 5.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_833091381",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        833091381
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_945442397",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        952
+      ],
+      "osm_ids": [
+        945442397
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 952,
+          "start_fraction": 0.106054,
+          "end_fraction": 0.539264,
+          "metres": 3.464
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1042014205",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        690,
+        975
+      ],
+      "osm_ids": [
+        1042014205
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "SE2",
+      "entrance_ref": "OSM 9592587624",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 690,
+          "start_fraction": 0.355025,
+          "end_fraction": 0.93873,
+          "metres": 7.283
+        },
+        {
+          "segment": 0,
+          "nu_id": 975,
+          "start_fraction": 0.355025,
+          "end_fraction": 0.93873,
+          "metres": 7.283
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1042014206",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        951
+      ],
+      "osm_ids": [
+        1042014206
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "SP3",
+      "entrance_ref": "NU footprint 15 / way 1042014206",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 951,
+          "start_fraction": 0.554356,
+          "end_fraction": 0.634694,
+          "metres": 1.294
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1042016379",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        555,
+        842
+      ],
+      "osm_ids": [
+        1042016379
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 555,
+          "start_fraction": 0.862159,
+          "end_fraction": 1.0,
+          "metres": 0.821
+        },
+        {
+          "segment": 1,
+          "nu_id": 555,
+          "start_fraction": 0.0,
+          "end_fraction": 0.187343,
+          "metres": 1.336
+        },
+        {
+          "segment": 1,
+          "nu_id": 842,
+          "start_fraction": 0.40883,
+          "end_fraction": 0.713108,
+          "metres": 2.171
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1042016380",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        839,
+        840
+      ],
+      "osm_ids": [
+        1042016380
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 839,
+          "start_fraction": 0.279405,
+          "end_fraction": 0.743703,
+          "metres": 4.787
+        },
+        {
+          "segment": 1,
+          "nu_id": 840,
+          "start_fraction": 0.323423,
+          "end_fraction": 0.975226,
+          "metres": 5.131
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1042016381",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        559,
+        843
+      ],
+      "osm_ids": [
+        1042016381
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 559,
+          "start_fraction": 0.564635,
+          "end_fraction": 0.869262,
+          "metres": 4.467
+        },
+        {
+          "segment": 0,
+          "nu_id": 843,
+          "start_fraction": 0.076512,
+          "end_fraction": 0.097712,
+          "metres": 0.311
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1042016385",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        846
+      ],
+      "osm_ids": [
+        1042016385
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 846,
+          "start_fraction": 0.265662,
+          "end_fraction": 0.988714,
+          "metres": 8.403
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1198555027",
+      "first_segment": 0,
+      "last_segment": 3,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        6136
+      ],
+      "osm_ids": [
+        1198555027
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 6136,
+          "start_fraction": 0.300982,
+          "end_fraction": 1.0,
+          "metres": 8.334
+        },
+        {
+          "segment": 1,
+          "nu_id": 6136,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 2.861
+        },
+        {
+          "segment": 2,
+          "nu_id": 6136,
+          "start_fraction": 0.0,
+          "end_fraction": 0.5661,
+          "metres": 1.924
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473128",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        773
+      ],
+      "osm_ids": [
+        1207473128
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 8.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 773,
+          "start_fraction": 0.145524,
+          "end_fraction": 0.786358,
+          "metres": 7.637
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473130",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        22936
+      ],
+      "osm_ids": [
+        1207473130
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 2.122
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473133",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        11376,
+        22936
+      ],
+      "osm_ids": [
+        1207473133
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 11376,
+          "start_fraction": 0.0,
+          "end_fraction": 0.036336,
+          "metres": 0.24
+        },
+        {
+          "segment": 0,
+          "nu_id": 22936,
+          "start_fraction": 0.494501,
+          "end_fraction": 1.0,
+          "metres": 3.343
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473137",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        664,
+        8593
+      ],
+      "osm_ids": [
+        1207473137
+      ],
+      "reason": "The OSM way itself is highway=steps. Mapped count 12.",
+      "entrance": "SW2",
+      "entrance_ref": "OSM 11188209257",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/87/attachments/34",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 664,
+          "start_fraction": 0.287065,
+          "end_fraction": 0.465247,
+          "metres": 1.567
+        },
+        {
+          "segment": 0,
+          "nu_id": 8593,
+          "start_fraction": 0.465247,
+          "end_fraction": 1.0,
+          "metres": 4.702
+        },
+        {
+          "segment": 1,
+          "nu_id": 8593,
+          "start_fraction": 0.0,
+          "end_fraction": 0.47588,
+          "metres": 3.485
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473452",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        910
+      ],
+      "osm_ids": [
+        1207473452
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "HA5",
+      "entrance_ref": "",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 910,
+          "start_fraction": 0.696904,
+          "end_fraction": 0.945151,
+          "metres": 2.066
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1241989892",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        1241989892
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_1487051624",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [
+        1487051624
+      ],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": "RG2",
+      "entrance_ref": "NU footprint 92 / way 301735120",
+      "entrance_photo": "",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_52286f443f80433999fa3fd72008f0f3",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Using saved Snell exterior layer and approach classification.",
+      "entrance": "SL2",
+      "entrance_ref": "OSM 9286748197 / NU 166",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/166/attachments/33",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_4a4a602940e147cd8ee1e6c32dde62f6",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        776,
+        848
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Using saved Snell exterior layer and approach classification.",
+      "entrance": "SL3",
+      "entrance_ref": "NU steps 848, 776",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 776,
+          "start_fraction": 0.0,
+          "end_fraction": 0.04118,
+          "metres": 0.424
+        },
+        {
+          "segment": 0,
+          "nu_id": 848,
+          "start_fraction": 0.224932,
+          "end_fraction": 0.419693,
+          "metres": 2.003
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_NU_LIBRARY_QUAD_EAST",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "The OSM way itself is highway=steps.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_FENWAY_CENTER_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": true,
+      "nu_ids": [
+        702,
+        987
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Stone steps lead to wooden double doors. The right side is obscured by shrubs.",
+      "entrance": "FC1",
+      "entrance_ref": "NU 186",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/186/attachments/54",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 702,
+          "start_fraction": 0.423453,
+          "end_fraction": 1.0,
+          "metres": 1.217
+        },
+        {
+          "segment": 0,
+          "nu_id": 987,
+          "start_fraction": 0.423453,
+          "end_fraction": 1.0,
+          "metres": 1.217
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_CABOT_05",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        946
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "CB5",
+      "entrance_ref": "NU footprint 1 / NU pavement 946",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 946,
+          "start_fraction": 0.814114,
+          "end_fraction": 0.992236,
+          "metres": 1.796
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_MUGAR_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        614,
+        900
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. University stair polygon and named portico photo. Verify shared landing with adjacent ramp.",
+      "entrance": "MU2",
+      "entrance_ref": "NU footprint 13 / NU pavement 900",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/13/attachments/39",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 614,
+          "start_fraction": 0.026259,
+          "end_fraction": 0.711487,
+          "metres": 3.601
+        },
+        {
+          "segment": 0,
+          "nu_id": 900,
+          "start_fraction": 0.026259,
+          "end_fraction": 0.711487,
+          "metres": 3.601
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_MUGAR_03",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        883
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "MU3",
+      "entrance_ref": "NU footprint 13 / NU pavement 883",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 883,
+          "start_fraction": 0.335791,
+          "end_fraction": 0.999179,
+          "metres": 2.524
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_ROBINSON_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        595
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Lettered building entrance is reached by stairs. Separate signed side approach to west.",
+      "entrance": "RB2",
+      "entrance_ref": "NU footprint 28 / NU pavement 595",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/28/attachments/41",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 595,
+          "start_fraction": 0.556754,
+          "end_fraction": 1.0,
+          "metres": 2.903
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_HURTIG_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        602,
+        603,
+        888,
+        889
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. University photo of stairs beneath crest and west stair polygon. Loading-area marker 201 is blocked and excluded.",
+      "entrance": "HT1",
+      "entrance_ref": "NU footprint 20 / NU pavement 889",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/20/attachments/2",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 602,
+          "start_fraction": 0.547969,
+          "end_fraction": 0.678934,
+          "metres": 1.394
+        },
+        {
+          "segment": 0,
+          "nu_id": 603,
+          "start_fraction": 0.824244,
+          "end_fraction": 0.999609,
+          "metres": 1.866
+        },
+        {
+          "segment": 0,
+          "nu_id": 888,
+          "start_fraction": 0.547969,
+          "end_fraction": 0.678934,
+          "metres": 1.394
+        },
+        {
+          "segment": 0,
+          "nu_id": 889,
+          "start_fraction": 0.824244,
+          "end_fraction": 0.999609,
+          "metres": 1.866
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_CULLINANE_03",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        609,
+        895
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "CN3",
+      "entrance_ref": "NU footprint 29 / NU pavement 895",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 609,
+          "start_fraction": 0.340391,
+          "end_fraction": 1.0,
+          "metres": 2.19
+        },
+        {
+          "segment": 0,
+          "nu_id": 895,
+          "start_fraction": 0.340391,
+          "end_fraction": 1.0,
+          "metres": 2.19
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_HASTINGS_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        617,
+        903
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "HS2",
+      "entrance_ref": "NU footprint 64 / NU pavement 903",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 617,
+          "start_fraction": 0.104626,
+          "end_fraction": 1.0,
+          "metres": 3.302
+        },
+        {
+          "segment": 0,
+          "nu_id": 903,
+          "start_fraction": 0.104626,
+          "end_fraction": 1.0,
+          "metres": 3.302
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_CHURCHILL_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        859
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Broad steps under the nameplate, separate from the black-canopy door.",
+      "entrance": "CH2",
+      "entrance_ref": "NU footprint 26 / NU pavement 859",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/26/attachments/46",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 859,
+          "start_fraction": 0.464306,
+          "end_fraction": 1.0,
+          "metres": 3.489
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_CHURCHILL_03",
+      "first_segment": 3,
+      "last_segment": 3,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        592
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "CH3",
+      "entrance_ref": "NU footprint 26 / NU pavement 592",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 3,
+          "nu_id": 592,
+          "start_fraction": 0.344882,
+          "end_fraction": 0.998516,
+          "metres": 1.493
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_FORSYTH_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        852
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "FR2",
+      "entrance_ref": "NU footprint 9 / NU pavement 852",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 852,
+          "start_fraction": 0.512594,
+          "end_fraction": 0.986153,
+          "metres": 2.781
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_SNELL_ENGINEERING_03",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        658
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "SN3",
+      "entrance_ref": "NU footprint 53 / NU pavement 658",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 658,
+          "start_fraction": 0.586325,
+          "end_fraction": 1.0,
+          "metres": 3.894
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_SNELL_05",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "low",
+      "previous_flag": true,
+      "nu_ids": [
+        570,
+        856
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Separate marked classroom entry by the west staircase, near the basement portal.",
+      "entrance": "SL5",
+      "entrance_ref": "OSM 2295934081",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 570,
+          "start_fraction": 0.588767,
+          "end_fraction": 1.0,
+          "metres": 3.164
+        },
+        {
+          "segment": 0,
+          "nu_id": 856,
+          "start_fraction": 0.588767,
+          "end_fraction": 1.0,
+          "metres": 3.164
+        },
+        {
+          "segment": 1,
+          "nu_id": 570,
+          "start_fraction": 0.0,
+          "end_fraction": 0.998624,
+          "metres": 3.843
+        },
+        {
+          "segment": 1,
+          "nu_id": 856,
+          "start_fraction": 0.0,
+          "end_fraction": 0.998624,
+          "metres": 3.843
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_LATINX_02",
+      "first_segment": 5,
+      "last_segment": 5,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        854
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. NU steps abut the eastern side of the cultural center.",
+      "entrance": "LT2",
+      "entrance_ref": "NU footprint 35 / NU pavement 854",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 5,
+          "nu_id": 854,
+          "start_fraction": 0.381877,
+          "end_fraction": 1.0,
+          "metres": 1.196
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_KNOWLES_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        649
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Stair outline at the law school frontage and the documented 416 Huntington entrance.",
+      "entrance": "KN1",
+      "entrance_ref": "NU footprint 24 / NU pavement 649",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/24/attachments/66",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 649,
+          "start_fraction": 0.620883,
+          "end_fraction": 1.0,
+          "metres": 1.666
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_STEARNS_03",
+      "first_segment": 1,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        869
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Central stair entrance with Stearns nameplate and black rails.",
+      "entrance": "ST3",
+      "entrance_ref": "NU footprint 32 / NU pavement 869",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/32/attachments/67",
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 869,
+          "start_fraction": 0.113688,
+          "end_fraction": 0.743583,
+          "metres": 2.746
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_LAKE_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        589,
+        875
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Steps below the Lake Hall arch. Accessible alternative via Meserve.",
+      "entrance": "LA1",
+      "entrance_ref": "NU footprint 49 / NU pavement 875",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/49/attachments/76",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 589,
+          "start_fraction": 0.733257,
+          "end_fraction": 1.0,
+          "metres": 0.569
+        },
+        {
+          "segment": 0,
+          "nu_id": 875,
+          "start_fraction": 0.733257,
+          "end_fraction": 1.0,
+          "metres": 0.569
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_HOLMES_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        588,
+        874
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. NU steps at the white door on the Leon Street facade.",
+      "entrance": "HO1",
+      "entrance_ref": "NU footprint 47 / NU pavement 874",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/47/attachments/78",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 588,
+          "start_fraction": 0.504676,
+          "end_fraction": 0.998306,
+          "metres": 0.776
+        },
+        {
+          "segment": 0,
+          "nu_id": 874,
+          "start_fraction": 0.504676,
+          "end_fraction": 0.998306,
+          "metres": 0.776
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_MESERVE_03",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Single door above two steps beside the separate level doors in the same photo.",
+      "entrance": "ME3",
+      "entrance_ref": "NU footprint 46",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/46/attachments/80",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_NIGHTINGALE_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. The four views for NU 153 distinguish the stair entrance from the sidewalk-level side door. Position estimated along Forsyth.",
+      "entrance": "NI2",
+      "entrance_ref": "NU footprint 48",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/153/attachments/20",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_BURSTEIN_01",
+      "first_segment": 2,
+      "last_segment": 2,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Photo shows steps to the central door at the back of the Huntington courtyard.",
+      "entrance": "BU1",
+      "entrance_ref": "NU footprint 56",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/56/attachments/72",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_RUBENSTEIN_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Housing move-in directions document stair entry. The ornamental arch at 464 Huntington provides the frontage estimate.",
+      "entrance": "RU1",
+      "entrance_ref": "NU footprint 54 / https://housing.northeastern.edu/rubenstein-hall/",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/54/attachments/73",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_407_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Housing move-in directions document stair entry. The red street entrance provides the frontage estimate.",
+      "entrance": "4071",
+      "entrance_ref": "NU footprint 90 / https://housing.northeastern.edu/407-huntington-ave/",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/90/attachments/38",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_140_02",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        656,
+        942
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Wide exterior steps with center rail facing The Fenway, separate from the parking entrance.",
+      "entrance": "1402",
+      "entrance_ref": "NU footprint 8 / NU pavement 942",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/8/attachments/95",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 656,
+          "start_fraction": 0.853843,
+          "end_fraction": 1.0,
+          "metres": 0.897
+        },
+        {
+          "segment": 0,
+          "nu_id": 942,
+          "start_fraction": 0.853843,
+          "end_fraction": 1.0,
+          "metres": 0.897
+        },
+        {
+          "segment": 1,
+          "nu_id": 656,
+          "start_fraction": 0.0,
+          "end_fraction": 0.147132,
+          "metres": 0.765
+        },
+        {
+          "segment": 1,
+          "nu_id": 942,
+          "start_fraction": 0.0,
+          "end_fraction": 0.147132,
+          "metres": 0.765
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_140_03",
+      "first_segment": 2,
+      "last_segment": 3,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        657,
+        943
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "1403",
+      "entrance_ref": "NU footprint 8 / NU pavement 943",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 2,
+          "nu_id": 657,
+          "start_fraction": 0.069442,
+          "end_fraction": 1.0,
+          "metres": 2.497
+        },
+        {
+          "segment": 2,
+          "nu_id": 943,
+          "start_fraction": 0.069442,
+          "end_fraction": 1.0,
+          "metres": 2.497
+        },
+        {
+          "segment": 3,
+          "nu_id": 657,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 1.299
+        },
+        {
+          "segment": 3,
+          "nu_id": 943,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 1.299
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_CAHNERS_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        674,
+        960
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Metal rails and steps lead to the upper door. Separate ramp to the lower entry.",
+      "entrance": "CA2",
+      "entrance_ref": "NU footprint 80 / NU pavement 960",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/80/attachments/28",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 674,
+          "start_fraction": 0.356226,
+          "end_fraction": 0.99782,
+          "metres": 4.504
+        },
+        {
+          "segment": 0,
+          "nu_id": 960,
+          "start_fraction": 0.356226,
+          "end_fraction": 0.99782,
+          "metres": 4.504
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_CUSHING_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        673,
+        959
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Short steps beneath the central dark doorway. Check current occupancy.",
+      "entrance": "CU1",
+      "entrance_ref": "NU footprint 81 / NU pavement 959",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/81/attachments/27",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 673,
+          "start_fraction": 0.756907,
+          "end_fraction": 0.999967,
+          "metres": 1.809
+        },
+        {
+          "segment": 0,
+          "nu_id": 959,
+          "start_fraction": 0.756907,
+          "end_fraction": 0.999967,
+          "metres": 1.809
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_MELVIN_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        672,
+        958
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Stairs at the hedge opening in front of the central door.",
+      "entrance": "MH1",
+      "entrance_ref": "NU footprint 33 / NU pavement 958",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/33/attachments/24",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 672,
+          "start_fraction": 0.924567,
+          "end_fraction": 1.0,
+          "metres": 0.863
+        },
+        {
+          "segment": 0,
+          "nu_id": 958,
+          "start_fraction": 0.924567,
+          "end_fraction": 1.0,
+          "metres": 0.863
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_ASIAN_AMERICAN_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        497,
+        686
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Door to the left of the curved bay is up a short flight. Shared entrance at 115A is separate.",
+      "entrance": "AC1",
+      "entrance_ref": "NU footprint 36 / NU pavement 686",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/36/attachments/20",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 497,
+          "start_fraction": 0.433932,
+          "end_fraction": 1.0,
+          "metres": 1.005
+        },
+        {
+          "segment": 0,
+          "nu_id": 686,
+          "start_fraction": 0.433932,
+          "end_fraction": 1.0,
+          "metres": 1.005
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_SMITH_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        680,
+        966
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "SM2",
+      "entrance_ref": "NU footprint 79 / NU pavement 966",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 680,
+          "start_fraction": 0.590613,
+          "end_fraction": 1.0,
+          "metres": 0.672
+        },
+        {
+          "segment": 0,
+          "nu_id": 966,
+          "start_fraction": 0.590613,
+          "end_fraction": 1.0,
+          "metres": 0.672
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_SMITH_03",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        682,
+        968
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "SM3",
+      "entrance_ref": "NU footprint 79 / NU pavement 968",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 682,
+          "start_fraction": 0.39423,
+          "end_fraction": 1.0,
+          "metres": 0.869
+        },
+        {
+          "segment": 0,
+          "nu_id": 968,
+          "start_fraction": 0.39423,
+          "end_fraction": 1.0,
+          "metres": 0.869
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_LOFTMAN_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        683,
+        969
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Double door above steps. The adjacent emergency-only door NU 183 is excluded.",
+      "entrance": "LF1",
+      "entrance_ref": "NU footprint 86 / NU pavement 969",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/86/attachments/26",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 683,
+          "start_fraction": 0.430483,
+          "end_fraction": 1.0,
+          "metres": 1.236
+        },
+        {
+          "segment": 0,
+          "nu_id": 969,
+          "start_fraction": 0.430483,
+          "end_fraction": 1.0,
+          "metres": 1.236
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_LOFTMAN_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        684,
+        970
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "LF2",
+      "entrance_ref": "NU footprint 86 / NU pavement 970",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 684,
+          "start_fraction": 0.486746,
+          "end_fraction": 1.0,
+          "metres": 1.365
+        },
+        {
+          "segment": 0,
+          "nu_id": 970,
+          "start_fraction": 0.486746,
+          "end_fraction": 1.0,
+          "metres": 1.365
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_142_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Attached row-house frontage. Paired arched doorways in university photo. Confirm the exact street number.",
+      "entrance": "1421",
+      "entrance_ref": "NU footprint 83",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/83/attachments/32",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_144_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Attached row-house frontage. Paired arched doorways in university photo. Housing confirms stair entry at 144.",
+      "entrance": "1441",
+      "entrance_ref": "NU footprint 85",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/85/attachments/31",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_146_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Paired arched entrances with railings. The contractor documents reconstruction of the stone entry steps. The approach is inferred for this address.",
+      "entrance": "1461",
+      "entrance_ref": "NU footprint 84 / https://grandemasonry.com/projects/northeastern-univerisity-hemenway-hall/",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/84/attachments/30",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_148_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Paired arched entrances with railings. The contractor documents reconstruction of the stone entry steps. The approach is inferred for this address.",
+      "entrance": "1481",
+      "entrance_ref": "NU footprint 82 / https://grandemasonry.com/projects/northeastern-univerisity-hemenway-hall/",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/82/attachments/29",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_106_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        711,
+        996
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. NU stair outline at the street face of this individual address. Attachment filenames disagree with addresses so only the geospatial stair outline was used.",
+      "entrance": "1061",
+      "entrance_ref": "NU footprint 71 / NU pavement 996",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 711,
+          "start_fraction": 0.570087,
+          "end_fraction": 1.0,
+          "metres": 1.74
+        },
+        {
+          "segment": 0,
+          "nu_id": 996,
+          "start_fraction": 0.570087,
+          "end_fraction": 1.0,
+          "metres": 1.74
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_110_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        712,
+        997
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. NU stair outline at the street face of this individual address. Attachment filenames disagree with addresses so only the geospatial stair outline was used.",
+      "entrance": "1101",
+      "entrance_ref": "NU footprint 72 / NU pavement 997",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 712,
+          "start_fraction": 0.508668,
+          "end_fraction": 1.0,
+          "metres": 1.961
+        },
+        {
+          "segment": 0,
+          "nu_id": 997,
+          "start_fraction": 0.508668,
+          "end_fraction": 1.0,
+          "metres": 1.961
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_116_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        713,
+        998
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. NU stair outline at the street face of this individual address. Attachment filenames disagree with addresses so only the geospatial stair outline was used.",
+      "entrance": "1161",
+      "entrance_ref": "NU footprint 70 / NU pavement 998",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 713,
+          "start_fraction": 0.578401,
+          "end_fraction": 1.0,
+          "metres": 1.756
+        },
+        {
+          "segment": 0,
+          "nu_id": 998,
+          "start_fraction": 0.578401,
+          "end_fraction": 1.0,
+          "metres": 1.756
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_122_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        714,
+        999
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. NU stair outline at the street face of this individual address. Attachment filenames disagree with addresses so only the geospatial stair outline was used.",
+      "entrance": "1221",
+      "entrance_ref": "NU footprint 69 / NU pavement 999",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 714,
+          "start_fraction": 0.597488,
+          "end_fraction": 1.0,
+          "metres": 1.811
+        },
+        {
+          "segment": 0,
+          "nu_id": 999,
+          "start_fraction": 0.597488,
+          "end_fraction": 1.0,
+          "metres": 1.811
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_LIGHT_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        705,
+        990
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Steps between rounded bays lead to the porch.",
+      "entrance": "LH1",
+      "entrance_ref": "NU footprint 73 / NU pavement 990",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/73/attachments/10",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 705,
+          "start_fraction": 0.557448,
+          "end_fraction": 1.0,
+          "metres": 1.868
+        },
+        {
+          "segment": 0,
+          "nu_id": 990,
+          "start_fraction": 0.557448,
+          "end_fraction": 1.0,
+          "metres": 1.868
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_337_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        1003
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Stair footprint at the recessed street door.",
+      "entrance": "3371",
+      "entrance_ref": "NU footprint 66 / NU pavement 1003",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/66/attachments/19",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1003,
+          "start_fraction": 0.259248,
+          "end_fraction": 0.999125,
+          "metres": 2.105
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_337_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        667
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "3372",
+      "entrance_ref": "NU footprint 66 / NU pavement 667",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 667,
+          "start_fraction": 0.421564,
+          "end_fraction": 0.999122,
+          "metres": 1.525
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_335_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        717,
+        1002
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "3351",
+      "entrance_ref": "NU footprint 67 / NU pavement 1002",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 717,
+          "start_fraction": 0.535972,
+          "end_fraction": 0.999261,
+          "metres": 1.699
+        },
+        {
+          "segment": 0,
+          "nu_id": 1002,
+          "start_fraction": 0.535972,
+          "end_fraction": 0.999261,
+          "metres": 1.699
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_319_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Housing move-in directions document stair entry. The central arched entrance provides the frontage estimate.",
+      "entrance": "3191",
+      "entrance_ref": "NU footprint 68 / https://housing.northeastern.edu/319-huntington-ave/",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/68/attachments/11",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_271_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        724,
+        1009
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "2712",
+      "entrance_ref": "NU footprint 65 / NU pavement 1009",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 724,
+          "start_fraction": 0.391479,
+          "end_fraction": 0.999335,
+          "metres": 2.157
+        },
+        {
+          "segment": 0,
+          "nu_id": 1009,
+          "start_fraction": 0.391479,
+          "end_fraction": 0.999335,
+          "metres": 2.157
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_271_03",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        741,
+        1028
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "2713",
+      "entrance_ref": "NU footprint 65 / NU pavement 1028",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 741,
+          "start_fraction": 0.396633,
+          "end_fraction": 1.0,
+          "metres": 2.088
+        },
+        {
+          "segment": 0,
+          "nu_id": 1028,
+          "start_fraction": 0.396633,
+          "end_fraction": 1.0,
+          "metres": 2.088
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_216_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [
+        736,
+        1021
+      ],
+      "osm_ids": [],
+      "reason": "Flight intersects NU pavement. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "2161",
+      "entrance_ref": "NU footprint 76 / NU pavement 1021",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 736,
+          "start_fraction": 0.90895,
+          "end_fraction": 0.999634,
+          "metres": 1.379
+        },
+        {
+          "segment": 0,
+          "nu_id": 1021,
+          "start_fraction": 0.90895,
+          "end_fraction": 0.999634,
+          "metres": 1.379
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_60_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": true,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Door-side segment is a proxy. Estimated threshold where the university stair polygon meets the facade.",
+      "entrance": "601",
+      "entrance_ref": "NU footprint 115 / NU pavement 1027",
+      "entrance_photo": "",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_a7f6e4f7d9334728b77f083857df4cab",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Saved QGIS single-segment approach to stairs-only entrance RI2. The linked entrance supplies the classification.",
+      "entrance": "RI2",
+      "entrance_ref": "",
+      "entrance_photo": "",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_63e67f5888904811afdd3035b1d0e081",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Saved QGIS single-segment approach to stairs-only entrance RI3. The linked entrance supplies the classification.",
+      "entrance": "RI3",
+      "entrance_ref": "",
+      "entrance_photo": "",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_37e54f9ebfd6492d8ce1199f09f9a912",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Saved QGIS single-segment approach to stairs-only entrance HA2. The linked entrance supplies the classification.",
+      "entrance": "HA2",
+      "entrance_ref": "",
+      "entrance_photo": "",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_b10df629c824465b8390e9c8abbd57e5",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "Saved QGIS single-segment approach to stairs-only entrance HA1. The linked entrance supplies the classification.",
+      "entrance": "HA1",
+      "entrance_ref": "",
+      "entrance_photo": "",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_MESERVE_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        552,
+        838
+      ],
+      "osm_ids": [],
+      "reason": "Meserve. Straight centerline crosses the semicircular stairs to the red canopy. NU photo 147 shows the separate side ramp. The paired polygons describe the same flight.",
+      "entrance": "ME1",
+      "entrance_ref": "NU 147",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/147/attachments/11",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 552,
+          "start_fraction": 0.191772,
+          "end_fraction": 0.623354,
+          "metres": 3.357
+        },
+        {
+          "segment": 0,
+          "nu_id": 838,
+          "start_fraction": 0.191772,
+          "end_fraction": 0.623354,
+          "metres": 3.357
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473451",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        623
+      ],
+      "osm_ids": [
+        1207473451
+      ],
+      "reason": "Cabot. Straight centerline crosses the short flight directly in front of the lettered facade. NU photo 163 shows a separate parallel ramp. Use NU 623 only, excluding the driveway polygon 10179.",
+      "entrance": "CB2",
+      "entrance_ref": "NU 163 / OSM 11188200756",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/163/attachments/30",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 623,
+          "start_fraction": 0.381109,
+          "end_fraction": 0.496037,
+          "metres": 1.224
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_WVH_02",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": false,
+      "nu_ids": [
+        11748
+      ],
+      "osm_ids": [],
+      "reason": "West Village H. The connector crosses a narrow curved stair arc at the seating plaza edge. MassGIS imagery shows the arc. The level door in NU photo 157 is beyond it on segment 1.",
+      "entrance": "WVH2",
+      "entrance_ref": "NU 157",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/157/attachments/24",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 11748,
+          "start_fraction": 0.389039,
+          "end_fraction": 0.526768,
+          "metres": 0.959
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1198555028",
+      "first_segment": 2,
+      "last_segment": 3,
+      "decision": "steps",
+      "confidence": "medium",
+      "previous_flag": false,
+      "nu_ids": [
+        847
+      ],
+      "osm_ids": [
+        1198555028
+      ],
+      "reason": "Behrakis. A short transverse step polygon spans the path at the boundary of the raised paved strip. About 0.90 m of overlap straddles vertex 3. The main entrance and the adjoining sidewalk remain separate.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 2,
+          "nu_id": 847,
+          "start_fraction": 0.974707,
+          "end_fraction": 1.0,
+          "metres": 0.082
+        },
+        {
+          "segment": 3,
+          "nu_id": 847,
+          "start_fraction": 0.0,
+          "end_fraction": 0.20624,
+          "metres": 0.823
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_958829514",
+      "first_segment": 2,
+      "last_segment": 2,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        22937
+      ],
+      "osm_ids": [
+        958829514
+      ],
+      "reason": "A five-metre stair polygon follows the ordinary Hemenway sidewalk close to a junction. It may describe the paving. Confirm this back from the junction before excluding the sidewalk.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 2,
+          "nu_id": 22937,
+          "start_fraction": 0.71161,
+          "end_fraction": 0.941313,
+          "metres": 5.181
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_958829516",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        8597
+      ],
+      "osm_ids": [
+        958829516
+      ],
+      "reason": "NU polygon 8597 follows the street sidewalk instead of the adjacent residential entrance. The visible stretch looks continuous. Keep the stoop separate.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 8597,
+          "start_fraction": 0.258826,
+          "end_fraction": 0.740176,
+          "metres": 8.412
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1241989894",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        693,
+        978
+      ],
+      "osm_ids": [
+        1241989894
+      ],
+      "reason": "The path grazes the end of a short stair polygon near a separate longitudinal feature. The coincident duplicate is not independent evidence.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 693,
+          "start_fraction": 0.146948,
+          "end_fraction": 0.190921,
+          "metres": 1.092
+        },
+        {
+          "segment": 0,
+          "nu_id": 978,
+          "start_fraction": 0.146948,
+          "end_fraction": 0.190921,
+          "metres": 1.092
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473131",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        11376,
+        22936
+      ],
+      "osm_ids": [
+        1207473131
+      ],
+      "reason": "The two broad Stetson plaza polygons include landings. The separate short stairway 1207473130 joins this walk at its end.",
+      "entrance": "SW3",
+      "entrance_ref": "OSM 11188209237",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 0.62361,
+          "metres": 11.507
+        },
+        {
+          "segment": 1,
+          "nu_id": 11376,
+          "start_fraction": 0.098197,
+          "end_fraction": 0.202078,
+          "metres": 1.744
+        },
+        {
+          "segment": 1,
+          "nu_id": 11376,
+          "start_fraction": 0.893687,
+          "end_fraction": 1.0,
+          "metres": 1.785
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473132",
+      "first_segment": 1,
+      "last_segment": 2,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        11376
+      ],
+      "osm_ids": [
+        1207473132
+      ],
+      "reason": "Broad Stetson plaza polygon near a separate stairway 1207473133. The next segment has positive ramp evidence.",
+      "entrance": "SE3",
+      "entrance_ref": "NU footprint 88 / way 1207473132",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 11376,
+          "start_fraction": 0.152711,
+          "end_fraction": 1.0,
+          "metres": 3.952
+        },
+        {
+          "segment": 2,
+          "nu_id": 11376,
+          "start_fraction": 0.0,
+          "end_fraction": 0.278916,
+          "metres": 1.695
+        },
+        {
+          "segment": 2,
+          "nu_id": 11376,
+          "start_fraction": 0.427871,
+          "end_fraction": 0.50169,
+          "metres": 0.449
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473132",
+      "first_segment": 5,
+      "last_segment": 5,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        11376
+      ],
+      "osm_ids": [
+        1207473132
+      ],
+      "reason": "Unconfirmed Stetson East threshold across broad plaza polygon. No distinct stair run identified.",
+      "entrance": "SE3",
+      "entrance_ref": "NU footprint 88 / way 1207473132",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 5,
+          "nu_id": 11376,
+          "start_fraction": 0.448133,
+          "end_fraction": 0.77933,
+          "metres": 2.882
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473134",
+      "first_segment": 0,
+      "last_segment": 4,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        22936
+      ],
+      "osm_ids": [
+        1207473134
+      ],
+      "reason": "Longitudinal sidewalk along the Stetson plaza. Do not transfer the two transverse stairway tags to this long parallel path.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 22936,
+          "start_fraction": 0.66784,
+          "end_fraction": 1.0,
+          "metres": 7.427
+        },
+        {
+          "segment": 1,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 1.178
+        },
+        {
+          "segment": 2,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 27.524
+        },
+        {
+          "segment": 3,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 7.711
+        },
+        {
+          "segment": 4,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 0.066084,
+          "metres": 0.582
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473135",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        22936
+      ],
+      "osm_ids": [
+        1207473135
+      ],
+      "reason": "Stetson plaza edge on approach to the mapped ramp. No distinct transverse flight identified.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 1.171
+        },
+        {
+          "segment": 1,
+          "nu_id": 22936,
+          "start_fraction": 0.0,
+          "end_fraction": 0.648882,
+          "metres": 5.218
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473136",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [
+        11376
+      ],
+      "osm_ids": [
+        1207473136
+      ],
+      "reason": "NU 179 shows an apparently continuous curved path at the Stetson West doorway. NU 11376 covers much of the adjoining plaza. Check the outer approach.",
+      "entrance": "SW1",
+      "entrance_ref": "NU 179 / way 1207473136",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/179/attachments/47",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 11376,
+          "start_fraction": 0.584434,
+          "end_fraction": 1.0,
+          "metres": 1.228
+        },
+        {
+          "segment": 1,
+          "nu_id": 11376,
+          "start_fraction": 0.0,
+          "end_fraction": 0.374758,
+          "metres": 1.453
+        },
+        {
+          "segment": 1,
+          "nu_id": 11376,
+          "start_fraction": 0.679784,
+          "end_fraction": 1.0,
+          "metres": 1.242
+        },
+        {
+          "segment": 2,
+          "nu_id": 11376,
+          "start_fraction": 0.0,
+          "end_fraction": 0.269038,
+          "metres": 1.45
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_HASTINGS_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "NU 172 shows metal stairs and a switchback ramp. The single straight connector does not distinguish the two.",
+      "entrance": "HS1",
+      "entrance_ref": "NU 172",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/172/attachments/39",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_GAINSBOROUGH_GARAGE_01",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "NU 190 shows a ramp and a possible side stair. The short connector does not distinguish them.",
+      "entrance": "GG1",
+      "entrance_ref": "NU 190",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/190/attachments/57",
+      "overlap": []
+    },
+    {
+      "path_id": "PATH_ENT_140_01",
+      "first_segment": 3,
+      "last_segment": 3,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [],
+      "reason": "NU 218 shows two steps and an adjacent ramp at the recessed door. The estimated line ends at a shared landing.",
+      "entrance": "1401",
+      "entrance_ref": "NU 218",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/218/attachments/90",
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_1042014207",
+      "first_segment": 2,
+      "last_segment": 2,
+      "decision": "review",
+      "confidence": "low",
+      "previous_flag": false,
+      "nu_ids": [],
+      "osm_ids": [
+        1042014207
+      ],
+      "reason": "NU 178 shows steps and a separate ramp. The final segment reaches the mixed landing without resolving which route it follows.",
+      "entrance": "SP2",
+      "entrance_ref": "NU 178 / way 1042014207",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/178/attachments/46",
+      "overlap": []
+    },
+    {
+      "path_id": "OSM_WAY_89534010",
+      "first_segment": 2,
+      "last_segment": 2,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        540
+      ],
+      "osm_ids": [
+        89534010
+      ],
+      "reason": "The NU footprint covers both the switchback ramp and nearby stairs. Keep the separate OSM ramp and overhead continuation.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 2,
+          "nu_id": 540,
+          "start_fraction": 0.925582,
+          "end_fraction": 1.0,
+          "metres": 2.083
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_102665159_EXT",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        102665159
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 0.170913,
+          "metres": 1.555
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_220488215",
+      "first_segment": 1,
+      "last_segment": 2,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        619
+      ],
+      "osm_ids": [
+        220488215
+      ],
+      "reason": "The path follows or ends at the base of the Ell flight. Only the transverse OSM stairway 680356308 climbs it.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 619,
+          "start_fraction": 0.301777,
+          "end_fraction": 1.0,
+          "metres": 6.304
+        },
+        {
+          "segment": 2,
+          "nu_id": 619,
+          "start_fraction": 0.0,
+          "end_fraction": 0.588769,
+          "metres": 6.349
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_220488216",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        619
+      ],
+      "osm_ids": [
+        220488216
+      ],
+      "reason": "The path follows or ends at the base of the Ell flight. Only the transverse OSM stairway 680356308 climbs it.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 619,
+          "start_fraction": 0.0,
+          "end_fraction": 0.033292,
+          "metres": 0.399
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_220592079",
+      "first_segment": 3,
+      "last_segment": 3,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        569
+      ],
+      "osm_ids": [
+        220592079
+      ],
+      "reason": "Edge contact at the foot of the distinct Snell stairway 220592078. Retain the mapped ramp.",
+      "entrance": "SN1",
+      "entrance_ref": "NU 164 / OSM 2296954668",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/164/attachments/31",
+      "overlap": [
+        {
+          "segment": 3,
+          "nu_id": 569,
+          "start_fraction": 0.672289,
+          "end_fraction": 0.677265,
+          "metres": 0.028
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_285091910",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        569
+      ],
+      "osm_ids": [
+        285091910
+      ],
+      "reason": "Edge contact at the foot of the distinct Snell stairway 220592078. Retain the mapped ramp.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 569,
+          "start_fraction": 0.362969,
+          "end_fraction": 0.390335,
+          "metres": 0.108
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_301735118",
+      "first_segment": 14,
+      "last_segment": 14,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        495
+      ],
+      "osm_ids": [
+        301735118
+      ],
+      "reason": "The adjacent staircase is OSM 301735334. This path reaches the landing only.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 14,
+          "nu_id": 495,
+          "start_fraction": 0.975657,
+          "end_fraction": 1.0,
+          "metres": 0.748
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_301735123",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        301735123
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": "RG1",
+      "entrance_ref": "NU footprint 92 / way 301735123",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/Boston_Buildings_(Internal)_view/FeatureServer/0/92/attachments/52",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 0.911748,
+          "metres": 35.872
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_383938872",
+      "first_segment": 1,
+      "last_segment": 1,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        383938872
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 10539,
+          "start_fraction": 0.806595,
+          "end_fraction": 1.0,
+          "metres": 1.486
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_666138917",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        11340
+      ],
+      "osm_ids": [
+        666138917
+      ],
+      "reason": "Explicit NU ramp. Exclude from stair inference.",
+      "entrance": "CSC1",
+      "entrance_ref": "NU 167, 11340, 11737 / OSM 2297137065",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/167/attachments/34",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 11340,
+          "start_fraction": 0.617388,
+          "end_fraction": 0.829601,
+          "metres": 1.326
+        },
+        {
+          "segment": 1,
+          "nu_id": 11340,
+          "start_fraction": 0.536571,
+          "end_fraction": 0.641452,
+          "metres": 0.921
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_666138918",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        540
+      ],
+      "osm_ids": [
+        666138918
+      ],
+      "reason": "The NU footprint covers both the switchback ramp and nearby stairs. Keep the separate OSM ramp and overhead continuation.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 540,
+          "start_fraction": 0.075619,
+          "end_fraction": 1.0,
+          "metres": 32.573
+        },
+        {
+          "segment": 1,
+          "nu_id": 540,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 2.648
+        },
+        {
+          "segment": 2,
+          "nu_id": 540,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 35.323
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_667761474",
+      "first_segment": 1,
+      "last_segment": 1,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        667761474
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 10539,
+          "start_fraction": 0.900812,
+          "end_fraction": 1.0,
+          "metres": 2.826
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_667761623",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        667761623
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 0.036321,
+          "metres": 0.235
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_680356314",
+      "first_segment": 1,
+      "last_segment": 1,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        572
+      ],
+      "osm_ids": [
+        680356314
+      ],
+      "reason": "Edge contact under three centimetres alongside a driveway polygon.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 572,
+          "start_fraction": 0.998587,
+          "end_fraction": 1.0,
+          "metres": 0.022
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_680356314",
+      "first_segment": 0,
+      "last_segment": 1,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        680356314
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10539,
+          "start_fraction": 0.848369,
+          "end_fraction": 1.0,
+          "metres": 1.086
+        },
+        {
+          "segment": 1,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 0.998575,
+          "metres": 15.856
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_693356993",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        501
+      ],
+      "osm_ids": [
+        693356993
+      ],
+      "reason": "Minor contact with a separate stair landing. Coincident NU polygons are duplicates.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 501,
+          "start_fraction": 0.98604,
+          "end_fraction": 1.0,
+          "metres": 0.244
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_693356993",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        787
+      ],
+      "osm_ids": [
+        693356993
+      ],
+      "reason": "Minor contact with a separate stair landing. Coincident NU polygons are duplicates.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 787,
+          "start_fraction": 0.98604,
+          "end_fraction": 1.0,
+          "metres": 0.244
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_815584973",
+      "first_segment": 4,
+      "last_segment": 4,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        742
+      ],
+      "osm_ids": [
+        815584973
+      ],
+      "reason": "The sidewalk is explicitly level and wheelchair tagged. Nearby station stairs lead underground.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 4,
+          "nu_id": 742,
+          "start_fraction": 0.171852,
+          "end_fraction": 0.401503,
+          "metres": 22.617
+        },
+        {
+          "segment": 4,
+          "nu_id": 742,
+          "start_fraction": 0.437028,
+          "end_fraction": 0.443176,
+          "metres": 0.606
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_815584973",
+      "first_segment": 4,
+      "last_segment": 4,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        1029
+      ],
+      "osm_ids": [
+        815584973
+      ],
+      "reason": "The sidewalk is explicitly level and wheelchair tagged. Nearby station stairs lead underground.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 4,
+          "nu_id": 1029,
+          "start_fraction": 0.171852,
+          "end_fraction": 0.401503,
+          "metres": 22.617
+        },
+        {
+          "segment": 4,
+          "nu_id": 1029,
+          "start_fraction": 0.437028,
+          "end_fraction": 0.443176,
+          "metres": 0.606
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_831606214",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        1027
+      ],
+      "osm_ids": [
+        831606214
+      ],
+      "reason": "Minor edge contact with a different stair footprint. This path has a zero-percent incline.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1027,
+          "start_fraction": 0.0,
+          "end_fraction": 0.016422,
+          "metres": 0.081
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_946198655",
+      "first_segment": 7,
+      "last_segment": 8,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        946198655
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 7,
+          "nu_id": 10539,
+          "start_fraction": 0.29211,
+          "end_fraction": 1.0,
+          "metres": 4.486
+        },
+        {
+          "segment": 8,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 0.298566,
+          "metres": 0.798
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_946198659",
+      "first_segment": 0,
+      "last_segment": 6,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [
+        946198659
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 23.272
+        },
+        {
+          "segment": 1,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 22.233
+        },
+        {
+          "segment": 2,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 10.881
+        },
+        {
+          "segment": 3,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 0.756
+        },
+        {
+          "segment": 4,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 2.416
+        },
+        {
+          "segment": 5,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 2.45
+        },
+        {
+          "segment": 6,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 17.258
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473132",
+      "first_segment": 3,
+      "last_segment": 3,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        11768
+      ],
+      "osm_ids": [
+        1207473132
+      ],
+      "reason": "Explicit NU ramp. Exclude from stair inference.",
+      "entrance": "SE3",
+      "entrance_ref": "NU footprint 88 / way 1207473132",
+      "entrance_photo": "",
+      "overlap": [
+        {
+          "segment": 3,
+          "nu_id": 11768,
+          "start_fraction": 0.588773,
+          "end_fraction": 0.944355,
+          "metres": 3.686
+        }
+      ]
+    },
+    {
+      "path_id": "OSM_WAY_1207473448",
+      "first_segment": 1,
+      "last_segment": 5,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10537
+      ],
+      "osm_ids": [
+        1207473448
+      ],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 1,
+          "nu_id": 10537,
+          "start_fraction": 0.526397,
+          "end_fraction": 1.0,
+          "metres": 1.669
+        },
+        {
+          "segment": 2,
+          "nu_id": 10537,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 3.804
+        },
+        {
+          "segment": 3,
+          "nu_id": 10537,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 4.627
+        },
+        {
+          "segment": 4,
+          "nu_id": 10537,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 4.429
+        },
+        {
+          "segment": 5,
+          "nu_id": 10537,
+          "start_fraction": 0.0,
+          "end_fraction": 0.092163,
+          "metres": 0.39
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_NU_MUGAR_ELL",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10169
+      ],
+      "osm_ids": [],
+      "reason": "Terminal contact at the bridge landing. Keep the separate bridge stair flag on way 220488217.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10169,
+          "start_fraction": 0.0,
+          "end_fraction": 0.04041,
+          "metres": 0.311
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_NU_ISEC_WEST",
+      "first_segment": 0,
+      "last_segment": 0,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        1092
+      ],
+      "osm_ids": [],
+      "reason": "Edge contact at a separately mapped flight. The overlap is less than ten centimetres.",
+      "entrance": null,
+      "entrance_ref": null,
+      "entrance_photo": null,
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 1092,
+          "start_fraction": 0.0,
+          "end_fraction": 0.0248,
+          "metres": 0.079
+        }
+      ]
+    },
+    {
+      "path_id": "PATH_ENT_LATINX_01",
+      "first_segment": 0,
+      "last_segment": 2,
+      "decision": "exclude",
+      "confidence": "high",
+      "previous_flag": false,
+      "nu_ids": [
+        10539
+      ],
+      "osm_ids": [],
+      "reason": "The NU feature is a driveway. The steps description alone does not establish pedestrian stairs.",
+      "entrance": "LT1",
+      "entrance_ref": "NU 154",
+      "entrance_photo": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/arcgis/rest/services/AccessibleEntrance/FeatureServer/0/154/attachments/21",
+      "overlap": [
+        {
+          "segment": 0,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 5.213
+        },
+        {
+          "segment": 1,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 1.0,
+          "metres": 3.102
+        },
+        {
+          "segment": 2,
+          "nu_id": 10539,
+          "start_fraction": 0.0,
+          "end_fraction": 0.993356,
+          "metres": 1.312
+        }
+      ]
+    }
+  ]
+}

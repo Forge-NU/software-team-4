@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -53,8 +55,8 @@ def _mentions(token: str, text: str) -> bool:
     for word in _words(text):
         if word == token:
             return True
-        # "print" matches "printers". A short token must be the whole word, so "car" is not "career".
-        if len(token) >= 4 and (word.startswith(token) or token.startswith(word)):
+        # "print" matches "printers". Both sides stay at least four letters, so "hello" is not "H" and "car" is not "career".
+        if len(token) >= 4 and len(word) >= 4 and (word.startswith(token) or token.startswith(word)):
             return True
     return False
 
@@ -178,4 +180,106 @@ def load_places(db: Session) -> list[CampusPlace]:
             category="event",
             text=" ".join([event.title, event.description, event.location_name, event.category]),
         ))
+    places.extend(_dataset_places(places))
     return places
+
+
+_DATASET_CATEGORY = {
+    "food": "dining",
+    "restroom": "bathroom",
+}
+
+
+def _dataset_places(existing: list[CampusPlace]) -> list[CampusPlace]:
+    """Places from the committed campus snapshot, which is newer than the seed rows."""
+    from app.campus_inventory import campus_data
+
+    ready_path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "campus-routing"
+        / "extension"
+        / "ready"
+        / "Buildings.json"
+    )
+    if not ready_path.is_file():
+        return []
+    ready = json.loads(ready_path.read_text(encoding="utf-8"))
+    data = campus_data()
+    explore = data["explore"]
+    known = {place.name.casefold() for place in existing}
+    by_name = {place.name.casefold(): place.building_id for place in existing if place.category == "building"}
+    added: list[CampusPlace] = []
+    names: dict[str, tuple[str, int | None]] = {}
+
+    for building in ready:
+        name = str(building.get("name") or "").strip()
+        identifier = building.get("building_id")
+        if not name or not identifier:
+            continue
+        profile = explore.get(identifier) or {}
+        address = building.get("address") or profile.get("official_address") or ""
+        use = profile.get("building_use") or ""
+        description = profile.get("description") or ""
+        building_pk = by_name.get(name.casefold())
+        names[identifier] = (name, building_pk)
+        if name.casefold() in known:
+            continue
+        known.add(name.casefold())
+        added.append(CampusPlace(
+            name=name,
+            building_id=building_pk,
+            building_name=name,
+            detail=_detail(address, use, description),
+            category="building",
+            text=" ".join(filter(None, [name, address, use, description, identifier])),
+        ))
+
+    def building_for(identifier: str) -> tuple[str, int | None]:
+        return names.get(identifier, ("", None))
+
+    for record in data["directory_places"]:
+        building_name, building_pk = building_for(record.get("building_id"))
+        name = str(record.get("name") or "").strip()
+        if not name or name.casefold() in known:
+            continue
+        known.add(name.casefold())
+        category = _DATASET_CATEGORY.get(record.get("category"), record.get("category") or "place")
+        added.append(CampusPlace(
+            name=name,
+            building_id=building_pk,
+            building_name=building_name,
+            detail=_detail(building_name, record.get("category")),
+            category=category,
+            text=" ".join(filter(None, [name, building_name, record.get("category"), record.get("building_id")])),
+        ))
+
+    for identifier, profile in explore.items():
+        building_name, building_pk = building_for(identifier)
+        for record in profile.get("places") or []:
+            label = str(record.get("name") or "").strip()
+            if not label:
+                continue
+            qualifiers = []
+            if record.get("floor"):
+                qualifiers.append(f"floor {record['floor']}")
+            if record.get("room"):
+                qualifiers.append(f"room {record['room']}")
+            name = f"{building_name} {label}" + (f", {', '.join(qualifiers)}" if qualifiers else "")
+            name = name.strip()
+            if not name or name.casefold() in known:
+                continue
+            known.add(name.casefold())
+            category = _DATASET_CATEGORY.get(record.get("category"), record.get("category") or "place")
+            added.append(CampusPlace(
+                name=name,
+                building_id=building_pk,
+                building_name=building_name,
+                detail=_detail(building_name, record.get("floor"), record.get("room"), record.get("detail")),
+                category=category,
+                text=" ".join(filter(None, [
+                    name, building_name, label, record.get("category"), record.get("floor"),
+                    record.get("room"), record.get("detail"), record.get("hours"),
+                ])),
+            ))
+    return added

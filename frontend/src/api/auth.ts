@@ -108,6 +108,20 @@ export async function createAccount(email: string, password: string) {
   return toSession(data);
 }
 
+export async function requestPasswordReset(email: string) {
+  const { status, data } = await post("/auth/forgot-password", { email });
+  if (status !== 200) throw new AuthError(errorMessage(status, data.detail));
+}
+
+export async function resetPassword(token: string, password: string) {
+  const { status, data } = await post("/auth/reset-password", { password }, token);
+  if (status === 401) {
+    throw new AuthError("This reset link is invalid or has expired. Request a new one.");
+  }
+  if (status !== 200) throw new AuthError(errorMessage(status, data.detail));
+  return typeof data.email === "string" ? data.email : null;
+}
+
 export async function continueAsGuest() {
   const { status, data } = await post("/auth/guest");
   if (status !== 200) throw new AuthError(errorMessage(status, data.detail));

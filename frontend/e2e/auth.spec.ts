@@ -30,6 +30,42 @@ test("sign in keeps you signed in after a reload, and log out ends it", async ({
   await expect(page.getByRole("button", { name: "Continue as Guest" })).toBeVisible();
 });
 
+test("forgot password sends a reset link", async ({ page }) => {
+  await mockApi(page, "/auth/forgot-password", 200, {
+    message: "Check your email for a link to reset your password.",
+  });
+
+  await page.goto("/sign-in", { waitUntil: "networkidle" });
+  await expect(async () => {
+    await page.getByTestId("forgot-password-link").click();
+    await expect(page.getByText("Forgot password")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  await expect(async () => {
+    await page.getByTestId("email-input").fill(USER.email);
+    await page.getByTestId("submit-button").click();
+    await expect(page.getByTestId("reset-sent")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+});
+
+test("a reset link sets a new password and signs in", async ({ page }) => {
+  await mockApi(page, "/auth/reset-password", 200, USER);
+  await mockApi(page, "/auth/login", 200, SESSION);
+  await mockApi(page, "/users/me", 200, USER);
+
+  await page.goto("/reset-password?access_token=reset-token", { waitUntil: "networkidle" });
+  await expect(async () => {
+    await page.getByTestId("password-input").fill("new-password");
+    await page.getByTestId("confirm-password-input").fill("new-password");
+    await page.getByTestId("submit-button").click();
+    await expect(page.getByText("Campus Map")).toBeVisible({ timeout: 1000 });
+  }).toPass();
+});
+
+test("an expired reset link explains how to request another", async ({ page }) => {
+  await page.goto("/reset-password", { waitUntil: "networkidle" });
+  await expect(page.getByTestId("reset-link-error")).toContainText("invalid or has expired");
+});
+
 test("wrong password shows an error", async ({ page }) => {
   await mockApi(page, "/auth/login", 400, { detail: "Invalid login credentials" });
 

@@ -10,6 +10,12 @@ import {
   USER_LOCATION_SOURCE, userLocationOverlay, type UserPosition,
 } from "@/map/user-location";
 import { pinsToGeoJSON, PLACE_LAYER, PLACE_SELECTED_LAYER, PLACE_SOURCE, type PlacePin } from "@/map/place-pins";
+import { catalogLabelColor, diningLabelColor } from "@/map/map-filters";
+import {
+  EMPTY_ROUTE_LABELS, ROUTE_DESTINATION_LAYER, ROUTE_LABEL_BLOCK_LAYER, ROUTE_LABEL_SOURCE, ROUTE_NAME_LAYER,
+  routeBlockFilter, routeBlockLayout, routeBlockPaint, routeDestinationFilter, routeDestinationLayout,
+  routeLabelCoordinates, routeNameFilter, routeNameLayout, routeNameMinZoom, routeNamePaint,
+} from "@/map/route-labels";
 
 import {
   ARRIVAL_CAMERA_PADDING, ARRIVAL_MAX_ZOOM, ARRIVAL_HIGHLIGHT_LAYER, ARRIVAL_HIGHLIGHT_PAINT, CAMERA_PADDING, CAMPUS_CENTER, CAMPUS_STYLE, closestEntrance, containsBounds,
@@ -57,9 +63,16 @@ export function MapView(props: CampusMapProps) {
       let overlayUser: UserPosition | null | undefined;
       let overlayPlaces: PlacePin[] | undefined;
       let highlightedPlace: string | null | undefined;
+      let labelsVisible: boolean | undefined;
+      let catalog: CampusMapProps["buildings"];
+      let dining: CampusMapProps["diningGroups"];
+      let buildingMarkers: Marker[] = [];
+      let diningMarkers: Marker[] = [];
       let startMarker: Marker | null = null;
       let displayedStart: CampusMapProps["routeStart"] = null;
       let indoor = false;
+      let overlayLabels: CampusMapProps["routeLabels"];
+      let labelZoom = -1;
       let handledRecenter = 0;
       let frameCount = 0;
       let fitFrame = 0;
@@ -76,6 +89,8 @@ export function MapView(props: CampusMapProps) {
         overlayRoute = undefined;
         overlayUser = undefined;
         overlayPlaces = undefined;
+        overlayLabels = undefined;
+        labelZoom = -1;
         highlightedPlace = undefined;
         indoor = !latest.current.indoorRouting;
         highlightedId = undefined;
@@ -133,6 +148,52 @@ export function MapView(props: CampusMapProps) {
         }
         displayedStart = routeStart;
         const selection = destinationFocus ?? frame?.selection;
+        if (catalog !== latest.current.buildings || dining !== latest.current.diningGroups || labelsVisible !== latest.current.showBuildingNames) {
+          labelsVisible = latest.current.showBuildingNames;
+          catalog = latest.current.buildings;
+          dining = latest.current.diningGroups;
+          for (const marker of buildingMarkers) marker.remove();
+          for (const marker of diningMarkers) marker.remove();
+          const labelButton = (text: string, label: string, color: string) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = text;
+            button.title = label;
+            button.setAttribute("aria-label", label);
+            button.style.cssText = `background:#fff;color:${color};border:1px solid ${color};border-radius:8px;padding:4px 7px;white-space:nowrap;font:600 11px system-ui;cursor:pointer`;
+            return button;
+          };
+          buildingMarkers = (catalog ?? []).map((building) => {
+            const button = labelButton(labelsVisible === false ? "▦" : building.name, building.name, catalogLabelColor(building));
+            const marker = new Marker({element: button}).setLngLat([building.longitude, building.latitude]).addTo(instance);
+            button.onfocus = button.onmouseenter = () => { marker.getElement().style.zIndex = "10"; };
+            button.onblur = button.onmouseleave = () => { marker.getElement().style.zIndex = ""; };
+            button.onclick = (event) => {
+              event.stopPropagation();
+              latest.current.onSelectBuilding?.(building);
+            };
+            return marker;
+          });
+          const diningColor = diningLabelColor();
+          diningMarkers = (dining ?? []).map((group) => {
+            const stack = document.createElement("div");
+            stack.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:18px";
+            const marker = new Marker({ element: stack, anchor: "top" })
+              .setLngLat([group.building.longitude, group.building.latitude]).addTo(instance);
+            const names = labelsVisible === false ? ["▦"] : group.names;
+            for (const name of names) {
+              const button = labelButton(name, name === "▦" ? group.building.name : name, diningColor);
+              button.onfocus = button.onmouseenter = () => { marker.getElement().style.zIndex = "10"; };
+              button.onblur = button.onmouseleave = () => { marker.getElement().style.zIndex = ""; };
+              button.onclick = (event) => {
+                event.stopPropagation();
+                latest.current.onSelectBuilding?.(group.building);
+              };
+              stack.append(button);
+            }
+            return marker;
+          });
+        }
         (instance.getSource("campus-entrances") as GeoJSONSource).setData(selection?.entrances ?? EMPTY_POINTS);
         if (arrivalEntranceId !== highlightedId) {
           instance.setFilter(ARRIVAL_HIGHLIGHT_LAYER, ["==", ["get", "entrance_id"], arrivalEntranceId]);
@@ -144,6 +205,28 @@ export function MapView(props: CampusMapProps) {
         if (route !== overlayRoute) {
           (instance.getSource("campus-route") as GeoJSONSource).setData(routeOverlay(route));
           overlayRoute = route;
+        }
+        const labels = latest.current.routeLabels ?? EMPTY_ROUTE_LABELS;
+        if (!instance.getLayer(ROUTE_DESTINATION_LAYER)) {
+          instance.addLayer({
+            id: ROUTE_DESTINATION_LAYER, source: ROUTE_LABEL_SOURCE, type: "symbol",
+            filter: routeDestinationFilter, layout: routeDestinationLayout, paint: routeNamePaint,
+          });
+        }
+        if (labels !== overlayLabels) {
+          (instance.getSource(ROUTE_LABEL_SOURCE) as GeoJSONSource).setData(labels);
+          overlayLabels = labels;
+        }
+        const box = instance.getContainer().getBoundingClientRect();
+        const fittedWalk = route && box.width > 0 && box.height > 0
+          ? fitRouteCamera(route.geometry.coordinates, { width: box.width, height: box.height })
+          : null;
+        const nextZoom = routeNameMinZoom(route ? (fittedWalk?.zoom ?? null) : undefined);
+        if (nextZoom !== labelZoom) {
+          instance.setLayerZoomRange(ROUTE_NAME_LAYER, nextZoom, 24);
+          instance.setLayerZoomRange(ROUTE_DESTINATION_LAYER, nextZoom, 24);
+          instance.setLayerZoomRange(ROUTE_LABEL_BLOCK_LAYER, nextZoom, 24);
+          labelZoom = nextZoom;
         }
         if (places !== overlayPlaces) {
           (instance.getSource(PLACE_SOURCE) as GeoJSONSource).setData(pinsToGeoJSON(places ?? []));
@@ -170,7 +253,10 @@ export function MapView(props: CampusMapProps) {
           fittedKey = "";
           appliedKey = "";
           if (fittedRoute !== route) {
-            const target = fitRouteCamera(route.geometry.coordinates, { width, height });
+            const target = fitRouteCamera(
+              [...route.geometry.coordinates, ...routeLabelCoordinates(latest.current.routeLabels)],
+              { width, height },
+            );
             if (target) {
               latest.current.onInvalidated();
               instance.resize();
@@ -211,6 +297,7 @@ export function MapView(props: CampusMapProps) {
           for (const id of ["campus-surface", "campus-approaches", "campus-illustrations", PLACE_SOURCE, "campus-entrances", "campus-route", USER_LOCATION_SOURCE]) {
             instance.addSource(id, { type: "geojson", data: EMPTY_LINES });
           }
+          instance.addSource(ROUTE_LABEL_SOURCE, { type: "geojson", data: EMPTY_ROUTE_LABELS });
           instance.addLayer({ id: "campus-surface-lines", source: "campus-surface", type: "line",
             paint: { "line-color": "#ad398f", "line-width": 2, "line-opacity": 0.55 } });
           instance.addLayer({ id: "campus-approach-lines", source: "campus-approaches", type: "line",
@@ -247,6 +334,18 @@ export function MapView(props: CampusMapProps) {
             filter: ["==", ["geometry-type"], "Point"],
             paint: { "circle-radius": 7, "circle-stroke-width": 2, "circle-stroke-color": "#ffffff",
               "circle-color": ["match", ["get", "endpoint"], "portal", TUNNEL_COLOR, ROUTE_FINISH_COLOR] } });
+          instance.addLayer({
+            id: ROUTE_LABEL_BLOCK_LAYER, source: ROUTE_LABEL_SOURCE, type: "symbol",
+            filter: routeBlockFilter, layout: routeBlockLayout, paint: routeBlockPaint,
+          });
+          instance.addLayer({
+            id: ROUTE_NAME_LAYER, source: ROUTE_LABEL_SOURCE, type: "symbol",
+            filter: routeNameFilter, layout: routeNameLayout, paint: routeNamePaint,
+          });
+          instance.addLayer({
+            id: ROUTE_DESTINATION_LAYER, source: ROUTE_LABEL_SOURCE, type: "symbol",
+            filter: routeDestinationFilter, layout: routeDestinationLayout, paint: routeNamePaint,
+          });
           instance.addLayer({ id: USER_ACCURACY_LAYER, source: USER_LOCATION_SOURCE, type: "circle",
             filter: ["has", "ring_z0"], paint: {
               "circle-radius": ["interpolate", ["exponential", 2], ["zoom"],

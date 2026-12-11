@@ -183,7 +183,7 @@ def load_tunnel(directory):
     line = align_line(
         line, portals[start][1].coords[0], portals[end][1].coords[0], path_id
     )
-    return rows, [(start, end, line.wkb_hex)]
+    return rows, [(path_id, start, end, line.wkb_hex)]
 
 
 def snell_approaches(directory, additions, walks, project):

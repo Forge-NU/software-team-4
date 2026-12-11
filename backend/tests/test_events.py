@@ -159,7 +159,8 @@ def test_get_event_not_found(client):
 
 def test_seed_csv():
     rows = [row for _, row in read_rows(Event.__table__, SEED_DIR / "events.csv")]
-    assert 15 <= len(rows) <= 20
+    assert len(rows) == 34
+    assert {row["category"] for row in rows} == {"career", "clubs", "social", "sports"}
     for row in rows:
         assert row["source"]
         assert row["start_time"].tzinfo is not None

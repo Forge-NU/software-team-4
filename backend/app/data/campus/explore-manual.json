@@ -1,0 +1,35 @@
+{
+  "BLDG_KNOWLES": {
+    "building_use": "Law school",
+    "description": "Law Library and School of Law offices.",
+    "directory_source": "https://law.northeastern.edu/student-life/facilities/",
+    "places": []
+  },
+  "BLDG_DOCKSER": {
+    "building_use": "Law school",
+    "description": "Courtroom for moot court, teaching and seminar rooms, lounges, and law clinics. Check the facilities page for access hours.",
+    "directory_source": "https://law.northeastern.edu/student-life/facilities/",
+    "places": []
+  },
+  "BLDG_60": {
+    "building_use": "Student residence",
+    "description": "South Tower student housing beside the Prudential Center. Suite-style rooms, elevator, laundry and ResMail.",
+    "directory_source": "https://housing.northeastern.edu/60belvidere/",
+    "places": []
+  },
+  "BLDG_COLUMBUS_PLACE": {
+    "description": "The Northeastern University Alumni Center is on the sixth floor.",
+    "places": [
+      {
+        "place_id": "NU_alumni_center",
+        "name": "Alumni Center",
+        "category": "place",
+        "floor": "6",
+        "room": null,
+        "hours": null,
+        "detail": "Northeastern University Alumni Center, sixth floor of Columbus Place, 716 Columbus Avenue",
+        "source": "https://alumni.northeastern.edu/events/alumni-center/"
+      }
+    ]
+  }
+}

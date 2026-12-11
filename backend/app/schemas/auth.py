@@ -6,6 +6,18 @@ class Credentials(BaseModel):
     password: str = Field(min_length=6)
 
 
+class EmailAddress(BaseModel):
+    email: EmailStr
+
+
+class PasswordChange(BaseModel):
+    password: str = Field(min_length=6)
+
+
+class StatusMessage(BaseModel):
+    message: str
+
+
 class UserProfile(BaseModel):
     model_config = ConfigDict(extra="ignore")
 

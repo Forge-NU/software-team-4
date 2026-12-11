@@ -1,0 +1,4642 @@
+{
+  "BLDG_CABOT": {
+    "building_use": "Sport/Recreation",
+    "description": null,
+    "official_address": "400 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1366",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1367",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "202",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1368",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C6",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1369",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1370",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "107",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1371",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1372",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "180",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1373",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "180",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1374",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1375",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "150",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1376",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "10",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_SNELL": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "376 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1330",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "404",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_40",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "4th Floor",
+        "room": "404A",
+        "hours": null,
+        "detail": "Room 404A · All Gender Restroom",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1384",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "101L1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1385",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "105",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1386",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "101L1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1387",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "101L1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1388",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1389",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1390",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1391",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1392",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_MARINO": {
+    "building_use": "Sport/Recreation",
+    "description": null,
+    "official_address": "359-369 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1317",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "210",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1657",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "310",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1393",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1394",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "303",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1395",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1396",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "302",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1397",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "302",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1398",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1399",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1400",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1401",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1402",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1403",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "303",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1404",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_11",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "M – F: 5:30am – Midnight\r\nSat – Sun: 8 am – Midnight",
+        "detail": "Atrium · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_ISEC": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "805 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1652",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "204",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1653",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "304",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1654",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "404",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1655",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "5",
+        "room": "504",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1656",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "6",
+        "room": "604",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_2",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "4",
+        "room": "410A",
+        "hours": null,
+        "detail": "Room 410A · ISEC Employee access only ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_5",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "6",
+        "room": "610A",
+        "hours": null,
+        "detail": "Room 610A · ISEC Employee access only",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1405",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "6th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1406",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1407",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1408",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1409",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1410",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "103",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1411",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_10",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "M – F: 8:30 am – 5 pm",
+        "detail": "Lobby; Lounges on upper floors. · Open Seating · May be closed for private events.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_RPG": {
+    "building_use": "Parking",
+    "description": null,
+    "official_address": "835 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_RYDER": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "11 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1329",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "342",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1412",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1413",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1414",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1415",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1416",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1417",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1418",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1419",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_14",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_140": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "140 The Fenway",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1265",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "204",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1266",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "431",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1268",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "435",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1638",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "432",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1420",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "H402",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1421",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "R323",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1422",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "X116",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_21",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "7:45 am – 8:00 pm",
+        "detail": "X101. Public Corridor, X177 · Open Seating, Benches · Student lounge area with vending machines, microwave.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_FORSYTH": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "70 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1302",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "200T2",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1651",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "006",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1423",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "140A",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1424",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1425",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C7",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1426",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C7",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_WVA": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "500-510 Parker Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2489",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": null,
+        "hours": null,
+        "detail": "Unknown",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1427",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_DCA": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "700 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2070",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "106",
+        "hours": null,
+        "detail": "Other",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1428",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1429",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_EGAN": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "120 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2072",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "337",
+        "hours": null,
+        "detail": "Restricted Code",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2073",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "346",
+        "hours": null,
+        "detail": "Restricted Code",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1430",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1431",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1432",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1433",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200L1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1434",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200L1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1435",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_MUGAR": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "330 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1660",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "300T1",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_44",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "3",
+        "room": "311",
+        "hours": null,
+        "detail": "Room 311 ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1436",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C8",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1437",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C9",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1438",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C7",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1439",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "206",
+        "hours": null,
+        "detail": "0000000955",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1440",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C5",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1441",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C7",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_24",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Third Floor ",
+        "room": "322A",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lounge 322A · Open Seating, Kitchenette",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_WVG": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "450 Parker Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1442",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1443",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100V1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1444",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "124A",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1445",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_20",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_SPEARE": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "10 Speare Place",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2484",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "028",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2485",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "004Q",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2486",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "004R",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1446",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100M2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1447",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100B1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1448",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100T6",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_18",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "8:30 am – 8:30 pm",
+        "detail": "Lobby, Lounge in Basement · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_RENAISSANCE_PARK": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "1135 Tremont Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_20",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "4",
+        "room": "450",
+        "hours": null,
+        "detail": "Room 450",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_52",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "5",
+        "room": "596",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1449",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1450",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100L1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_13",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby, Lounge · Open Seating ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_DODGE": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "324 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1451",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1452",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1453",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1454",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_6",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_WVE": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "10-20 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2492",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "244",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1455",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200L2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_COLUMBUS_PLACE": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "716 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_12",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "2",
+        "room": "238",
+        "hours": null,
+        "detail": "Room 238 ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1456",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1457",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "500C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1458",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1459",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1460",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_HURTIG": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "334  Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1461",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C5",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1462",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1463",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1464",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C5",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1465",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_SHILLMAN": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "115 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1466",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "101",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1467",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "101",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1468",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1469",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1470",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1471",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1472",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1473",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_16",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby by Dunkin · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_WVC": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "480 Parker Street (rear)",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2491",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "136",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_BEHRAKIS": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "30 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1270",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "041",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1272",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "043",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1273",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "141",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1274",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "143",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1639",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "241",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1640",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "243",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1641",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "340",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1642",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "343",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1643",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "5",
+        "room": "541",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1644",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "5",
+        "room": "543",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1645",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "6",
+        "room": "641",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1646",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "6",
+        "room": "643",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1647",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "7",
+        "room": "741",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1648",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "7",
+        "room": "743",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_46",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "3",
+        "room": "343",
+        "hours": null,
+        "detail": "Room 343 · All Gender Restroom",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1474",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1475",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1476",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1477",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1478",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "7th Floor",
+        "room": "700C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1479",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "7th Floor",
+        "room": "700C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1480",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "500C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1481",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "500C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1482",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1483",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "6th Floor",
+        "room": "600C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1484",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "6th Floor",
+        "room": "600C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1485",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1486",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1487",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1488",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1489",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_2",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby, lounge in basement and on second floor. · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_DCB": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "696 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2071",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "108A",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1495",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1496",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_CHURCHILL": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "380 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1276",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "442",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1497",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_177": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "177 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_36",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "7",
+        "room": "713",
+        "hours": null,
+        "detail": "Rooms 713 ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_ROBINSON": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "336 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2049",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "012",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1498",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1499",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1500",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1501",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1502",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1503",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1504",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "410",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1505",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_CULLINANE": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "288 St Botolph Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_23",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "Basement",
+        "room": "011",
+        "hours": null,
+        "detail": "Room 011",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1506",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1507",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1508",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_4",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "M – F: 8 am – 10 pm\r\nSat – Sun: 10 am – 7 pm",
+        "detail": "Meeting rooms beyond proctor station. · Open Seating, Meeting Rooms · Reservations required for private rooms. Vending machine, microwave, kitchenette on first floor.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_POWER_PLANT": {
+    "building_use": "Service/Utility",
+    "description": null,
+    "official_address": "111 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_CARGILL": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "45 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_8",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "Basement",
+        "room": "66A",
+        "hours": null,
+        "detail": "Room 66A · All Gender Restroom",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1509",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1510",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "96",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_3",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Basement",
+        "room": "088 ",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lounge · Lounge · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_STEARNS": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "420 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1662",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "206",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1663",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "5",
+        "room": "506",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1511",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1512",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1513",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "202",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1514",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "202",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1515",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1516",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1517",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_19",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Second Floor",
+        "room": null,
+        "hours": "M – F: 6 pm – 9:30 pm\r\nSat – Sun: 10 am – 7 pm",
+        "detail": "Lounge and Kitchen\r\n · Open Seating, Meeting Rooms",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_MELVIN": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "90 The Fenway",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2480",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "5",
+        "room": "513",
+        "hours": null,
+        "detail": "Other",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2481",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "5",
+        "room": "527",
+        "hours": null,
+        "detail": "Other",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1518",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_KERR": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "96 The Fenway",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_LATINX": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "104 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1519",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_ASIAN_AMERICAN": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "109 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2053",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "110A",
+        "hours": null,
+        "detail": "Other",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_IV": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "1155-1175 Tremont Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2075",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "009",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2076",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "180B",
+        "hours": null,
+        "detail": "Other",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1523",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "024B",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1524",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "246",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1525",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "125",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_9",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby · Open Seating ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_SQUASHBUSTERS": {
+    "building_use": "Sport/Recreation",
+    "description": null,
+    "official_address": "795A Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1661",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "108",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1526",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1527",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "201",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1528",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_CPG": {
+    "building_use": "Parking",
+    "description": null,
+    "official_address": "795 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_780": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "780 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2052",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "017",
+        "hours": null,
+        "detail": "Other",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_COVENTRY": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "10 Coventry Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_LIGHTVIEW": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": " ",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1618",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "-9999",
+        "room": null,
+        "hours": null,
+        "detail": "Lightview",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_WVF": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "40 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1344",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "011",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1664",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "012",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1529",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1530",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_OBRYANT": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "40 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1531",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C9",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1532",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1533",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_MESERVE": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "35-37 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1324",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "028",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1325",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "030",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1328",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "344",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1658",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "404",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1659",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "404A",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1534",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1535",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1536",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_HOLMES": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "39-41 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1537",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C8",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1538",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "500C8",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1539",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C5",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1540",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C10",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_NIGHTINGALE": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "105-107 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1326",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "255A",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1541",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C10",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1542",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1543",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5th Floor",
+        "room": "500C6",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1544",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "401",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_LAKE": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "43 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_WVH": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "440 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1345",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "254",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1346",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "352",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1347",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "452",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1348",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "454",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1545",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400SV2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1546",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C6",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1547",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200SV2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1548",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "18",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1549",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_22",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby, Lounge on Second Floor, Corridors, 102 · Open Seating, Reservable Meeting Rooms · Private rooms may be closed for events.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_768": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "768 Columbus Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_DANA": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "110 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1290",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "012",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1550",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1551",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1552",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1553",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1554",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1555",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1556",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1557",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_SNELL_ENGINEERING": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "110 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_25",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "4",
+        "room": "477",
+        "hours": null,
+        "detail": "Room 477 ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1558",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1559",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1560",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_17",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lounges on each floor. 268 SN COE, 208 SN COE. · Open Seating · May be closed for private events.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_RUBENSTEIN": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "464 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1561",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "53",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_452": {
+    "building_use": "Other",
+    "description": null,
+    "official_address": "444-452 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_BURSTEIN": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "454-458-460 Huntington Ave",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2054",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": null,
+        "hours": null,
+        "detail": "Other",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1562",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "36",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_KARIOTIS": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "55 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_41",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "1",
+        "room": "109",
+        "hours": null,
+        "detail": "Room 109 ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1563",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1564",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1565",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1566",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_RICHARDS": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "360 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1327",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "123",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1567",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1568",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1569",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1570",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1571",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1572",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C4",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1573",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_12",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_HAYDEN": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "370 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1629",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1",
+        "room": "107",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1630",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1",
+        "room": "120",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1631",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2",
+        "room": "221",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1632",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2",
+        "room": "222",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1633",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3",
+        "room": "309",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1634",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3",
+        "room": "321",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1635",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4",
+        "room": "420",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1636",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4",
+        "room": "422",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_ELL": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "346 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2074",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "309",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_21",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "Basement",
+        "room": null,
+        "hours": null,
+        "detail": "Basement Women's Lounge · All Gender Restroom",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1574",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "200C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1575",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1576",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1577",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "RoofTop",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_CURRY": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "346 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1280",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "402",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_1649",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "406",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1578",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C5",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1579",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1580",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1581",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "30",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1582",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "44",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1583",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4th Floor",
+        "room": "400C5",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1584",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3rd Floor",
+        "room": "300C5",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1585",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1586",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "101B",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1587",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1588",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "30",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_5",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "M – T: 7 am – 12 am\r\nF: 7 am – 11 pm\r\nSat: 8 am – 11 pm\r\nSun: 10 am – 12 am ",
+        "detail": "Indoor Quad, After Hours, Outdoor Terrace · Open Seating · May be closed for private events, terrace is open seasonally.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_EAST_VILLAGE": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "291 St Botolph Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1650",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "025",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1589",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1590",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "0",
+        "hours": null,
+        "detail": "One water bottle filling station",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_HASTINGS": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "320 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1591",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1592",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "7th Floor",
+        "room": "700C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1593",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "6th Floor",
+        "room": "600C3",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1594",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_8",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_271": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "271 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_10",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "2",
+        "room": null,
+        "hours": null,
+        "detail": "Room 267 ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_337": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "337 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1595",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "40",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_335": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "335A Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_319": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "319 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1596",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_122": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "122 St. Stephen Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_116": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "116 St. Stephen Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_106": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "106 St. Stephen Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_110": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "110 St. Stephen Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1597",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_LIGHT": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "81-83 St. Stephen Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2079",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "004",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_FENWAY_CENTER": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "77 St Stephen Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_1303",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "116",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1598",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_236": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "236 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_216": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "216 Massachusetts Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_16",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "3",
+        "room": null,
+        "hours": null,
+        "detail": "Room 309  · All Gender Restroom",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_32",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "2",
+        "room": "235",
+        "hours": null,
+        "detail": "Room 235 ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_BELVIDERE": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "101 Belvidere Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_wellness_14",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "2",
+        "room": null,
+        "hours": null,
+        "detail": "Room 262  · Code Access Only. ·  ",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_KENNEDY": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "115-119 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2078",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "026",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_SMITH": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "125,129,131 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2482",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "032",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1599",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "59",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1600",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "55",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_CAHNERS": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "110 The Fenway",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2048",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "111",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1601",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_CUSHING": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "102 The Fenway",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2055",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "008",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2056",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "025",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2057",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "104",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2062",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "115",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2064",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "202",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2065",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "244",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2066",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "334",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2067",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "328",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2068",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "428",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2069",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "444",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1602",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C6",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_148": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "148 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_142": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "142 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_146": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "146 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_144": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "144 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_LOFTMAN": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "163, 157, 153 Hemenway Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1603",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "100C2",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_STETSON_WEST": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "10 Forsyth Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2487",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "101",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1604",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1",
+        "room": "100S1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1605",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "30",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_STETSON_EAST": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "11 Speare Place",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_study_15",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "First Floor",
+        "room": null,
+        "hours": "8:30 am – 8:30 pm",
+        "detail": "Lobby · Open Seating",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_407": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "407 Huntington Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": []
+  },
+  "BLDG_WVB": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "460 Parker Street (rear)",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2490",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "112",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1607",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "104",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1608",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "104",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_RUGGLES": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": null,
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2050",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "102",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2051",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "103",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_WILLIS": {
+    "building_use": "Residential",
+    "description": null,
+    "official_address": "50 Leon Street",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2488",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "1",
+        "room": "100T1",
+        "hours": null,
+        "detail": "Restricted Card",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1609",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "Basement",
+        "room": "000C1",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_GAINSBOROUGH_GARAGE": {
+    "building_use": "Parking",
+    "description": null,
+    "official_address": "10 Gainsborough Street\t",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_water_1610",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2nd Floor",
+        "room": "230",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1611",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1st Floor",
+        "room": "152",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      }
+    ]
+  },
+  "BLDG_300": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": "300 Massachusetts Avenue",
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2045",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "0",
+        "room": "00T1",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2046",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "300T2",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2047",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "300T1",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_1",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "M-F: 9 am – 9 pm\r\nSat: 9 am – 5 pm",
+        "detail": "Lobby and Atrium · Open Seating, Meeting Room · Reservations required for private rooms.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  },
+  "BLDG_EXP": {
+    "building_use": "Academic/Admin",
+    "description": null,
+    "official_address": null,
+    "directory_source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/Buildings_Boston_FamilyHub/FeatureServer/0",
+    "places": [
+      {
+        "place_id": "NU_restroom_2038",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "2",
+        "room": "210",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2039",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "3",
+        "room": "310",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2040",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "4",
+        "room": "404",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2041",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "5",
+        "room": "504",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2042",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "6",
+        "room": "604",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2043",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "7",
+        "room": "704",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_restroom_2044",
+        "name": "All Gender Restroom",
+        "category": "restroom",
+        "floor": "8",
+        "room": "810",
+        "hours": null,
+        "detail": "Public",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/AllGenderRestrooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_1",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "4",
+        "room": "408",
+        "hours": null,
+        "detail": "Room 408 · Lactation Room",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_3",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "7",
+        "room": "708",
+        "hours": null,
+        "detail": "Room 708 · Lactation Room",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_18",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "5",
+        "room": "508",
+        "hours": null,
+        "detail": "Room 508 · Lactation Room",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_wellness_39",
+        "name": "Lactation Room",
+        "category": "wellness",
+        "floor": "6",
+        "room": "608",
+        "hours": null,
+        "detail": "Room 608 · Lactation Room",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/LactationRooms/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1620",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1",
+        "room": "117",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1621",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "1",
+        "room": "211",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1622",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "2",
+        "room": "204",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1623",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "3",
+        "room": "340",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1624",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "4",
+        "room": "440",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1625",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "5",
+        "room": "540",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1626",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "6",
+        "room": "640",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1627",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "7",
+        "room": "740",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_water_1628",
+        "name": "Bottle Filling Station",
+        "category": "water",
+        "floor": "8",
+        "room": "808",
+        "hours": null,
+        "detail": "",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/BottleFillingStations/FeatureServer/0"
+      },
+      {
+        "place_id": "NU_study_23",
+        "name": "Study Spaces",
+        "category": "study",
+        "floor": "Multiple",
+        "room": "Multiple",
+        "hours": "Building access is consistent with classroom schedule.",
+        "detail": "Lobby, Lounge, Kitchen, 3rd-7th Space · Open Seating · Bookable rooms also available.",
+        "source": "https://services5.arcgis.com/S8KZ4xiwVgqpYP63/ArcGIS/rest/services/StudentStudySpaces/FeatureServer/11"
+      }
+    ]
+  }
+}

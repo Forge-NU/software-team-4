@@ -1,0 +1,26 @@
+{
+  "checked_on": "2026-12-10",
+  "method": "Google Maps walking directions, expanded turn list. Route corroboration only. No stair counts, individual door classifications or ramp availability inferred from Google.",
+  "checks": [
+    {
+      "path_id": "OSM_WAY_220526904",
+      "name": "Sculpture Park to Columbus Parking Garage overpass",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=42.338841,-71.0869226&destination=42.3385719,-71.0865088&travelmode=walking",
+      "result": "Stair instruction after the right turn. Route overview described the walk as mostly flat.",
+      "alternative": "OSM_WAY_666138918"
+    },
+    {
+      "path_id": "OSM_WAY_667495958",
+      "name": "ISEC Pedestrian Bridge north approach",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=42.3382235,-71.0884123&destination=42.3380639,-71.0883601&travelmode=walking",
+      "result": "Stair instruction before the bridge. Route overview described the walk as mostly flat.",
+      "alternative": "OSM_WAY_677137793"
+    },
+    {
+      "path_id": null,
+      "name": "Snell Library to 805 Columbus",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=42.33866724,-71.08814761&destination=42.3378191,-71.0872291&travelmode=walking",
+      "result": "Two stair instructions via Columbus Garage overpass. Corridor check only, insufficient to identify a second precise edge."
+    }
+  ]
+}

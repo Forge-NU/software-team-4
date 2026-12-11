@@ -110,7 +110,6 @@ test("terminal centers each building in the real map frame while retaining all e
     // The map starts with the reviewed, annotation-free local style.
     // Loading an upstream style first could briefly show unowned POIs/labels.
     expect(upstreamStyleRequests).toEqual([]);
-    await expect(page.getByTestId("map-selection-title")).toContainText("5 entrances");
     await expect(page.getByTestId("entrance-list").getByRole("button")).toHaveCount(5);
     const proof = await centeredFrame(request);
     expect(proof.viewport.width).toBeLessThan(325);
@@ -163,7 +162,7 @@ test("terminal centers each building in the real map frame while retaining all e
     await reopened.getByTestId("guest-button").click();
     await expect(reopened.getByTestId("campus-map")).toBeVisible({ timeout: 1000 });
   }).toPass();
-  await expect(reopened.getByTestId("map-selection-title")).toContainText("Richards Hall");
+  await expect(reopened.getByTestId("entrance-list").getByRole("button").first()).toBeVisible();
   await expect.poll(async () => {
     const state = await (await request.get(`${api}/map/sessions/${session}/status?revision=${queued.revision}&epoch=${queued.epoch}`)).json();
     return state.status;

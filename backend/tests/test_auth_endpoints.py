@@ -43,10 +43,17 @@ def api_client() -> Generator[tuple[TestClient, list[httpx.Request]], None, None
             return httpx.Response(200, json=USER)
         if request.url.path.endswith("/user") and request.method == "PUT":
             payload = json.loads(request.content)
+            if "password" in payload:
+                return httpx.Response(200, json=USER)
             return httpx.Response(
                 200,
                 json={**USER, "user_metadata": payload["data"]},
             )
+        if request.url.path.endswith("/recover"):
+            payload = json.loads(request.content)
+            if payload.get("email") == "missing@example.com":
+                return httpx.Response(400, json={"msg": "User not found"})
+            return httpx.Response(200, json={})
         if request.url.path.endswith("/signup"):
             payload = json.loads(request.content)
             if payload:
@@ -68,6 +75,7 @@ def api_client() -> Generator[tuple[TestClient, list[httpx.Request]], None, None
         "https://example.supabase.co",
         "test-anon-key",
         transport=httpx.MockTransport(provider),
+        redirect_url="frontend://reset-password",
     )
 
     def override_auth() -> Generator[SupabaseAuthClient, None, None]:
@@ -122,6 +130,74 @@ def test_logout_requires_and_revokes_valid_token(
     assert response.json() == {"message": "Logged out"}
     assert requests[-1].url.path.endswith("/logout")
     assert requests[-1].headers["authorization"] == "Bearer access-token"
+
+
+def test_forgot_password_asks_supabase_to_email_a_reset_link(
+    api_client: tuple[TestClient, list[httpx.Request]],
+) -> None:
+    client, requests = api_client
+
+    response = client.post(
+        "/auth/forgot-password",
+        json={"email": "student@example.com"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["message"] == "Check your email for a link to reset your password."
+    assert requests[-1].url.path.endswith("/recover")
+    assert json.loads(requests[-1].content) == {"email": "student@example.com"}
+    assert requests[-1].url.params["redirect_to"] == "frontend://reset-password"
+
+
+def test_forgot_password_hides_whether_the_email_has_an_account(
+    api_client: tuple[TestClient, list[httpx.Request]],
+) -> None:
+    client, _ = api_client
+
+    response = client.post(
+        "/auth/forgot-password",
+        json={"email": "missing@example.com"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["message"] == "Check your email for a link to reset your password."
+
+
+def test_reset_password_sets_a_new_password(
+    api_client: tuple[TestClient, list[httpx.Request]],
+) -> None:
+    client, requests = api_client
+
+    response = client.post(
+        "/auth/reset-password",
+        headers={"Authorization": "Bearer access-token"},
+        json={"password": "new-password"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["email"] == USER["email"]
+    assert requests[-1].method == "PUT"
+    assert json.loads(requests[-1].content) == {"password": "new-password"}
+
+
+def test_reset_password_rejects_a_short_password_and_a_bad_link(
+    api_client: tuple[TestClient, list[httpx.Request]],
+) -> None:
+    client, _ = api_client
+
+    short = client.post(
+        "/auth/reset-password",
+        headers={"Authorization": "Bearer access-token"},
+        json={"password": "abc"},
+    )
+    expired = client.post(
+        "/auth/reset-password",
+        headers={"Authorization": "Bearer invalid-token"},
+        json={"password": "new-password"},
+    )
+
+    assert short.status_code == 422
+    assert expired.status_code == 401
 
 
 def test_guest_sign_in(api_client: tuple[TestClient, list[httpx.Request]]) -> None:

@@ -14,8 +14,10 @@ from app.campus_routing import (
     ENTRANCE_POINT_JOIN,
     PilotError,
     closest_entrance,
+    require_profile,
     route,
     route_from_point,
+    opening_start,
     snap_start,
     tunnel_options,
 )
@@ -39,16 +41,29 @@ Longitude = Annotated[float, Query(ge=-180, le=180)]
 Latitude = Annotated[float, Query(ge=-90, le=90)]
 
 
-def routable_entrances(db: psycopg.Connection):
+StepWeight = Annotated[float, Query(ge=1, le=1000, allow_inf_nan=False)]
+
+
+def route_inventory(db, avoid_steps):
+    try:
+        require_profile(db, avoid_steps, 1)
+    except PilotError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    row = db.execute("SELECT campus_snapshot FROM forge_routing_pilot.build").fetchone()
+    return (row and row["campus_snapshot"]) or campus_data()["inventory"]
+
+
+def routable_entrances(db: psycopg.Connection, inventory, avoid_steps):
     inventory_doors = {
-        entry["entrance_id"]: entry for entry in campus_data()["inventory"]["entrances"]
+        entry["entrance_id"]: entry for entry in inventory["entrances"]
     }
     rows = db.execute(
         f"""SELECT entrance_id, building_ids, approach_type,
                   ST_AsGeoJSON(ST_Transform(point.geom, 4326), 9)::json AS location
            FROM forge_routing_pilot.entrances AS entrance
            {ENTRANCE_POINT_JOIN}
-           ORDER BY entrance_id"""
+           WHERE (NOT %s OR entrance.avoid_ok)
+           ORDER BY entrance_id""", (avoid_steps,)
     )
     return [
         {
@@ -66,8 +81,10 @@ def routable_entrances(db: psycopg.Connection):
 
 
 @router.get("/entrances")
-def list_entrances(db: PilotDb):
-    return [{"id": door["id"], "name": door["name"]} for door in routable_entrances(db)]
+def list_entrances(db: PilotDb, avoid_steps: bool = False):
+    db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+    inventory = route_inventory(db, avoid_steps)
+    return [{"id": door["id"], "name": door["name"]} for door in routable_entrances(db, inventory, avoid_steps)]
 
 
 def saved_destinations(db: psycopg.Connection, doors_by_building: dict[str, set[str]]):
@@ -112,11 +129,11 @@ def saved_destinations(db: psycopg.Connection, doors_by_building: dict[str, set[
 
 
 @router.get("/options")
-def route_options(db: PilotDb):
+def route_options(db: PilotDb, avoid_steps: bool = False):
     db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
     data = campus_data()
-    entrances = routable_entrances(db)
-    inventory = data["inventory"]
+    inventory = route_inventory(db, avoid_steps)
+    entrances = routable_entrances(db, inventory, avoid_steps)
     doors_by_building: dict[str, set[str]] = {}
     for door in entrances:
         for building_id in door["building_ids"]:
@@ -137,7 +154,7 @@ def route_options(db: PilotDb):
         for building in inventory["buildings"]
         if building["building_id"] in doors_by_building
     }
-    portals = tunnel_options(db)
+    portals = [] if avoid_steps else tunnel_options(db)
     tunnel_buildings = {portal["building_id"] for portal in portals}
     listed = saved_destinations(db, doors_by_building)
     if listed is None:
@@ -168,14 +185,17 @@ def route_options(db: PilotDb):
         buildings, places = listed
     return {
         "entrances": entrances,
+        "avoid_steps": avoid_steps,
+        "accessibility": "unverified",
         "building_maps": building_maps,
+        "catalog": [{**b, **data["explore"].get(b["building_id"], {}), "places": list({
+                        p["name"].casefold(): p for p in data["places"] + data["directory_places"]
+                        if p["building_id"] == b["building_id"]
+                    }.values()) + data["explore"].get(b["building_id"], {}).get("places", [])}
+                    for b in inventory["buildings"]],
         "destinations": sorted(buildings, key=lambda item: (item["name"], item["id"]))
         + sorted(places, key=lambda item: (item["name"], item["id"])),
-        "start": snap_start(db, -71.0903, 42.3389, max_offset_m=float("inf"))["point"][
-            "coordinates"
-        ]
-        if entrances
-        else None,
+        "start": opening_start(db, avoid_steps) if entrances else None,
         "tunnel_entrances": portals,
         "walking_paths": db.execute(
             """SELECT json_build_object(
@@ -183,27 +203,30 @@ def route_options(db: PilotDb):
                    'features', COALESCE(json_agg(json_build_object(
                        'type', 'Feature',
                        'geometry', ST_AsGeoJSON(ST_Transform(geom, 4326), 9)::json,
-                       'properties', json_build_object()
+                       'properties', json_build_object('has_steps', has_steps,
+                         'needs_review', needs_review, 'elevator', elevator)
                    ) ORDER BY id), '[]'::json)
-               ) AS paths FROM forge_routing_pilot.edges"""
+               ) AS paths FROM forge_routing_pilot.edges
+               JOIN forge_routing_pilot.walk_edges(%s, 1) USING(id)""", (avoid_steps,)
         ).fetchone()["paths"],
     }
 
 
 @router.get("/snap")
-def snap_walking_start(db: PilotDb, longitude: Longitude, latitude: Latitude):
+def snap_walking_start(db: PilotDb, longitude: Longitude, latitude: Latitude, avoid_steps: bool = False):
     try:
-        return snap_start(db, longitude, latitude)["point"]
+        return snap_start(db, longitude, latitude, avoid_steps=avoid_steps)["point"]
     except PilotError as exc:
         raise HTTPException(422, str(exc)) from exc
 
 
 @router.get("/closest-entrance")
 def closest_outdoor_entrance(
-    db: PilotDb, longitude: Longitude, latitude: Latitude, building_id: str
+    db: PilotDb, longitude: Longitude, latitude: Latitude, building_id: str,
+    avoid_steps: bool = False, step_weight: StepWeight = 1,
 ):
     try:
-        return closest_entrance(db, longitude, latitude, building_id)
+        return closest_entrance(db, longitude, latitude, building_id, avoid_steps=avoid_steps, step_weight=step_weight)
     except PilotError as exc:
         raise HTTPException(422, str(exc)) from exc
 
@@ -217,6 +240,8 @@ def walking_route_from_point(
     to_building_id: str | None = None,
     to_tunnel_entrance_id: str | None = None,
     indoor_only: bool = False,
+    avoid_steps: bool = False,
+    step_weight: StepWeight = 1,
 ):
     if indoor_only and not to_tunnel_entrance_id:
         raise HTTPException(422, "Choose a destination tunnel entrance.")
@@ -233,6 +258,8 @@ def walking_route_from_point(
             to_id=to_building_entrance_id,
             building_id=to_building_id,
             tunnel_id=to_tunnel_entrance_id,
+            avoid_steps=avoid_steps,
+            step_weight=step_weight,
         )
     except PilotError as exc:
         status = 404 if exc.code == "unknown_entrance" else 422
@@ -245,11 +272,13 @@ def walking_route(
     to_building_entrance_id: str,
     db: PilotDb,
     accessible: bool = False,
+    avoid_steps: bool = False,
+    step_weight: StepWeight = 1,
 ):
     if accessible:
         raise HTTPException(422, "The pilot has no verified accessible profile.")
     try:
-        return route(db, from_building_entrance_id, to_building_entrance_id)
+        return route(db, from_building_entrance_id, to_building_entrance_id, avoid_steps=avoid_steps, step_weight=step_weight)
     except PilotError as exc:
         status = 404 if exc.code == "unknown_entrance" else 422
         raise HTTPException(status, str(exc)) from exc

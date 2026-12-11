@@ -44,6 +44,13 @@ export type RenderProof = {
   renderer: "web" | "native";
 };
 export type CampusMapProps = {
+  showBuildingNames?: boolean;
+  buildings?: import("./walking-route-data").CampusBuilding[];
+  /** Food places drawn as name labels, one group per building. */
+  diningGroups?: { building: import("./walking-route-data").CampusBuilding; names: string[] }[];
+  /** Quiet building names for a walking route. Explore keeps the chip labels instead. */
+  routeLabels?: FeatureCollection<Point>;
+  onSelectBuilding?: (building: import("./walking-route-data").CampusBuilding) => void;
   frame: MapFrame | null;
   route: WalkingRoute | null;
   destinationFocus: MapSelection | null;
@@ -58,7 +65,7 @@ export type CampusMapProps = {
   userLocation: UserPosition | null;
   /** Incremented by the locate button; the map recenters once a fix is available. */
   recenterRequest: number;
-  /** Building, dining, restroom and event pins from the backend. */
+  /** Building pins from the backend. Dining uses name labels. */
   places?: PlacePin[];
   selectedPlaceId?: string | null;
   onSelectPlace?: (pin: PlacePin) => void;
